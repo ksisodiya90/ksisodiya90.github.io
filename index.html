@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)</title>
+    <meta
+      name="description"
+      content="Portfolio and interactive resume of Karan Sisodiya, Software Engineer specializing in Go, AWS Serverless (Lambda, AppSync, DynamoDB, CDK, Cognito), and cloud-native backend systems."
+    />
+    <meta name="author" content="Karan Sisodiya" />
+    <meta
+      property="og:title"
+      content="Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)"
+    />
+    <meta
+      property="og:description"
+      content="5 years of experience building AWS serverless systems in Go, GraphQL APIs, CDK infrastructure, and Java microservices."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161E27'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23F9F8F5'%3EKS%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Editorial Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Karan Sisodiya",
+        "jobTitle": "Software Engineer — Backend and AWS Cloud",
+        "email": "mailto:ksisodiya90@gmail.com",
+        "telephone": "+91-7509718594",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ahmedabad",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        },
+        "sameAs": ["https://www.linkedin.com/in/ksisodiya90"]
+      }
+    </script>
+
+    <!-- Prevent theme flash before paint -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem('ks-theme');
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="sr-only" href="#main-content">Skip to main content</a>
+
+    <!-- Scroll reading hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="container nav-bar">
+        <a href="#top" class="brand-mark" id="brand-home">
+          <span class="brand-monogram" aria-hidden="true">KS</span>
+          <span>Karan Sisodiya</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links" id="nav-links">
+            <li>
+              <a class="nav-link" href="#experience" data-nav="experience"
+                >Experience</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#systems" data-nav="systems">Systems</a>
+            </li>
+            <li>
+              <a class="nav-link" href="#skills" data-nav="skills">Skills</a>
+            </li>
+            <li>
+              <a class="nav-link" href="#credentials" data-nav="credentials"
+                >Credentials</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#contact" data-nav="contact">Contact</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            href="./assets/Resume_Karan_Sisodiya.pdf"
+            download="Resume_Karan_Sisodiya.pdf"
+            class="nav-resume-btn"
+            id="nav-download-resume"
+          >
+            <span>Resume PDF</span>
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              width="13"
+              height="13"
+              aria-hidden="true"
+            >
+              <path
+                d="M8 2.5v7.75m0 0L4.75 7m3.25 3.25L11.25 7M3 13h10"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Toggle color theme"
+            title="Switch light / dark theme"
+          >
+            <svg
+              class="theme-icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg
+              class="theme-icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-hidden="true"
+            >
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav__list">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#systems">Selected Systems</a></li>
+          <li><a href="#skills">Technical Skills</a></li>
+          <li><a href="#credentials">Education &amp; Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <a
+              href="./assets/Resume_Karan_Sisodiya.pdf"
+              download="Resume_Karan_Sisodiya.pdf"
+              >Download Resume PDF ↓</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="hero-eyebrow reveal">
+            <span>Ahmedabad, Gujarat, India</span>
+            <span class="hero-eyebrow__sep" aria-hidden="true">/</span>
+            <span>5 Years Experience</span>
+            <span class="hero-eyebrow__sep" aria-hidden="true">/</span>
+            <span>Go &amp; AWS Serverless</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-heading">
+            <span class="hero-title__line"
+              ><span class="hero-title__word">Karan</span></span
+            >
+            <span class="hero-title__line"
+              ><span class="hero-title__word hero-title__word--2"
+                >Sisodiya</span
+              ></span
+            >
+          </h1>
+
+          <p class="hero-role reveal" style="--reveal-delay: 110ms">
+            Software Engineer — Backend &amp; AWS Cloud
+          </p>
+
+          <p class="hero-summary reveal" style="--reveal-delay: 180ms">
+            Collaborative backend and cloud engineer designing serverless
+            systems in Go on AWS—GraphQL APIs with AppSync and Lambda, DynamoDB
+            data modeling, AWS CDK infrastructure, and Cognito authentication—alongside
+            React/TypeScript frontends, GitLab CI/CD, and automated API
+            integration testing. Previously engineered containerized Java
+            microservices on AWS EKS at TCS.
+          </p>
+
+          <div class="hero-actions reveal" style="--reveal-delay: 240ms">
+            <a
+              href="#contact"
+              class="btn btn--primary magnetic"
+              id="hero-contact-cta"
+            >
+              <span>Get in touch</span>
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="./assets/Resume_Karan_Sisodiya.pdf"
+              download="Resume_Karan_Sisodiya.pdf"
+              class="btn btn--secondary magnetic"
+              id="hero-download-pdf"
+            >
+              <span>Download Resume</span>
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 2.5v7.75m0 0L4.75 7m3.25 3.25L11.25 7M3 13h10"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/ksisodiya90"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--ghost"
+              id="hero-linkedin-link"
+            >
+              <span>LinkedIn</span>
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              class="btn btn--ghost"
+              id="copy-email-btn"
+              data-email="ksisodiya90@gmail.com"
+            >
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="ledger-strip reveal" style="--reveal-delay: 300ms">
+            <div class="ledger-item">
+              <span class="ledger-label">Current Role</span>
+              <span class="ledger-value">Cloud Developer</span>
+              <span class="ledger-sub"
+                >Trelleborg Marine Systems India · Jun 2025 – Present</span
+              >
+            </div>
+            <div class="ledger-item">
+              <span class="ledger-label">Primary Architecture</span>
+              <span class="ledger-value">Go · AWS Serverless · GraphQL</span>
+              <span class="ledger-sub"
+                >AppSync, Lambda, DynamoDB, CDK (Go), Cognito</span
+              >
+            </div>
+            <div class="ledger-item">
+              <span class="ledger-label">Collaboration</span>
+              <span class="ledger-value">Global Product Engineering</span>
+              <span class="ledger-sub"
+                >India ↔ Denmark cross-timezone product teams</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section
+        class="section"
+        id="experience"
+        aria-labelledby="experience-heading"
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-title-group">
+              <span class="section-index">01</span>
+              <h2 class="section-title" id="experience-heading">Experience</h2>
+            </div>
+            <p class="section-note">
+              Click any skill below to highlight matching work across roles.
+            </p>
+          </div>
+
+          <div
+            class="active-filter-bar"
+            id="active-filter-bar"
+            role="status"
+            aria-live="polite"
+          >
+            <span id="active-filter-text"></span>
+            <button
+              type="button"
+              class="active-filter-clear"
+              id="clear-skill-filter"
+            >
+              Clear filter
+            </button>
+          </div>
+
+          <div class="experience-list">
+            <!-- Role 1 -->
+            <article class="role-entry reveal">
+              <div class="role-meta">
+                <div class="role-period">Jun 2025 — Present</div>
+                <div class="role-duration">1 yr 5 mo</div>
+                <div class="role-location">India · Denmark Product Team</div>
+              </div>
+              <div class="role-body">
+                <header class="role-header">
+                  <h3 class="role-title">Cloud Developer</h3>
+                  <div class="role-company">Trelleborg Marine Systems India</div>
+                </header>
+                <ul class="role-bullets">
+                  <li
+                    class="role-bullet"
+                    data-keywords="go lambda appsync graphql aws sdk aws backend"
+                  >
+                    <strong>Marine cloud software:</strong> Build Go services on
+                    AWS Lambda behind AppSync GraphQL APIs covering Routes
+                    (CRUD, versioning, pagination, SPX/XML export), Annotations,
+                    Newsletter, Berths, Ports, Tugs, Pilot Boarding Places, and
+                    Flowlists.
+                  </li>
+                  <li
+                    class="role-bullet"
+                    data-keywords="cognito dynamodb go aws databases backend"
+                  >
+                    <strong>Auth &amp; data modeling:</strong> Implement OTP
+                    login, token refresh, and authorization rules with Cognito;
+                    model DynamoDB tables (partition/sort keys, GSIs,
+                    conditional writes) using repository and
+                    dependency-injection patterns.
+                  </li>
+                  <li
+                    class="role-bullet"
+                    data-keywords="cdk cloudformation cloudfront route 53 acm s3 iam go aws"
+                  >
+                    <strong>Infrastructure as code:</strong> Define AWS CDK (Go)
+                    across global (shared auth, frontend) and regional (APIs,
+                    data) stacks; diagnose and resolve CloudFormation,
+                    certificate/DNS, and CloudFront deployment issues.
+                  </li>
+                  <li
+                    class="role-bullet"
+                    data-keywords="go lambda mqtt mosquitto rest integration aws"
+                  >
+                    <strong>Real-time maritime telemetry:</strong> Integrated
+                    the Port of Rotterdam observations API (wind, tide, current)
+                    into the product via a Go Lambda that fetches, transforms,
+                    and publishes live data over MQTT.
+                  </li>
+                  <li
+                    class="role-bullet"
+                    data-keywords="graphql go testing testify gitlab ci/cd appsync testing"
+                  >
+                    <strong>API integration test framework:</strong>
+                    Co-developed a reusable integration test framework
+                    exercising deployed GraphQL APIs for authentication,
+                    role-based access, tenant isolation, and resource sharing;
+                    wired into GitLab CI with Newsletter as proof of concept.
+                  </li>
+                  <li
+                    class="role-bullet"
+                    data-keywords="react typescript material ui vite gitlab ci/cd frontend"
+                  >
+                    <strong>GMDE (Global Maritime Data Exchange):</strong> Built
+                    an MVP React/TypeScript/MUI web app displaying maritime
+                    alerts on Google Maps with geographic filtering and alert
+                    creation, deployed via GitLab Pages.
+                  </li>
+                  <li
+                    class="role-bullet"
+                    data-keywords="sonarqube gitlab ci/cd iam claude code chatgpt codex ai-assisted"
+                  >
+                    <strong>Engineering &amp; delivery:</strong> Collaborate
+                    closely with the Denmark-based product team across time
+                    zones; resolve SonarQube findings; run GitLab CI/CD
+                    pipelines with OIDC authentication to AWS; leverage Claude
+                    Code and Codex for AI-assisted development.
+                  </li>
+                </ul>
+                <div class="role-tags" aria-label="Core technologies used">
+                  <span class="micro-tag">Go</span>
+                  <span class="micro-tag">AWS Lambda</span>
+                  <span class="micro-tag">AppSync GraphQL</span>
+                  <span class="micro-tag">DynamoDB</span>
+                  <span class="micro-tag">AWS CDK (Go)</span>
+                  <span class="micro-tag">Cognito</span>
+                  <span class="micro-tag">MQTT</span>
+                  <span class="micro-tag">React / TS</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Role 2 -->
+            <article class="role-entry reveal">
+              <div class="role-meta">
+                <div class="role-period">Aug 2021 — May 2025</div>
+                <div class="role-duration">3 yr 9 mo</div>
+                <div class="role-location">Gandhinagar, India</div>
+              </div>
+              <div class="role-body">
+                <header class="role-header">
+                  <h3 class="role-title">Software Engineer</h3>
+                  <div class="role-company">Tata Consultancy Services</div>
+                </header>
+                <ul class="role-bullets">
+                  <li
+                    class="role-bullet"
+                    data-keywords="java spring boot apache camel rest eks lambda docker kubernetes aws backend"
+                  >
+                    <strong>Microservices &amp; cloud runtime:</strong>
+                    Developed Java microservices with Spring Boot and Apache
+                    Camel (RESTful and SOAP APIs), deploying containerized
+                    workloads on AWS EKS and event-driven processing on AWS
+                    Lambda.
+                  </li>
+                  <li
+                    class="role-bullet"
+                    data-keywords="azure devops sonarqube docker kubernetes testing ci/cd"
+                  >
+                    <strong>CI/CD &amp; security compliance:</strong> Built and
+                    maintained Azure DevOps CI/CD pipelines; enforced security
+                    compliance using SonarQube, Checkmarx, and AquaScan while
+                    collaborating within Agile/Scrum teams.
+                  </li>
+                </ul>
+                <div class="role-tags" aria-label="Core technologies used">
+                  <span class="micro-tag">Java</span>
+                  <span class="micro-tag">Spring Boot</span>
+                  <span class="micro-tag">Apache Camel</span>
+                  <span class="micro-tag">AWS EKS</span>
+                  <span class="micro-tag">AWS Lambda</span>
+                  <span class="micro-tag">Azure DevOps</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Role 3 -->
+            <article class="role-entry reveal">
+              <div class="role-meta">
+                <div class="role-period">Feb 2020 — Feb 2021</div>
+                <div class="role-duration">1 yr</div>
+                <div class="role-location">Vadodara, India</div>
+              </div>
+              <div class="role-body">
+                <header class="role-header">
+                  <h3 class="role-title">Intern — PhD Portal</h3>
+                  <div class="role-company">
+                    The Maharaja Sayajirao University of Baroda
+                  </div>
+                </header>
+                <ul class="role-bullets">
+                  <li
+                    class="role-bullet"
+                    data-keywords="ms sql server sql databases"
+                  >
+                    <strong>Academic data portal:</strong> Built a web
+                    application enabling PhD students to manage academic
+                    records, powered by an ASP.NET/C# backend on MS SQL Server
+                    and an HTML5/CSS3/Bootstrap interface.
+                  </li>
+                </ul>
+                <div class="role-tags" aria-label="Core technologies used">
+                  <span class="micro-tag">ASP.NET / C#</span>
+                  <span class="micro-tag">MS SQL Server</span>
+                  <span class="micro-tag">HTML5 / CSS3</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Systems -->
+      <section class="section" id="systems" aria-labelledby="systems-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-title-group">
+              <span class="section-index">02</span>
+              <h2 class="section-title" id="systems-heading">
+                Selected Systems
+              </h2>
+            </div>
+            <p class="section-note">
+              Expand any system for architectural scope &amp; technical details.
+            </p>
+          </div>
+
+          <div class="systems-list" id="systems-list">
+            <!-- System 1 -->
+            <div class="system-row is-open reveal" data-system="marine-cloud">
+              <button
+                type="button"
+                class="system-trigger"
+                aria-expanded="true"
+                aria-controls="system-panel-1"
+                id="system-btn-1"
+              >
+                <span class="system-num">01</span>
+                <div class="system-heading-wrap">
+                  <h3 class="system-name">Marine Cloud GraphQL Platform</h3>
+                  <p class="system-brief">
+                    Multi-stack serverless Go backend powering maritime routing,
+                    port logistics, and auth at Trelleborg.
+                  </p>
+                </div>
+                <span class="system-toggle-icon" aria-hidden="true">+</span>
+              </button>
+              <div
+                class="system-panel"
+                id="system-panel-1"
+                role="region"
+                aria-labelledby="system-btn-1"
+              >
+                <div class="system-panel__inner">
+                  <div class="system-panel__content">
+                    <div>
+                      <span class="system-detail-label">Domain &amp; Scope</span>
+                      <p class="system-detail-text">
+                        Serverless Go services on AWS Lambda behind AWS AppSync
+                        GraphQL APIs managing Routes (CRUD, versioning,
+                        pagination, SPX/XML export), Annotations, Newsletter,
+                        Berths, Ports, Tugs, Pilot Boarding Places, and
+                        Flowlists.
+                      </p>
+                    </div>
+                    <div>
+                      <span class="system-detail-label"
+                        >Architecture &amp; Infrastructure</span
+                      >
+                      <p class="system-detail-text">
+                        Modeled DynamoDB tables (partition/sort keys, GSIs,
+                        conditional writes) with repository &amp; DI patterns,
+                        Cognito OTP auth &amp; token refresh, and global vs.
+                        regional AWS CDK (Go) stacks spanning CloudFront,
+                        Route 53, and ACM.
+                      </p>
+                    </div>
+                    <div class="system-stack-row">
+                      <span class="micro-tag">Go</span>
+                      <span class="micro-tag">AWS AppSync</span>
+                      <span class="micro-tag">AWS Lambda</span>
+                      <span class="micro-tag">DynamoDB</span>
+                      <span class="micro-tag">Cognito</span>
+                      <span class="micro-tag">AWS CDK (Go)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- System 2 -->
+            <div class="system-row reveal" data-system="rotterdam-telemetry">
+              <button
+                type="button"
+                class="system-trigger"
+                aria-expanded="false"
+                aria-controls="system-panel-2"
+                id="system-btn-2"
+              >
+                <span class="system-num">02</span>
+                <div class="system-heading-wrap">
+                  <h3 class="system-name">
+                    Port of Rotterdam Live Telemetry Pipeline
+                  </h3>
+                  <p class="system-brief">
+                    Event-driven Go Lambda ingesting external hydro-meteo
+                    observations and publishing over MQTT.
+                  </p>
+                </div>
+                <span class="system-toggle-icon" aria-hidden="true">+</span>
+              </button>
+              <div
+                class="system-panel"
+                id="system-panel-2"
+                role="region"
+                aria-labelledby="system-btn-2"
+              >
+                <div class="system-panel__inner">
+                  <div class="system-panel__content">
+                    <div>
+                      <span class="system-detail-label">Integration</span>
+                      <p class="system-detail-text">
+                        Connected the external Port of Rotterdam observations
+                        REST API (live wind, tide, and current readings)
+                        directly into Trelleborg’s marine product ecosystem.
+                      </p>
+                    </div>
+                    <div>
+                      <span class="system-detail-label">Implementation</span>
+                      <p class="system-detail-text">
+                        Engineered a Go Lambda pipeline that fetches
+                        observations, normalizes and transforms payloads, and
+                        publishes real-time telemetry downstream over MQTT
+                        (Mosquitto).
+                      </p>
+                    </div>
+                    <div class="system-stack-row">
+                      <span class="micro-tag">Go</span>
+                      <span class="micro-tag">AWS Lambda</span>
+                      <span class="micro-tag">MQTT (Mosquitto)</span>
+                      <span class="micro-tag">External REST APIs</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- System 3 -->
+            <div class="system-row reveal" data-system="gmde-mvp">
+              <button
+                type="button"
+                class="system-trigger"
+                aria-expanded="false"
+                aria-controls="system-panel-3"
+                id="system-btn-3"
+              >
+                <span class="system-num">03</span>
+                <div class="system-heading-wrap">
+                  <h3 class="system-name">
+                    GMDE — Global Maritime Data Exchange
+                  </h3>
+                  <p class="system-brief">
+                    Interactive geospatial React/TypeScript web app for
+                    monitoring and creating maritime alerts.
+                  </p>
+                </div>
+                <span class="system-toggle-icon" aria-hidden="true">+</span>
+              </button>
+              <div
+                class="system-panel"
+                id="system-panel-3"
+                role="region"
+                aria-labelledby="system-btn-3"
+              >
+                <div class="system-panel__inner">
+                  <div class="system-panel__content">
+                    <div>
+                      <span class="system-detail-label">Product MVP</span>
+                      <p class="system-detail-text">
+                        Built a clean web interface visualizing live maritime
+                        alerts on Google Maps with geographic boundary filtering
+                        and structured alert creation workflows.
+                      </p>
+                    </div>
+                    <div>
+                      <span class="system-detail-label"
+                        >Frontend &amp; Delivery</span
+                      >
+                      <p class="system-detail-text">
+                        Developed with React, TypeScript, and Material UI and
+                        shipped continuously via automated GitLab Pages
+                        deployments.
+                      </p>
+                    </div>
+                    <div class="system-stack-row">
+                      <span class="micro-tag">React</span>
+                      <span class="micro-tag">TypeScript</span>
+                      <span class="micro-tag">Material UI</span>
+                      <span class="micro-tag">Google Maps</span>
+                      <span class="micro-tag">GitLab Pages</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- System 4 -->
+            <div class="system-row reveal" data-system="test-framework">
+              <button
+                type="button"
+                class="system-trigger"
+                aria-expanded="false"
+                aria-controls="system-panel-4"
+                id="system-btn-4"
+              >
+                <span class="system-num">04</span>
+                <div class="system-heading-wrap">
+                  <h3 class="system-name">
+                    GraphQL API Integration Test Harness
+                  </h3>
+                  <p class="system-brief">
+                    Reusable CI test framework validating auth, RBAC, and
+                    multi-tenant isolation on live APIs.
+                  </p>
+                </div>
+                <span class="system-toggle-icon" aria-hidden="true">+</span>
+              </button>
+              <div
+                class="system-panel"
+                id="system-panel-4"
+                role="region"
+                aria-labelledby="system-btn-4"
+              >
+                <div class="system-panel__inner">
+                  <div class="system-panel__content">
+                    <div>
+                      <span class="system-detail-label">Verification Scope</span>
+                      <p class="system-detail-text">
+                        Exercises deployed GraphQL endpoints end-to-end for
+                        Cognito authentication, role-based access control,
+                        strict tenant isolation, and cross-user resource
+                        sharing.
+                      </p>
+                    </div>
+                    <div>
+                      <span class="system-detail-label">CI Integration</span>
+                      <p class="system-detail-text">
+                        Co-developed for reuse across services and wired into
+                        GitLab CI pipelines with OIDC AWS auth, validated with
+                        the Newsletter service as proof of concept.
+                      </p>
+                    </div>
+                    <div class="system-stack-row">
+                      <span class="micro-tag">Go Testing</span>
+                      <span class="micro-tag">Testify</span>
+                      <span class="micro-tag">GraphQL / AppSync</span>
+                      <span class="micro-tag">GitLab CI/CD</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="section" id="skills" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-title-group">
+              <span class="section-index">03</span>
+              <h2 class="section-title" id="skills-heading">
+                Technical Capabilities
+              </h2>
+            </div>
+            <p class="section-note">
+              Filter by category or select a skill to trace it in Experience.
+            </p>
+          </div>
+
+          <div class="skill-tabs-wrap reveal">
+            <div
+              class="skill-tabs"
+              role="tablist"
+              aria-label="Skill categories"
+              id="skill-tabs"
+            >
+              <div
+                class="skill-tab-indicator"
+                id="skill-tab-indicator"
+                aria-hidden="true"
+              ></div>
+              <button
+                type="button"
+                role="tab"
+                class="skill-tab is-active"
+                aria-selected="true"
+                data-category="all"
+                id="tab-all"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="skill-tab"
+                aria-selected="false"
+                data-category="backend"
+                id="tab-backend"
+              >
+                Backend
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="skill-tab"
+                aria-selected="false"
+                data-category="aws"
+                id="tab-aws"
+              >
+                AWS Cloud
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="skill-tab"
+                aria-selected="false"
+                data-category="frontend"
+                id="tab-frontend"
+              >
+                Frontend
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="skill-tab"
+                aria-selected="false"
+                data-category="testing"
+                id="tab-testing"
+              >
+                Testing &amp; CI/CD
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="skill-tab"
+                aria-selected="false"
+                data-category="data"
+                id="tab-data"
+              >
+                Data &amp; Integration
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="skill-tab"
+                aria-selected="false"
+                data-category="ai"
+                id="tab-ai"
+              >
+                AI-Assisted
+              </button>
+            </div>
+          </div>
+
+          <div class="skills-grid reveal" id="skills-grid">
+            <div class="skill-group" data-group="backend">
+              <h3 class="skill-group-title">Backend Engineering</h3>
+              <div class="skill-pills">
+                <button type="button" class="skill-pill" data-skill="go">
+                  Go
+                </button>
+                <button type="button" class="skill-pill" data-skill="graphql">
+                  GraphQL
+                </button>
+                <button type="button" class="skill-pill" data-skill="appsync">
+                  AWS AppSync
+                </button>
+                <button type="button" class="skill-pill" data-skill="rest">
+                  RESTful APIs
+                </button>
+                <button type="button" class="skill-pill" data-skill="aws sdk">
+                  AWS SDK for Go v2
+                </button>
+                <button type="button" class="skill-pill" data-skill="java">
+                  Java
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="spring boot"
+                >
+                  Spring Boot
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="apache camel"
+                >
+                  Apache Camel
+                </button>
+              </div>
+            </div>
+
+            <div class="skill-group" data-group="aws">
+              <h3 class="skill-group-title">AWS Cloud &amp; Infrastructure</h3>
+              <div class="skill-pills">
+                <button type="button" class="skill-pill" data-skill="lambda">
+                  Lambda
+                </button>
+                <button type="button" class="skill-pill" data-skill="dynamodb">
+                  DynamoDB
+                </button>
+                <button type="button" class="skill-pill" data-skill="appsync">
+                  AppSync
+                </button>
+                <button type="button" class="skill-pill" data-skill="cognito">
+                  Cognito
+                </button>
+                <button type="button" class="skill-pill" data-skill="cdk">
+                  CDK (Go)
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="cloudformation"
+                >
+                  CloudFormation
+                </button>
+                <button type="button" class="skill-pill" data-skill="s3">
+                  S3
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="cloudfront"
+                >
+                  CloudFront
+                </button>
+                <button type="button" class="skill-pill" data-skill="route 53">
+                  Route 53
+                </button>
+                <button type="button" class="skill-pill" data-skill="acm">
+                  ACM
+                </button>
+                <button type="button" class="skill-pill" data-skill="aws">
+                  Secrets Manager
+                </button>
+                <button type="button" class="skill-pill" data-skill="iam">
+                  IAM
+                </button>
+                <button type="button" class="skill-pill" data-skill="eks">
+                  EKS
+                </button>
+              </div>
+            </div>
+
+            <div class="skill-group" data-group="frontend">
+              <h3 class="skill-group-title">Frontend</h3>
+              <div class="skill-pills">
+                <button type="button" class="skill-pill" data-skill="react">
+                  React
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="typescript"
+                >
+                  TypeScript
+                </button>
+                <button type="button" class="skill-pill" data-skill="vite">
+                  Vite
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="material ui"
+                >
+                  Material UI
+                </button>
+                <button type="button" class="skill-pill" data-skill="graphql">
+                  Apollo Client
+                </button>
+                <button type="button" class="skill-pill" data-skill="graphql">
+                  GraphQL Code Generator
+                </button>
+                <button type="button" class="skill-pill" data-skill="react">
+                  React Hook Form
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="typescript"
+                >
+                  Zod
+                </button>
+              </div>
+            </div>
+
+            <div class="skill-group" data-group="testing">
+              <h3 class="skill-group-title">Testing, DevOps &amp; CI/CD</h3>
+              <div class="skill-pills">
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="go testing"
+                >
+                  Go Testing
+                </button>
+                <button type="button" class="skill-pill" data-skill="testify">
+                  Testify
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="gitlab ci/cd"
+                >
+                  GitLab CI/CD
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="azure devops"
+                >
+                  Azure DevOps
+                </button>
+                <button type="button" class="skill-pill" data-skill="sonarqube">
+                  SonarQube
+                </button>
+                <button type="button" class="skill-pill" data-skill="testing">
+                  Postman / Bruno
+                </button>
+                <button type="button" class="skill-pill" data-skill="docker">
+                  Docker
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="kubernetes"
+                >
+                  Kubernetes
+                </button>
+                <button type="button" class="skill-pill" data-skill="testing">
+                  Git &amp; Make
+                </button>
+              </div>
+            </div>
+
+            <div class="skill-group" data-group="data">
+              <h3 class="skill-group-title">Databases &amp; Integration</h3>
+              <div class="skill-pills">
+                <button type="button" class="skill-pill" data-skill="dynamodb">
+                  DynamoDB (NoSQL)
+                </button>
+                <button type="button" class="skill-pill" data-skill="sql">
+                  MySQL
+                </button>
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="ms sql server"
+                >
+                  MS SQL Server
+                </button>
+                <button type="button" class="skill-pill" data-skill="mqtt">
+                  MQTT (Mosquitto)
+                </button>
+                <button type="button" class="skill-pill" data-skill="rest">
+                  External RESTful APIs
+                </button>
+              </div>
+            </div>
+
+            <div class="skill-group" data-group="ai">
+              <h3 class="skill-group-title">AI-Assisted Development</h3>
+              <div class="skill-pills">
+                <button
+                  type="button"
+                  class="skill-pill"
+                  data-skill="claude code"
+                >
+                  Claude Code
+                </button>
+                <button type="button" class="skill-pill" data-skill="codex">
+                  ChatGPT / Codex
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Certifications -->
+      <section
+        class="section"
+        id="credentials"
+        aria-labelledby="credentials-heading"
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-title-group">
+              <span class="section-index">04</span>
+              <h2 class="section-title" id="credentials-heading">
+                Education &amp; Certifications
+              </h2>
+            </div>
+          </div>
+
+          <div class="credentials-grid reveal">
+            <div>
+              <h3 class="cred-col-title">Education</h3>
+              <div class="cred-list">
+                <article class="cred-item">
+                  <h4 class="cred-title">Master of Computer Applications</h4>
+                  <p class="cred-org">
+                    The Maharaja Sayajirao University of Baroda
+                  </p>
+                  <p class="cred-meta">2018 — 2021 · CGPA: 6.9</p>
+                </article>
+                <article class="cred-item">
+                  <h4 class="cred-title">Bachelor of Computer Applications</h4>
+                  <p class="cred-org">
+                    The Maharaja Sayajirao University of Baroda
+                  </p>
+                  <p class="cred-meta">2015 — 2018 · CGPA: 7.28</p>
+                </article>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="cred-col-title">Certifications</h3>
+              <div class="cred-list">
+                <article class="cred-item">
+                  <h4 class="cred-title">
+                    AWS Essential Training for Developers
+                  </h4>
+                  <p class="cred-org">
+                    LinkedIn Learning — EC2, S3, Lambda, RDS, DynamoDB, ECS
+                  </p>
+                  <p class="cred-meta">Issued Mar 2025</p>
+                </article>
+                <article class="cred-item">
+                  <h4 class="cred-title">
+                    The Complete Prompt Engineering for AI Bootcamp
+                  </h4>
+                  <p class="cred-org">Udemy</p>
+                  <p class="cred-meta">Issued Mar 2025</p>
+                </article>
+                <article class="cred-item">
+                  <h4 class="cred-title">
+                    Career Essentials in Generative AI
+                  </h4>
+                  <p class="cred-org">Microsoft and LinkedIn</p>
+                  <p class="cred-meta">Issued Aug 2024</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section
+        class="contact-section"
+        id="contact"
+        aria-labelledby="contact-heading"
+      >
+        <div class="container">
+          <div class="contact-panel reveal">
+            <div>
+              <span class="section-index">05 / CONTACT</span>
+              <h2 class="contact-heading" id="contact-heading">
+                Let’s build reliable cloud software.
+              </h2>
+              <p class="contact-lead">
+                Always glad to connect regarding backend architecture, Go &amp;
+                AWS serverless systems, or collaborative engineering teams
+                across time zones.
+              </p>
+            </div>
+
+            <div class="contact-links">
+              <a
+                href="mailto:ksisodiya90@gmail.com"
+                class="contact-row"
+                id="contact-email-link"
+              >
+                <span class="contact-row__label">Email</span>
+                <span class="contact-row__value">ksisodiya90@gmail.com ↗</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ksisodiya90"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-row"
+                id="contact-linkedin-link"
+              >
+                <span class="contact-row__label">LinkedIn</span>
+                <span class="contact-row__value"
+                  >linkedin.com/in/ksisodiya90 ↗</span
+                >
+              </a>
+              <a
+                href="tel:+917509718594"
+                class="contact-row"
+                id="contact-phone-link"
+              >
+                <span class="contact-row__label">Phone</span>
+                <span class="contact-row__value">+91-7509718594</span>
+              </a>
+              <div class="contact-row">
+                <span class="contact-row__label">Location</span>
+                <span class="contact-row__value"
+                  >Ahmedabad, Gujarat, India</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="footer-year">2026</span> Karan Sisodiya</span>
+        <div class="footer-actions">
+          <button type="button" class="footer-link" id="print-resume-btn">
+            Print / Save PDF
+          </button>
+          <a href="#top" class="footer-link" id="back-to-top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Live toast feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

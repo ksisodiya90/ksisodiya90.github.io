@@ -107,89 +107,12 @@
             <span class="gh-label">GitHub ↗</span>
           </a>
 
-          <div class="theme-menu-wrap js-only">
-            <button type="button" class="icon-btn" id="theme-menu-btn" aria-label="Open theme studio" aria-expanded="false" aria-controls="theme-popover" aria-haspopup="menu" title="Theme Studio (T)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 3v18M12 12l6.4 6.4M12 12l6.4-6.4" stroke-linecap="round" />
-              </svg>
-            </button>
-
-            <div class="theme-popover" id="theme-popover" role="menu" aria-label="Color themes">
-              <div class="theme-popover__head">
-                <span class="theme-popover__title">Theme Studio · 6 Palettes</span>
-                <button type="button" class="theme-auto-btn" id="theme-auto-btn">Auto (OS)</button>
-              </div>
-              <div class="theme-grid">
-                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="alabaster">
-                  <span class="theme-option__top">
-                    <span class="theme-swatch-bar" aria-hidden="true">
-                      <span class="theme-dot" style="background:#f9f8f5"></span>
-                      <span class="theme-dot" style="background:#161e27"></span>
-                      <span class="theme-dot" style="background:#1b6474"></span>
-                    </span>
-                    <span class="theme-option__tag">Light</span>
-                  </span>
-                  <span>Alabaster</span>
-                </button>
-                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="tidewater">
-                  <span class="theme-option__top">
-                    <span class="theme-swatch-bar" aria-hidden="true">
-                      <span class="theme-dot" style="background:#f2f6f7"></span>
-                      <span class="theme-dot" style="background:#122129"></span>
-                      <span class="theme-dot" style="background:#146373"></span>
-                    </span>
-                    <span class="theme-option__tag">Mist</span>
-                  </span>
-                  <span>Tidewater</span>
-                </button>
-                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="sandstone">
-                  <span class="theme-option__top">
-                    <span class="theme-swatch-bar" aria-hidden="true">
-                      <span class="theme-dot" style="background:#f7f3eb"></span>
-                      <span class="theme-dot" style="background:#201d18"></span>
-                      <span class="theme-dot" style="background:#185e6b"></span>
-                    </span>
-                    <span class="theme-option__tag">Warm</span>
-                  </span>
-                  <span>Sandstone</span>
-                </button>
-                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="chartroom">
-                  <span class="theme-option__top">
-                    <span class="theme-swatch-bar" aria-hidden="true">
-                      <span class="theme-dot" style="background:#12171d"></span>
-                      <span class="theme-dot" style="background:#f1efea"></span>
-                      <span class="theme-dot" style="background:#56bfc9"></span>
-                    </span>
-                    <span class="theme-option__tag">Dark</span>
-                  </span>
-                  <span>Chartroom</span>
-                </button>
-                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="abyss">
-                  <span class="theme-option__top">
-                    <span class="theme-swatch-bar" aria-hidden="true">
-                      <span class="theme-dot" style="background:#0b141a"></span>
-                      <span class="theme-dot" style="background:#edf4f6"></span>
-                      <span class="theme-dot" style="background:#4ec8d4"></span>
-                    </span>
-                    <span class="theme-option__tag">Ocean</span>
-                  </span>
-                  <span>Abyss</span>
-                </button>
-                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="graphite">
-                  <span class="theme-option__top">
-                    <span class="theme-swatch-bar" aria-hidden="true">
-                      <span class="theme-dot" style="background:#111315"></span>
-                      <span class="theme-dot" style="background:#f5f6f7"></span>
-                      <span class="theme-dot" style="background:#5cc8d4"></span>
-                    </span>
-                    <span class="theme-option__tag">Mono</span>
-                  </span>
-                  <span>Graphite</span>
-                </button>
-              </div>
-            </div>
-          </div>
+          <button type="button" class="icon-btn js-only" id="theme-menu-btn" data-open-modal="theme-modal" aria-label="Open theme studio" title="Theme Studio (T)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3v18M12 12l6.4 6.4M12 12l6.4-6.4" stroke-linecap="round" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>
@@ -895,6 +818,98 @@
           <span class="kbd">ESC</span>
         </div>
         <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+      </div>
+    </div>
+
+    <!-- POPUP 4: THEME STUDIO MODAL / MOBILE BOTTOM SHEET -->
+    <div class="modal-backdrop js-only" id="theme-modal" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog--sm" data-sheet>
+        <div class="modal-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <span class="modal-kicker">Appearance · 6 Palettes</span>
+            <h3 class="modal-title" id="theme-modal-title">Theme Studio</h3>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close theme studio">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="theme-grid">
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="alabaster">
+              <span class="theme-option__top">
+                <span class="theme-swatch-bar" aria-hidden="true">
+                  <span class="theme-dot" style="background:#f9f8f5"></span>
+                  <span class="theme-dot" style="background:#161e27"></span>
+                  <span class="theme-dot" style="background:#1b6474"></span>
+                </span>
+                <span class="theme-option__tag">Light</span>
+              </span>
+              <span>Alabaster</span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="tidewater">
+              <span class="theme-option__top">
+                <span class="theme-swatch-bar" aria-hidden="true">
+                  <span class="theme-dot" style="background:#f2f6f7"></span>
+                  <span class="theme-dot" style="background:#122129"></span>
+                  <span class="theme-dot" style="background:#146373"></span>
+                </span>
+                <span class="theme-option__tag">Mist</span>
+              </span>
+              <span>Tidewater</span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="sandstone">
+              <span class="theme-option__top">
+                <span class="theme-swatch-bar" aria-hidden="true">
+                  <span class="theme-dot" style="background:#f7f3eb"></span>
+                  <span class="theme-dot" style="background:#201d18"></span>
+                  <span class="theme-dot" style="background:#185e6b"></span>
+                </span>
+                <span class="theme-option__tag">Warm</span>
+              </span>
+              <span>Sandstone</span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="chartroom">
+              <span class="theme-option__top">
+                <span class="theme-swatch-bar" aria-hidden="true">
+                  <span class="theme-dot" style="background:#12171d"></span>
+                  <span class="theme-dot" style="background:#f1efea"></span>
+                  <span class="theme-dot" style="background:#56bfc9"></span>
+                </span>
+                <span class="theme-option__tag">Dark</span>
+              </span>
+              <span>Chartroom</span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="abyss">
+              <span class="theme-option__top">
+                <span class="theme-swatch-bar" aria-hidden="true">
+                  <span class="theme-dot" style="background:#0b141a"></span>
+                  <span class="theme-dot" style="background:#edf4f6"></span>
+                  <span class="theme-dot" style="background:#4ec8d4"></span>
+                </span>
+                <span class="theme-option__tag">Ocean</span>
+              </span>
+              <span>Abyss</span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="graphite">
+              <span class="theme-option__top">
+                <span class="theme-swatch-bar" aria-hidden="true">
+                  <span class="theme-dot" style="background:#111315"></span>
+                  <span class="theme-dot" style="background:#f5f6f7"></span>
+                  <span class="theme-dot" style="background:#5cc8d4"></span>
+                </span>
+                <span class="theme-option__tag">Mono</span>
+              </span>
+              <span>Graphite</span>
+            </button>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn--secondary" id="theme-auto-btn">Match Device (Auto)</button>
+          <button type="button" class="btn btn--ghost" data-close-modal>Done</button>
+        </div>
       </div>
     </div>
 

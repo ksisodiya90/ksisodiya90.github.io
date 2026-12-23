@@ -222,8 +222,7 @@
   });
 
   /* 6. Theme Studio Engine (6 Curated Themes + OS Auto Mode) */
-  const themeBtn = document.getElementById('theme-menu-btn');
-  const themePopover = document.getElementById('theme-popover');
+  const themeModal = document.getElementById('theme-modal');
   const themeAutoBtn = document.getElementById('theme-auto-btn');
   const themeOptions = Array.from(document.querySelectorAll('[data-theme-choice]'));
   const metaThemeColor = document.getElementById('meta-theme-color');
@@ -252,39 +251,25 @@
   }
 
   function closeThemePopover() {
-    if (!themePopover || !themeBtn) return;
-    themePopover.classList.remove('is-open');
-    themeBtn.setAttribute('aria-expanded', 'false');
+    if (themeModal && themeModal.classList.contains('is-open')) {
+      closeAllModals();
+    }
   }
 
-  if (themeBtn && themePopover) {
-    themeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = themePopover.classList.toggle('is-open');
-      themeBtn.setAttribute('aria-expanded', String(open));
+  themeOptions.forEach((opt) => {
+    opt.addEventListener('click', () => {
+      applyTheme(opt.dataset.themeChoice, { persist: true, announce: true });
+      closeAllModals();
     });
+  });
 
-    themeOptions.forEach((opt) => {
-      opt.addEventListener('click', () => {
-        applyTheme(opt.dataset.themeChoice, { persist: true, announce: true });
-        closeThemePopover();
-      });
-    });
-
-    if (themeAutoBtn) {
-      themeAutoBtn.addEventListener('click', () => {
-        safeRemove('ks-theme');
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        applyTheme(prefersDark ? 'chartroom' : 'alabaster', { persist: false, announce: false });
-        showToast('Theme: Auto (OS)');
-        closeThemePopover();
-      });
-    }
-
-    document.addEventListener('click', (e) => {
-      if (!themePopover.contains(e.target) && !themeBtn.contains(e.target)) {
-        closeThemePopover();
-      }
+  if (themeAutoBtn) {
+    themeAutoBtn.addEventListener('click', () => {
+      safeRemove('ks-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(prefersDark ? 'chartroom' : 'alabaster', { persist: false, announce: false });
+      showToast('Theme: Auto (OS)');
+      closeAllModals();
     });
   }
 
@@ -845,9 +830,8 @@
     const numIdx = ['1', '2', '3', '4', '5'].indexOf(e.key);
     if (numIdx !== -1) {
       navigateTo(PAGES[numIdx]);
-    } else if (e.key.toLowerCase() === 't' && themeBtn && themePopover) {
-      const open = themePopover.classList.toggle('is-open');
-      themeBtn.setAttribute('aria-expanded', String(open));
+    } else if (e.key.toLowerCase() === 't' && themeModal) {
+      openModal(themeModal);
     }
   });
 

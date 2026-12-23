@@ -1,5 +1,5 @@
 /* Karan Sisodiya — 2-Tab Interactive Resume App Engine
-   Animated SVG Walkthroughs · Recruiter Brief · 1-Tap Dark/Light + 6-Palette Studio */
+   Animated SVG Walkthroughs · Contact & Quick Summary · 1-Tap Dark/Light + 6-Palette Studio */
 
 (function () {
   'use strict';
@@ -74,11 +74,11 @@
     });
   });
 
-  const copyBriefBtn = document.getElementById('copy-brief-btn');
-  const briefTextEl = document.getElementById('recruiter-brief-text');
-  if (copyBriefBtn && briefTextEl) {
-    copyBriefBtn.addEventListener('click', () => {
-      copyText(briefTextEl.textContent.trim(), 'Recruiter brief copied to clipboard');
+  const copySummaryBtn = document.getElementById('copy-summary-btn');
+  const summaryTextEl = document.getElementById('quick-summary-text');
+  if (copySummaryBtn && summaryTextEl) {
+    copySummaryBtn.addEventListener('click', () => {
+      copyText(summaryTextEl.textContent.trim(), 'Quick summary copied to clipboard');
     });
   }
 
@@ -837,12 +837,11 @@
     { label: 'Go to Experience & Credentials', meta: 'Tab 2', run: () => navigateTo('experience') },
     { label: 'Jump to Skills', meta: 'Section', run: () => navigateTo('skills') },
     { label: 'Jump to Projects', meta: 'Section', run: () => navigateTo('projects') },
-    { label: 'Open Recruiter Brief (Copy 5-Line Summary)', meta: 'Popup', run: () => openModal(document.getElementById('brief-modal')) },
+    { label: 'Open Contact & Quick Summary', meta: 'Popup', run: () => openModal(document.getElementById('contact-modal')) },
     { label: 'Play Serverless Go GraphQL Services Flow', meta: 'Walkthrough', run: () => openSystemModal('graphql-platform') },
     { label: 'Play Water-Level Telemetry Pipeline Flow', meta: 'Walkthrough', run: () => openSystemModal('telemetry-pipeline') },
     { label: 'Play GraphQL API Test Harness Flow', meta: 'Walkthrough', run: () => openSystemModal('test-harness') },
     { label: 'Play Maritime Alert Map MVP Flow', meta: 'Walkthrough', run: () => openSystemModal('gmde-mvp') },
-    { label: 'Open Quick Contact', meta: 'Popup', run: () => openModal(document.getElementById('contact-modal')) },
     { label: 'Open Theme Studio (6 Palettes)', meta: 'Theme · T', run: () => openModal(themeModal) },
     { label: 'Copy Email (ksisodiya90@gmail.com)', meta: 'Action', run: () => copyText('ksisodiya90@gmail.com', 'Copied ksisodiya90@gmail.com to clipboard') },
     { label: 'Print / Save PDF', meta: 'Action', run: () => window.print() },

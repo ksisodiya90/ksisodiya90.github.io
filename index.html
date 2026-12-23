@@ -88,12 +88,12 @@
         </nav>
 
         <div class="header-actions">
-          <button type="button" class="header-pill-btn js-only" id="header-brief-btn" data-open-modal="brief-modal" title="Copy 5-line recruiter summary">
+          <button type="button" class="header-pill-btn js-only" id="header-contact-btn" data-open-modal="contact-modal" title="Contact details &amp; copyable quick summary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <rect x="9" y="9" width="11" height="11" rx="2" />
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <span>Recruiter <span class="brief-label-extra">Brief</span></span>
+            <span>Contact</span>
           </button>
 
           <button type="button" class="icon-btn js-only" id="open-cmd-btn" aria-label="Quick jump menu" title="Quick jump (⌘K / Ctrl+K)">
@@ -674,7 +674,7 @@
         <span>© <span id="footer-year">2026</span> Karan Sisodiya · Ahmedabad, India</span>
         <div class="footer-actions">
           <a href="https://github.com/ksisodiya90/ksisodiya90.github.io" target="_blank" rel="noopener noreferrer" class="footer-link" id="footer-source-link">Source ↗</a>
-          <button type="button" class="footer-link js-only" data-open-modal="brief-modal">Recruiter Brief</button>
+          <button type="button" class="footer-link js-only" data-open-modal="contact-modal">Contact &amp; Summary</button>
           <button type="button" class="footer-link js-only" id="print-resume-btn">Print / Save PDF</button>
         </div>
       </div>
@@ -696,12 +696,12 @@
           </svg>
           <span>Experience</span>
         </a>
-        <button type="button" class="dock-item" data-open-modal="brief-modal">
+        <button type="button" class="dock-item" data-open-modal="contact-modal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <rect x="9" y="9" width="11" height="11" rx="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span>Recruiter Brief</span>
+          <span>Contact</span>
         </button>
       </div>
     </nav>
@@ -732,44 +732,14 @@
       </div>
     </div>
 
-    <!-- POPUP 2: 1-CLICK RECRUITER BRIEF MODAL -->
-    <div class="modal-backdrop js-only" id="brief-modal" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title" aria-hidden="true">
-      <div class="modal-dialog modal-dialog--sm" data-sheet>
-        <div class="modal-handle" aria-hidden="true"></div>
-        <div class="modal-head">
-          <div>
-            <span class="modal-kicker">Ready for Slack · Email · ATS</span>
-            <h3 class="modal-title" id="brief-modal-title">Recruiter Brief</h3>
-          </div>
-          <button type="button" class="icon-btn" data-close-modal aria-label="Close recruiter brief">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
-            </svg>
-          </button>
-        </div>
-        <div class="modal-body">
-          <p class="modal-text">A clean 5-line snapshot of Karan’s background you can copy and share with your hiring team in one click.</p>
-          <div class="brief-box" id="recruiter-brief-text">Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)
-Experience: 5 years (Trelleborg Marine Systems · TCS · MSU Baroda)
-Core Stack: Go, AWS Lambda, AppSync GraphQL, DynamoDB, Cognito, MQTT, Java/Spring Boot, AWS EKS, React/TS
-Availability: Open to new roles · 60 days notice · Ahmedabad, India
-Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com/ksisodiya90 | ksisodiya90@gmail.com</div>
-        </div>
-        <div class="modal-foot">
-          <button type="button" class="btn btn--primary" id="copy-brief-btn">Copy Brief</button>
-          <a href="./assets/Resume_Karan_Sisodiya.pdf" download="Resume_Karan_Sisodiya.pdf" class="btn btn--secondary">Download PDF ↓</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- POPUP 3: QUICK CONTACT MODAL -->
+    <!-- POPUP 2: CONTACT & COPYABLE QUICK SUMMARY MODAL -->
     <div class="modal-backdrop js-only" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true">
       <div class="modal-dialog modal-dialog--sm" data-sheet>
         <div class="modal-handle" aria-hidden="true"></div>
         <div class="modal-head">
           <div>
-            <span class="modal-kicker">Availability · 60 Days Notice</span>
-            <h3 class="modal-title" id="contact-modal-title">Get in touch</h3>
+            <span class="modal-kicker">Open to new roles · 60 days notice · Ahmedabad</span>
+            <h3 class="modal-title" id="contact-modal-title">Contact</h3>
           </div>
           <button type="button" class="icon-btn" data-close-modal aria-label="Close contact popup">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -778,7 +748,6 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
           </button>
         </div>
         <div class="modal-body">
-          <p class="modal-text">Based in Ahmedabad, India and open to backend &amp; AWS cloud engineering roles (60 days notice period).</p>
           <div class="contact-links">
             <div class="contact-row">
               <span class="contact-row__label">Email</span>
@@ -796,10 +765,22 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
               <span class="contact-row__value">github.com/ksisodiya90 ↗</span>
             </a>
           </div>
+
+          <div class="summary-block">
+            <div class="summary-block__head">
+              <span class="modal-label" style="margin:0">Quick Summary</span>
+              <span class="summary-block__hint">Copyable 5-line snapshot</span>
+            </div>
+            <div class="brief-box" id="quick-summary-text">Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)
+Experience: 5 years (Trelleborg Marine Systems · TCS · MSU Baroda)
+Core Stack: Go, AWS Lambda, AppSync GraphQL, DynamoDB, Cognito, MQTT, Java/Spring Boot, AWS EKS, React/TS
+Availability: Open to new roles · 60 days notice · Ahmedabad, India
+Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com/ksisodiya90 | ksisodiya90@gmail.com</div>
+          </div>
         </div>
         <div class="modal-foot">
-          <button type="button" class="btn btn--secondary" data-open-modal="brief-modal">Recruiter Brief</button>
-          <button type="button" class="btn btn--ghost" data-close-modal>Close</button>
+          <button type="button" class="btn btn--primary" id="copy-summary-btn">Copy Summary</button>
+          <a href="./assets/Resume_Karan_Sisodiya.pdf" download="Resume_Karan_Sisodiya.pdf" class="btn btn--secondary">Download PDF ↓</a>
         </div>
       </div>
     </div>

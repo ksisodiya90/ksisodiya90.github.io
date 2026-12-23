@@ -1286,15 +1286,35 @@ a.contact-row__value:hover { color: var(--accent); }
   border-top: 1px solid var(--border);
 }
 
-/* Recruiter Brief Card inside Modal */
+/* Quick Summary Block inside Contact Modal */
+.summary-block {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.summary-block__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.summary-block__hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
 .brief-box {
-  padding: 1rem 1.1rem;
+  padding: 0.85rem 1rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--bg);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.68;
+  font-size: 0.78rem;
+  line-height: 1.62;
   color: var(--ink-primary);
   white-space: pre-wrap;
 }
@@ -1456,7 +1476,7 @@ html.no-js .no-js-details { display: block; margin-top: 0.85rem; }
 @media (max-width: 960px) and (min-width: 681px) {
   .brand-name-text { display: none; }
   .app-nav__link { padding: 0.4rem 0.72rem; font-size: 0.82rem; }
-  .brief-label-extra, .cmd-kbd-wrap { display: none; }
+  .cmd-kbd-wrap { display: none; }
 }
 
 @media (max-width: 860px) {
@@ -1480,7 +1500,7 @@ html.no-js .no-js-details { display: block; margin-top: 0.85rem; }
 /* Mobile App Mode (<= 680px): 1-Tap Dark Toggle + Bottom Dock + Slide-Up Sheets */
 @media (max-width: 680px) {
   .app-nav,
-  #header-brief-btn,
+  #header-contact-btn,
   #open-cmd-btn { display: none; }
 
   .icon-btn { width: 2.5rem; height: 2.5rem; }

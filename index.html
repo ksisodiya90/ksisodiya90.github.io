@@ -2,10 +2,11 @@
 <html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)</title>
     <meta name="description" content="Interactive resume of Karan Sisodiya, Backend and AWS Cloud Software Engineer working with Go, AWS AppSync GraphQL, Lambda, DynamoDB, Cognito, and Java microservices." />
     <meta name="author" content="Karan Sisodiya" />
+    <meta name="theme-color" content="#f9f8f5" id="meta-theme-color" />
     <link rel="canonical" href="https://ksisodiya90.github.io/" />
 
     <meta property="og:title" content="Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)" />
@@ -53,28 +54,31 @@
       (function () {
         var root = document.documentElement;
         root.classList.remove('no-js');
-        var saved = localStorage.getItem('ks-theme');
-        var valid = ['alabaster', 'chartroom', 'tidewater', 'abyss'];
+        var saved = null;
+        try { saved = localStorage.getItem('ks-theme'); } catch (e) {}
+        var valid = ['alabaster', 'tidewater', 'sandstone', 'chartroom', 'abyss', 'graphite'];
         if (saved === 'dark') saved = 'chartroom';
         if (saved === 'light') saved = 'alabaster';
-        if (valid.indexOf(saved) !== -1) {
-          root.setAttribute('data-theme', saved);
-        } else {
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          root.setAttribute('data-theme', prefersDark ? 'chartroom' : 'alabaster');
-        }
+        var chosen = valid.indexOf(saved) !== -1
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'chartroom' : 'alabaster');
+        root.setAttribute('data-theme', chosen);
       })();
     </script>
   </head>
   <body>
     <a class="sr-only" href="#main-content">Skip to main content</a>
 
-    <!-- Persistent App Header -->
+    <div class="scroll-progress js-only" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Adaptive App Header -->
     <header class="app-header" id="site-header">
       <div class="container header-bar">
-        <a href="#overview" class="brand-mark" data-route="overview" id="brand-home">
+        <a href="#overview" class="brand-mark" data-route="overview" id="brand-home" aria-label="Karan Sisodiya — Overview">
           <span class="brand-monogram" aria-hidden="true">KS</span>
-          <span>Karan Sisodiya</span>
+          <span class="brand-name-text">Karan Sisodiya</span>
         </a>
 
         <nav class="app-nav" id="app-nav" aria-label="Primary pages">
@@ -87,15 +91,24 @@
         </nav>
 
         <div class="header-actions">
-          <button type="button" class="cmd-btn js-only" id="open-cmd-btn" aria-label="Open quick jump menu">
-            <span>Jump</span>
-            <span class="kbd">⌘K</span>
+          <button type="button" class="cmd-btn js-only" id="open-cmd-btn" aria-label="Open quick jump menu" title="Quick jump (⌘K / Ctrl+K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <span class="cmd-label">Jump</span>
+            <span class="kbd cmd-kbd-wrap">⌘K</span>
           </button>
 
-          <a href="https://github.com/ksisodiya90" target="_blank" rel="noopener noreferrer" class="header-github-link" id="nav-github-link">GitHub ↗</a>
+          <a href="https://github.com/ksisodiya90" target="_blank" rel="noopener noreferrer" class="header-github-link" id="nav-github-link" aria-label="GitHub profile">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2z" />
+            </svg>
+            <span class="gh-label">GitHub ↗</span>
+          </a>
 
           <div class="theme-menu-wrap js-only">
-            <button type="button" class="icon-btn" id="theme-menu-btn" aria-label="Choose theme" aria-expanded="false" aria-controls="theme-popover" aria-haspopup="menu" title="Switch theme">
+            <button type="button" class="icon-btn" id="theme-menu-btn" aria-label="Open theme studio" aria-expanded="false" aria-controls="theme-popover" aria-haspopup="menu" title="Theme Studio (T)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 3v18M12 12l6.4 6.4M12 12l6.4-6.4" stroke-linecap="round" />
@@ -103,63 +116,86 @@
             </button>
 
             <div class="theme-popover" id="theme-popover" role="menu" aria-label="Color themes">
-              <div class="theme-popover__title">Appearance</div>
-              <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="alabaster">
-                <span class="theme-option__left">
-                  <span class="theme-swatch" style="background:#f9f8f5; --swatch-accent:#1b6474;"></span>
+              <div class="theme-popover__head">
+                <span class="theme-popover__title">Theme Studio · 6 Palettes</span>
+                <button type="button" class="theme-auto-btn" id="theme-auto-btn">Auto (OS)</button>
+              </div>
+              <div class="theme-grid">
+                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="alabaster">
+                  <span class="theme-option__top">
+                    <span class="theme-swatch-bar" aria-hidden="true">
+                      <span class="theme-dot" style="background:#f9f8f5"></span>
+                      <span class="theme-dot" style="background:#161e27"></span>
+                      <span class="theme-dot" style="background:#1b6474"></span>
+                    </span>
+                    <span class="theme-option__tag">Light</span>
+                  </span>
                   <span>Alabaster</span>
-                </span>
-                <span class="theme-option__tag">Light</span>
-              </button>
-              <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="chartroom">
-                <span class="theme-option__left">
-                  <span class="theme-swatch" style="background:#12171d; --swatch-accent:#56bfc9;"></span>
-                  <span>Chartroom</span>
-                </span>
-                <span class="theme-option__tag">Dark</span>
-              </button>
-              <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="tidewater">
-                <span class="theme-option__left">
-                  <span class="theme-swatch" style="background:#f2f6f7; --swatch-accent:#146373;"></span>
+                </button>
+                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="tidewater">
+                  <span class="theme-option__top">
+                    <span class="theme-swatch-bar" aria-hidden="true">
+                      <span class="theme-dot" style="background:#f2f6f7"></span>
+                      <span class="theme-dot" style="background:#122129"></span>
+                      <span class="theme-dot" style="background:#146373"></span>
+                    </span>
+                    <span class="theme-option__tag">Mist</span>
+                  </span>
                   <span>Tidewater</span>
-                </span>
-                <span class="theme-option__tag">Mist</span>
-              </button>
-              <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="abyss">
-                <span class="theme-option__left">
-                  <span class="theme-swatch" style="background:#0b141a; --swatch-accent:#4ec8d4;"></span>
+                </button>
+                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="sandstone">
+                  <span class="theme-option__top">
+                    <span class="theme-swatch-bar" aria-hidden="true">
+                      <span class="theme-dot" style="background:#f7f3eb"></span>
+                      <span class="theme-dot" style="background:#201d18"></span>
+                      <span class="theme-dot" style="background:#185e6b"></span>
+                    </span>
+                    <span class="theme-option__tag">Warm</span>
+                  </span>
+                  <span>Sandstone</span>
+                </button>
+                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="chartroom">
+                  <span class="theme-option__top">
+                    <span class="theme-swatch-bar" aria-hidden="true">
+                      <span class="theme-dot" style="background:#12171d"></span>
+                      <span class="theme-dot" style="background:#f1efea"></span>
+                      <span class="theme-dot" style="background:#56bfc9"></span>
+                    </span>
+                    <span class="theme-option__tag">Dark</span>
+                  </span>
+                  <span>Chartroom</span>
+                </button>
+                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="abyss">
+                  <span class="theme-option__top">
+                    <span class="theme-swatch-bar" aria-hidden="true">
+                      <span class="theme-dot" style="background:#0b141a"></span>
+                      <span class="theme-dot" style="background:#edf4f6"></span>
+                      <span class="theme-dot" style="background:#4ec8d4"></span>
+                    </span>
+                    <span class="theme-option__tag">Ocean</span>
+                  </span>
                   <span>Abyss</span>
-                </span>
-                <span class="theme-option__tag">Deep</span>
-              </button>
+                </button>
+                <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="graphite">
+                  <span class="theme-option__top">
+                    <span class="theme-swatch-bar" aria-hidden="true">
+                      <span class="theme-dot" style="background:#111315"></span>
+                      <span class="theme-dot" style="background:#f5f6f7"></span>
+                      <span class="theme-dot" style="background:#5cc8d4"></span>
+                    </span>
+                    <span class="theme-option__tag">Mono</span>
+                  </span>
+                  <span>Graphite</span>
+                </button>
+              </div>
             </div>
           </div>
-
-          <button type="button" class="icon-btn mobile-menu-btn js-only" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
-            </svg>
-          </button>
         </div>
       </div>
-
-      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-        <ul class="mobile-nav__list">
-          <li><a href="#overview" data-route="overview">Overview</a></li>
-          <li><a href="#experience" data-route="experience">Experience</a></li>
-          <li><a href="#projects" data-route="projects">Projects</a></li>
-          <li><a href="#skills" data-route="skills">Skills</a></li>
-          <li><a href="#credentials" data-route="credentials">Credentials &amp; Contact</a></li>
-          <li><a href="https://github.com/ksisodiya90" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-          <li><a href="./assets/Resume_Karan_Sisodiya.pdf" download="Resume_Karan_Sisodiya.pdf">Download Resume PDF ↓</a></li>
-        </ul>
-      </nav>
     </header>
 
     <main id="main-content" class="app-main">
-      <!-- ================================================================
-           PAGE 1: OVERVIEW
-           ================================================================ -->
+      <!-- PAGE 1: OVERVIEW -->
       <section class="app-page is-active" id="overview" data-page="overview" aria-labelledby="hero-heading">
         <div class="container">
           <div class="hero-eyebrow stagger" style="--i:0">
@@ -231,7 +267,7 @@
           </div>
 
           <!-- Lead Story: Featured Engineering Case Study -->
-          <article class="case-study stagger" style="--i:6" aria-labelledby="case-study-heading">
+          <article class="case-study spotlight-card stagger" style="--i:6" aria-labelledby="case-study-heading">
             <div class="case-study__head">
               <div>
                 <span class="case-study__kicker">Featured Engineering Decision · Case Study</span>
@@ -255,9 +291,8 @@
             </div>
           </article>
 
-          <!-- Plain Page Directory -->
           <div class="directory-grid stagger" style="--i:7">
-            <a href="#experience" class="dir-card" data-route="experience">
+            <a href="#experience" class="dir-card spotlight-card" data-route="experience">
               <div class="dir-card__top">
                 <span>01 / EXPERIENCE</span>
                 <span class="dir-card__arrow" aria-hidden="true">→</span>
@@ -268,7 +303,7 @@
               </div>
             </a>
 
-            <a href="#projects" class="dir-card" data-route="projects">
+            <a href="#projects" class="dir-card spotlight-card" data-route="projects">
               <div class="dir-card__top">
                 <span>02 / PROJECTS</span>
                 <span class="dir-card__arrow" aria-hidden="true">→</span>
@@ -279,7 +314,7 @@
               </div>
             </a>
 
-            <a href="#skills" class="dir-card" data-route="skills">
+            <a href="#skills" class="dir-card spotlight-card" data-route="skills">
               <div class="dir-card__top">
                 <span>03 / SKILLS</span>
                 <span class="dir-card__arrow" aria-hidden="true">→</span>
@@ -293,9 +328,7 @@
         </div>
       </section>
 
-      <!-- ================================================================
-           PAGE 2: EXPERIENCE
-           ================================================================ -->
+      <!-- PAGE 2: EXPERIENCE -->
       <section class="app-page" id="experience" data-page="experience" aria-labelledby="experience-heading">
         <div class="container">
           <div class="page-head stagger" style="--i:0">
@@ -326,7 +359,6 @@
           </div>
 
           <div class="experience-list">
-            <!-- Role 1: Trelleborg -->
             <article class="role-card stagger" style="--i:2" data-role="trelleborg">
               <div class="role-meta">
                 <div class="role-period">Jun 2025 — Present</div>
@@ -376,7 +408,6 @@
               </div>
             </article>
 
-            <!-- Role 2: TCS -->
             <article class="role-card stagger" style="--i:3" data-role="tcs">
               <div class="role-meta">
                 <div class="role-period">Aug 2021 — May 2025</div>
@@ -405,7 +436,6 @@
               </div>
             </article>
 
-            <!-- Role 3: MSU -->
             <article class="role-card stagger" style="--i:4" data-role="msu">
               <div class="role-meta">
                 <div class="role-period">Feb 2020 — Feb 2021</div>
@@ -431,9 +461,7 @@
         </div>
       </section>
 
-      <!-- ================================================================
-           PAGE 3: PROJECTS
-           ================================================================ -->
+      <!-- PAGE 3: PROJECTS -->
       <section class="app-page" id="projects" data-page="projects" aria-labelledby="projects-heading">
         <div class="container">
           <div class="page-head stagger" style="--i:0">
@@ -445,8 +473,7 @@
           </div>
 
           <div class="systems-grid">
-            <!-- Project 1 -->
-            <article class="system-card stagger" style="--i:1">
+            <article class="system-card spotlight-card stagger" style="--i:1">
               <div>
                 <div class="system-card__meta">
                   <span>01 · BACKEND &amp; AUTH</span>
@@ -469,8 +496,7 @@
               </div>
             </article>
 
-            <!-- Project 2 -->
-            <article class="system-card stagger" style="--i:2">
+            <article class="system-card spotlight-card stagger" style="--i:2">
               <div>
                 <div class="system-card__meta">
                   <span>02 · TELEMETRY</span>
@@ -493,8 +519,7 @@
               </div>
             </article>
 
-            <!-- Project 3 -->
-            <article class="system-card stagger" style="--i:3">
+            <article class="system-card spotlight-card stagger" style="--i:3">
               <div>
                 <div class="system-card__meta">
                   <span>03 · QUALITY &amp; CI</span>
@@ -517,8 +542,7 @@
               </div>
             </article>
 
-            <!-- Project 4 -->
-            <article class="system-card stagger" style="--i:4">
+            <article class="system-card spotlight-card stagger" style="--i:4">
               <div>
                 <div class="system-card__meta">
                   <span>04 · FRONTEND MVP</span>
@@ -544,9 +568,7 @@
         </div>
       </section>
 
-      <!-- ================================================================
-           PAGE 4: SKILLS
-           ================================================================ -->
+      <!-- PAGE 4: SKILLS -->
       <section class="app-page" id="skills" data-page="skills" aria-labelledby="skills-heading">
         <div class="container">
           <div class="page-head stagger" style="--i:0">
@@ -656,9 +678,7 @@
         </div>
       </section>
 
-      <!-- ================================================================
-           PAGE 5: CREDENTIALS & CONTACT
-           ================================================================ -->
+      <!-- PAGE 5: CREDENTIALS & CONTACT -->
       <section class="app-page" id="credentials" data-page="credentials" aria-labelledby="credentials-heading">
         <div class="container">
           <div class="page-head stagger" style="--i:0">
@@ -753,9 +773,51 @@
       </div>
     </footer>
 
-    <!-- POPUP 1: PROJECT FLOW MODAL -->
+    <!-- Native Mobile Bottom Dock (Thumb Zone Navigation <= 720px) -->
+    <nav class="mobile-dock js-only" id="mobile-dock" aria-label="Mobile page navigation">
+      <div class="mobile-dock__inner">
+        <a href="#overview" class="dock-item is-active" data-route="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z" stroke-linejoin="round" />
+          </svg>
+          <span>Overview</span>
+        </a>
+        <a href="#experience" class="dock-item" data-route="experience">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3" y="7" width="18" height="13" rx="2" />
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+          <span>Work</span>
+        </a>
+        <a href="#projects" class="dock-item" data-route="projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1.5" />
+            <rect x="13" y="3" width="8" height="8" rx="1.5" />
+            <rect x="3" y="13" width="8" height="8" rx="1.5" />
+            <rect x="13" y="13" width="8" height="8" rx="1.5" />
+          </svg>
+          <span>Projects</span>
+        </a>
+        <a href="#skills" class="dock-item" data-route="skills">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Skills</span>
+        </a>
+        <a href="#credentials" class="dock-item" data-route="credentials">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c1.5-3.6 4.6-5.5 8-5.5s6.5 1.9 8 5.5" stroke-linecap="round" />
+          </svg>
+          <span>More</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- POPUP 1: PROJECT FLOW MODAL / MOBILE BOTTOM SHEET -->
     <div class="modal-backdrop js-only" id="system-modal" role="dialog" aria-modal="true" aria-labelledby="sys-modal-title" aria-hidden="true">
-      <div class="modal-dialog">
+      <div class="modal-dialog" data-sheet>
+        <div class="modal-handle" aria-hidden="true"></div>
         <div class="modal-head">
           <div>
             <span class="modal-kicker" id="sys-modal-kicker">PROJECT FLOW</span>
@@ -778,9 +840,10 @@
       </div>
     </div>
 
-    <!-- POPUP 2: QUICK CONTACT MODAL -->
+    <!-- POPUP 2: QUICK CONTACT MODAL / MOBILE BOTTOM SHEET -->
     <div class="modal-backdrop js-only" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true">
-      <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-dialog modal-dialog--sm" data-sheet>
+        <div class="modal-handle" aria-hidden="true"></div>
         <div class="modal-head">
           <div>
             <span class="modal-kicker">Availability · 60 Days Notice</span>
@@ -821,7 +884,8 @@
 
     <!-- POPUP 3: QUICK JUMP COMMAND PALETTE (⌘K) -->
     <div class="modal-backdrop js-only" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick jump menu" aria-hidden="true">
-      <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-dialog modal-dialog--sm" data-sheet>
+        <div class="modal-handle" aria-hidden="true"></div>
         <div class="cmd-input-wrap">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />

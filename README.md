@@ -1,10 +1,11 @@
-# Karan Sisodiya — Resume & Portfolio
+# Karan Sisodiya — Interactive Resume Web App
 
-Minimalistic personal resume web app for **Karan Sisodiya**, Software Engineer — Backend & AWS Cloud.
+Interactive multi-page resume & portfolio web app for **Karan Sisodiya**, Software Engineer — Backend & AWS Cloud.
 
 Live site: https://ksisodiya90.github.io/
 
-## Tech Stack
-- Semantic HTML5, Vanilla CSS (light/dark themes, tactile texture, print stylesheet), and Vanilla JavaScript
-- Fluid scroll reveals, sliding skill category tabs, skill-to-experience cross-highlighting, and expandable system case studies
-- Zero build step, hosted free on GitHub Pages
+## Highlights
+- Plain HTML5, Vanilla CSS, and Vanilla JS (zero frameworks, zero build step)
+- 5 hash-routed app views (`Overview`, `Experience`, `Systems`, `Skills`, `Credentials`) with full no-JS and print fallbacks
+- Interactive Architecture Blueprint popups with inline monochrome SVG flow diagrams, Quick Contact modal, and `⌘K` Command Palette
+- 4 curated maritime-teal editorial themes (`Alabaster`, `Chartroom`, `Tidewater`, `Abyss`) with self-hosted `Newsreader` and `Plus Jakarta Sans` fonts

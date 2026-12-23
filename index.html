@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)</title>
-    <meta name="description" content="Interactive resume web app of Karan Sisodiya, Backend and AWS Cloud Software Engineer specializing in Go, AWS AppSync GraphQL, Lambda, DynamoDB, Cognito, and multi-region cloud systems." />
+    <meta name="description" content="Interactive resume of Karan Sisodiya, Backend and AWS Cloud Software Engineer working with Go, AWS AppSync GraphQL, Lambda, DynamoDB, Cognito, and Java microservices." />
     <meta name="author" content="Karan Sisodiya" />
     <link rel="canonical" href="https://ksisodiya90.github.io/" />
 
     <meta property="og:title" content="Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)" />
-    <meta property="og:description" content="5 years building AWS serverless systems in Go, GraphQL APIs, multi-region cloud backends, and Java microservices." />
+    <meta property="og:description" content="5 years building AWS serverless systems in Go, GraphQL APIs, and containerized Java microservices." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ksisodiya90.github.io/" />
     <meta property="og:image" content="https://ksisodiya90.github.io/assets/og-card.png" />
@@ -19,7 +19,7 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)" />
-    <meta name="twitter:description" content="5 years building AWS serverless systems in Go, GraphQL APIs, multi-region cloud backends, and Java microservices." />
+    <meta name="twitter:description" content="5 years building AWS serverless systems in Go, GraphQL APIs, and containerized Java microservices." />
     <meta name="twitter:image" content="https://ksisodiya90.github.io/assets/og-card.png" />
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161E27'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23F9F8F5'%3EKS%3C/text%3E%3C/svg%3E" />
@@ -81,13 +81,13 @@
           <div class="app-nav__indicator js-only" id="app-nav-indicator" aria-hidden="true"></div>
           <a href="#overview" class="app-nav__link is-active" data-route="overview">Overview</a>
           <a href="#experience" class="app-nav__link" data-route="experience">Experience</a>
-          <a href="#systems" class="app-nav__link" data-route="systems">Systems</a>
+          <a href="#projects" class="app-nav__link" data-route="projects">Projects</a>
           <a href="#skills" class="app-nav__link" data-route="skills">Skills</a>
           <a href="#credentials" class="app-nav__link" data-route="credentials">Credentials</a>
         </nav>
 
         <div class="header-actions">
-          <button type="button" class="cmd-btn js-only" id="open-cmd-btn" aria-label="Open command menu">
+          <button type="button" class="cmd-btn js-only" id="open-cmd-btn" aria-label="Open quick jump menu">
             <span>Jump</span>
             <span class="kbd">⌘K</span>
           </button>
@@ -147,7 +147,7 @@
         <ul class="mobile-nav__list">
           <li><a href="#overview" data-route="overview">Overview</a></li>
           <li><a href="#experience" data-route="experience">Experience</a></li>
-          <li><a href="#systems" data-route="systems">Systems</a></li>
+          <li><a href="#projects" data-route="projects">Projects</a></li>
           <li><a href="#skills" data-route="skills">Skills</a></li>
           <li><a href="#credentials" data-route="credentials">Credentials &amp; Contact</a></li>
           <li><a href="https://github.com/ksisodiya90" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
@@ -175,7 +175,7 @@
           <p class="hero-role stagger" style="--i:2">Software Engineer — Backend &amp; AWS Cloud</p>
 
           <p class="hero-summary stagger" style="--i:3">
-            Collaborative backend and cloud engineer with 5 years of experience building AWS serverless systems in Go and containerized Java microservices. I focus on clean GraphQL APIs, pragmatic DynamoDB design, and reliable automated testing with product teams across time zones.
+            Collaborative backend and cloud engineer with 5 years of experience building AWS serverless systems in Go and containerized Java microservices. I focus on clean GraphQL APIs, pragmatic DynamoDB design, and automated API testing with teams across time zones.
           </p>
 
           <div class="hero-actions stagger" style="--i:4">
@@ -230,31 +230,32 @@
             </div>
           </div>
 
-          <!-- Verified Interactive Highlights -->
-          <div class="kpi-grid stagger" style="--i:6">
-            <button type="button" class="kpi-card" data-route="systems" data-open-system="graphql-platform">
-              <span class="kpi-num">6</span>
-              <span class="kpi-label">GraphQL API Areas</span>
-              <span class="kpi-desc">Go on AWS Lambda &amp; AppSync across spatial, licensing, telemetry &amp; admin flows</span>
-            </button>
-            <button type="button" class="kpi-card" data-route="experience">
-              <span class="kpi-num">5</span>
-              <span class="kpi-label">AWS Data Regions</span>
-              <span class="kpi-desc">Multi-region cloud platform with a global user table across dev, test &amp; prod</span>
-            </button>
-            <button type="button" class="kpi-card" data-route="systems" data-open-system="test-harness">
-              <span class="kpi-num">42</span>
-              <span class="kpi-label">Automated API Tests</span>
-              <span class="kpi-desc">33 service + 9 cross-user tests across 13 schemas &amp; 3 roles in ~2 min parallel CI</span>
-            </button>
-            <button type="button" class="kpi-card" data-route="experience">
-              <span class="kpi-num">5 yrs</span>
-              <span class="kpi-label">Production Engineering</span>
-              <span class="kpi-desc">Serverless Go on AWS at Trelleborg &amp; Java microservices on EKS at TCS</span>
-            </button>
-          </div>
+          <!-- Lead Story: Featured Engineering Case Study -->
+          <article class="case-study stagger" style="--i:6" aria-labelledby="case-study-heading">
+            <div class="case-study__head">
+              <div>
+                <span class="case-study__kicker">Featured Engineering Decision · Case Study</span>
+                <h2 class="case-study__title" id="case-study-heading">Username search without a new DynamoDB index or migration</h2>
+              </div>
+              <button type="button" class="system-card__cta js-only" data-route="projects" data-open-system="graphql-platform">Inspect system flow ↗</button>
+            </div>
+            <div class="case-study__steps">
+              <div class="case-step">
+                <span class="case-step__label">01 · The Problem</span>
+                <p class="case-step__text">The new license admin service needed fast account search by both email and username across a global user table.</p>
+              </div>
+              <div class="case-step">
+                <span class="case-step__label">02 · The Obvious Fix</span>
+                <p class="case-step__text">Add a new DynamoDB Global Secondary Index on username, backfill existing records, and maintain an extra index going forward.</p>
+              </div>
+              <div class="case-step case-step--outcome">
+                <span class="case-step__label">03 · Simpler Solution</span>
+                <p class="case-step__text">Reused Amazon Cognito’s existing username lookup directly—shipping username search with zero new index and zero migration.</p>
+              </div>
+            </div>
+          </article>
 
-          <!-- App Page Directory -->
+          <!-- Plain Page Directory -->
           <div class="directory-grid stagger" style="--i:7">
             <a href="#experience" class="dir-card" data-route="experience">
               <div class="dir-card__top">
@@ -262,19 +263,19 @@
                 <span class="dir-card__arrow" aria-hidden="true">→</span>
               </div>
               <div>
-                <h2 class="dir-card__title">Career Timeline</h2>
-                <p class="dir-card__copy">Switch across Trelleborg, TCS, and MSU roles with deep-dive architectural popups.</p>
+                <h2 class="dir-card__title">Experience</h2>
+                <p class="dir-card__copy">Filter work history across Trelleborg, TCS, and MSU Baroda with direct links to project flows.</p>
               </div>
             </a>
 
-            <a href="#systems" class="dir-card" data-route="systems">
+            <a href="#projects" class="dir-card" data-route="projects">
               <div class="dir-card__top">
-                <span>02 / SYSTEMS</span>
+                <span>02 / PROJECTS</span>
                 <span class="dir-card__arrow" aria-hidden="true">→</span>
               </div>
               <div>
-                <h2 class="dir-card__title">Architecture Explorer</h2>
-                <p class="dir-card__copy">Inspect 4 production systems with monochrome SVG flow diagrams and design trade-offs.</p>
+                <h2 class="dir-card__title">Projects</h2>
+                <p class="dir-card__copy">Inspect 4 systems with monochrome SVG flow diagrams and architectural trade-offs.</p>
               </div>
             </a>
 
@@ -284,8 +285,8 @@
                 <span class="dir-card__arrow" aria-hidden="true">→</span>
               </div>
               <div>
-                <h2 class="dir-card__title">Capability Matrix</h2>
-                <p class="dir-card__copy">Filter by category or click any technology to trace where it was shipped in Experience.</p>
+                <h2 class="dir-card__title">Skills</h2>
+                <p class="dir-card__copy">Filter by category or click a technology to highlight matching bullets in Experience.</p>
               </div>
             </a>
           </div>
@@ -300,9 +301,9 @@
           <div class="page-head stagger" style="--i:0">
             <div>
               <span class="page-kicker">01 / Experience</span>
-              <h2 class="page-title" id="experience-heading">Career Timeline</h2>
+              <h2 class="page-title" id="experience-heading">Experience</h2>
             </div>
-            <p class="page-subtitle">Switch by role or inspect architectural highlights in popups.</p>
+            <p class="page-subtitle">Filter by company or open any linked project diagram.</p>
           </div>
 
           <div class="exp-controls js-only stagger" style="--i:1">
@@ -337,26 +338,29 @@
                 <div class="role-company">Trelleborg Marine Systems India</div>
                 <ul class="role-bullets">
                   <li class="role-bullet" data-keywords="go,lambda,aws-appsync,graphql">
-                    <strong>Serverless GraphQL APIs:</strong> Built and extended Go services on AWS Lambda behind AWS AppSync across six functional areas—geospatial geometry workflows (point, line, polygon, and circle shapes), versioned CRUD with SPX/XML export, subscription management (subscribe, unsubscribe, status, subscriber lists), external water-level data, optional feature configuration in licensing, and license admin account management (account creation, email/username search, and invitation emails).
-                    <button type="button" class="inline-inspect-btn js-only" data-open-system="graphql-platform">Inspect flow ↗</button>
+                    Built Go GraphQL services on AWS Lambda and AppSync for spatial geometry, subscriptions, licensing config, and admin account workflows.
+                    <button type="button" class="inline-inspect-btn js-only" data-open-system="graphql-platform">Flow ↗</button>
                   </li>
                   <li class="role-bullet" data-keywords="cognito,dynamodb">
-                    <strong>DynamoDB &amp; Cognito design:</strong> Implemented OTP login, token refresh, and authorization rules with Amazon Cognito alongside DynamoDB repository and dependency-injection patterns. Avoided adding a redundant GSI for username search by leveraging Cognito’s existing username lookup (zero new index, zero migration), and proposed a key account manager GSI modelled on the existing email index.
+                    Implemented Cognito OTP login and token refresh; avoided a new DynamoDB GSI for username search by reusing Cognito lookup (no migration).
+                  </li>
+                  <li class="role-bullet" data-keywords="dynamodb">
+                    Proposed a dedicated key account manager DynamoDB index modelled on the existing email index.
                   </li>
                   <li class="role-bullet" data-keywords="go,lambda,mqtt,external-rest-apis">
-                    <strong>Water-level telemetry pipeline:</strong> Integrated external maritime water-level and observation data into the cloud platform via a Go AWS Lambda that fetches, normalizes units (converting centimetres to metres), and publishes live data over MQTT.
-                    <button type="button" class="inline-inspect-btn js-only" data-open-system="telemetry-pipeline">Inspect flow ↗</button>
+                    Built a Go Lambda ingesting external water-level data, converting centimetres to metres, and publishing live updates over MQTT.
+                    <button type="button" class="inline-inspect-btn js-only" data-open-system="telemetry-pipeline">Flow ↗</button>
                   </li>
                   <li class="role-bullet" data-keywords="graphql,gitlab-ci">
-                    <strong>Parallel API integration test harness:</strong> Co-developed a reusable suite of 42 automated tests (33 service tests and 9 cross-user flow tests) validating 13 GraphQL schemas against the deployed API and covering permissions for 3 roles, tenant isolation, and resource sharing. Runs automatically on every merge request in GitLab CI with an HTML report, cutting runtime to ~2 minutes via parallel execution.
-                    <button type="button" class="inline-inspect-btn js-only" data-open-system="test-harness">Inspect flow ↗</button>
+                    Co-built a parallel GitLab CI test harness checking 13 deployed GraphQL schemas and 3 roles; runs in about 2 minutes with an HTML report.
+                    <button type="button" class="inline-inspect-btn js-only" data-open-system="test-harness">Flow ↗</button>
                   </li>
                   <li class="role-bullet" data-keywords="react,typescript,material-ui">
-                    <strong>Geospatial maritime alert MVP:</strong> Built a React, TypeScript, and Material UI web app displaying maritime alerts on Google Maps with geographic filtering and alert creation, deployed via GitLab Pages.
-                    <button type="button" class="inline-inspect-btn js-only" data-open-system="gmde-mvp">Inspect flow ↗</button>
+                    Built an MVP maritime alert map in React, TypeScript, Material UI, and Google Maps, deployed via GitLab Pages.
+                    <button type="button" class="inline-inspect-btn js-only" data-open-system="gmde-mvp">Flow ↗</button>
                   </li>
                   <li class="role-bullet" data-keywords="sonarqube,gitlab-ci,claude-code,chatgpt-codex">
-                    <strong>Multi-region delivery &amp; quality:</strong> Work across 5 AWS data regions with a global user table spanning personal dev, shared test, and production environments; collaborate with the Denmark-based product team across time zones; resolve SonarQube findings; run GitLab CI/CD pipelines with OIDC authentication to AWS; use Claude Code and Codex for AI-assisted development.
+                    Ship with the Denmark product team across dev, test, and production environments; run OIDC GitLab pipelines, fix SonarQube issues, and use Claude Code / Codex.
                   </li>
                 </ul>
                 <div class="role-tags" aria-label="Core technologies used">
@@ -384,10 +388,10 @@
                 <div class="role-company">Tata Consultancy Services</div>
                 <ul class="role-bullets">
                   <li class="role-bullet" data-keywords="java,spring-boot,apache-camel,eks,lambda">
-                    <strong>Microservices &amp; cloud runtime:</strong> Developed Java microservices with Spring Boot and Apache Camel (RESTful and SOAP APIs), deploying containerized workloads on AWS EKS and event-driven processing on AWS Lambda.
+                    Developed Java microservices with Spring Boot and Apache Camel (REST and SOAP APIs), deployed on AWS EKS and AWS Lambda.
                   </li>
                   <li class="role-bullet" data-keywords="azure-devops,sonarqube">
-                    <strong>CI/CD &amp; security compliance:</strong> Built and maintained Azure DevOps CI/CD pipelines; enforced security compliance using SonarQube, Checkmarx, and AquaScan while collaborating within Agile/Scrum teams.
+                    Built and maintained Azure DevOps CI/CD pipelines; enforced security compliance with SonarQube, Checkmarx, and AquaScan in Agile/Scrum teams.
                   </li>
                 </ul>
                 <div class="role-tags" aria-label="Core technologies used">
@@ -413,7 +417,7 @@
                 <div class="role-company">The Maharaja Sayajirao University of Baroda</div>
                 <ul class="role-bullets">
                   <li class="role-bullet" data-keywords="ms-sql-server">
-                    <strong>Academic data portal:</strong> Built a web application enabling PhD students to manage academic records, powered by an ASP.NET/C# backend on MS SQL Server and an HTML5/CSS3/Bootstrap interface.
+                    Built a web app for PhD students to manage academic records using ASP.NET/C#, MS SQL Server, and HTML5/CSS3/Bootstrap.
                   </li>
                 </ul>
                 <div class="role-tags" aria-label="Core technologies used">
@@ -428,31 +432,31 @@
       </section>
 
       <!-- ================================================================
-           PAGE 3: SYSTEMS (INTERACTIVE ARCHITECTURE EXPLORER)
+           PAGE 3: PROJECTS
            ================================================================ -->
-      <section class="app-page" id="systems" data-page="systems" aria-labelledby="systems-heading">
+      <section class="app-page" id="projects" data-page="projects" aria-labelledby="projects-heading">
         <div class="container">
           <div class="page-head stagger" style="--i:0">
             <div>
-              <span class="page-kicker">02 / Systems</span>
-              <h2 class="page-title" id="systems-heading">Architecture Explorer</h2>
+              <span class="page-kicker">02 / Projects</span>
+              <h2 class="page-title" id="projects-heading">Projects</h2>
             </div>
-            <p class="page-subtitle">Click any system card to open its interactive flow diagram and design breakdown.</p>
+            <p class="page-subtitle">4 systems—open any card to inspect its flow diagram and design trade-offs.</p>
           </div>
 
           <div class="systems-grid">
-            <!-- System 1 -->
+            <!-- Project 1 -->
             <article class="system-card stagger" style="--i:1">
               <div>
                 <div class="system-card__meta">
-                  <span>SYSTEM 01</span>
-                  <span class="system-card__badge">5 AWS Regions</span>
+                  <span>01 · BACKEND &amp; AUTH</span>
+                  <span class="system-card__badge">Go + AppSync</span>
                 </div>
-                <h3 class="system-card__title">Multi-Region Go GraphQL Platform</h3>
-                <p class="system-card__desc">Serverless Go services on AWS Lambda behind AppSync across six functional areas, backed by Cognito auth and pragmatic DynamoDB indexing.</p>
+                <h3 class="system-card__title">Serverless Go GraphQL Services</h3>
+                <p class="system-card__desc">Spatial geometry workflows (point, line, polygon, circle), versioned CRUD &amp; SPX/XML export, subscription lifecycle, licensing feature config, and license admin account services.</p>
               </div>
               <div class="no-js-details">
-                <p class="modal-text">Covers spatial geometry shapes (point, line, polygon, circle), subscription management, external water-level data, optional licensing feature config, and admin account workflows. Reused Cognito username lookup to avoid a new GSI and migration; proposed a key account manager GSI modelled on the email index.</p>
+                <p class="modal-text">Runs on a multi-region AWS platform (5 data regions, global user table) across dev, test, and production. Reused Cognito’s username lookup to avoid a new DynamoDB GSI and migration, and proposed a key account manager index modelled on the existing email index.</p>
               </div>
               <div class="system-card__footer">
                 <div class="skill-pills">
@@ -461,22 +465,22 @@
                   <span class="micro-tag">DynamoDB</span>
                   <span class="micro-tag">Cognito</span>
                 </div>
-                <button type="button" class="system-card__cta js-only" data-open-system="graphql-platform">Open blueprint ↗</button>
+                <button type="button" class="system-card__cta js-only" data-open-system="graphql-platform">Inspect flow ↗</button>
               </div>
             </article>
 
-            <!-- System 2 -->
+            <!-- Project 2 -->
             <article class="system-card stagger" style="--i:2">
               <div>
                 <div class="system-card__meta">
-                  <span>SYSTEM 02</span>
-                  <span class="system-card__badge">Real-Time MQTT</span>
+                  <span>02 · TELEMETRY</span>
+                  <span class="system-card__badge">MQTT Stream</span>
                 </div>
                 <h3 class="system-card__title">Water-Level Telemetry Pipeline</h3>
-                <p class="system-card__desc">Event-driven Go AWS Lambda ingesting external maritime water-level observations, normalizing centimetres to metres, and publishing via MQTT.</p>
+                <p class="system-card__desc">Go AWS Lambda fetching external maritime water-level observations, normalizing values from centimetres to metres, and publishing live data over MQTT.</p>
               </div>
               <div class="no-js-details">
-                <p class="modal-text">Connects external hydro-meteo and water-level REST observations into the marine cloud platform, converting measurements from centimetres to metres before publishing live streams over Mosquitto MQTT.</p>
+                <p class="modal-text">Bridges external hydro-meteo and water-level REST observations into the marine cloud platform, standardizing measurements in metres before publishing over Mosquitto MQTT.</p>
               </div>
               <div class="system-card__footer">
                 <div class="skill-pills">
@@ -485,46 +489,46 @@
                   <span class="micro-tag">MQTT</span>
                   <span class="micro-tag">REST APIs</span>
                 </div>
-                <button type="button" class="system-card__cta js-only" data-open-system="telemetry-pipeline">Open blueprint ↗</button>
+                <button type="button" class="system-card__cta js-only" data-open-system="telemetry-pipeline">Inspect flow ↗</button>
               </div>
             </article>
 
-            <!-- System 3 -->
+            <!-- Project 3 -->
             <article class="system-card stagger" style="--i:3">
               <div>
                 <div class="system-card__meta">
-                  <span>SYSTEM 03</span>
-                  <span class="system-card__badge">42 Tests · ~2 min</span>
+                  <span>03 · QUALITY &amp; CI</span>
+                  <span class="system-card__badge">~2 min Parallel CI</span>
                 </div>
-                <h3 class="system-card__title">Parallel GraphQL API Test Harness</h3>
-                <p class="system-card__desc">Automated CI test suite of 33 service tests and 9 cross-user flows verifying 13 deployed schemas and 3 user roles on every merge request.</p>
+                <h3 class="system-card__title">GraphQL API Integration Test Harness</h3>
+                <p class="system-card__desc">Automated service and cross-user flow suite checking 13 deployed GraphQL schemas and permissions across 3 roles on every merge request.</p>
               </div>
               <div class="no-js-details">
-                <p class="modal-text">Runs automatically on every merge request in GitLab CI using OIDC AWS authentication, validating schema alignment, role permissions, tenant isolation, and resource sharing, with parallel execution keeping runtime to ~2 minutes and emitting an HTML report.</p>
+                <p class="modal-text">Runs automatically on every GitLab merge request with OIDC AWS authentication, validating schema alignment, role permissions, tenant isolation, and resource sharing, running in parallel in about 2 minutes with an HTML report.</p>
               </div>
               <div class="system-card__footer">
                 <div class="skill-pills">
                   <span class="micro-tag">GraphQL</span>
+                  <span class="micro-tag">13 Schemas</span>
+                  <span class="micro-tag">3 Roles</span>
                   <span class="micro-tag">GitLab CI</span>
-                  <span class="micro-tag">OIDC</span>
-                  <span class="micro-tag">HTML Report</span>
                 </div>
-                <button type="button" class="system-card__cta js-only" data-open-system="test-harness">Open blueprint ↗</button>
+                <button type="button" class="system-card__cta js-only" data-open-system="test-harness">Inspect flow ↗</button>
               </div>
             </article>
 
-            <!-- System 4 -->
+            <!-- Project 4 -->
             <article class="system-card stagger" style="--i:4">
               <div>
                 <div class="system-card__meta">
-                  <span>SYSTEM 04</span>
-                  <span class="system-card__badge">Geospatial MVP</span>
+                  <span>04 · FRONTEND MVP</span>
+                  <span class="system-card__badge">React + Maps</span>
                 </div>
-                <h3 class="system-card__title">Maritime Alert Map Web App</h3>
-                <p class="system-card__desc">Interactive React, TypeScript, and Material UI frontend visualizing maritime alerts on Google Maps with geographic filtering and alert creation.</p>
+                <h3 class="system-card__title">Maritime Alert Map MVP</h3>
+                <p class="system-card__desc">Interactive React, TypeScript, and Material UI web app plotting maritime alerts on Google Maps with geographic filtering and alert creation.</p>
               </div>
               <div class="no-js-details">
-                <p class="modal-text">Built as a clean product MVP displaying live maritime alerts on Google Maps with geographic boundary filtering and structured alert creation, deployed automatically via GitLab Pages.</p>
+                <p class="modal-text">Built as a lightweight MVP to visualize maritime alerts on Google Maps with geographic boundary filtering and structured alert creation, deployed via GitLab Pages.</p>
               </div>
               <div class="system-card__footer">
                 <div class="skill-pills">
@@ -533,7 +537,7 @@
                   <span class="micro-tag">Material UI</span>
                   <span class="micro-tag">Google Maps</span>
                 </div>
-                <button type="button" class="system-card__cta js-only" data-open-system="gmde-mvp">Open blueprint ↗</button>
+                <button type="button" class="system-card__cta js-only" data-open-system="gmde-mvp">Inspect flow ↗</button>
               </div>
             </article>
           </div>
@@ -541,16 +545,16 @@
       </section>
 
       <!-- ================================================================
-           PAGE 4: SKILLS MATRIX
+           PAGE 4: SKILLS
            ================================================================ -->
       <section class="app-page" id="skills" data-page="skills" aria-labelledby="skills-heading">
         <div class="container">
           <div class="page-head stagger" style="--i:0">
             <div>
-              <span class="page-kicker">03 / Capabilities</span>
-              <h2 class="page-title" id="skills-heading">Technical Stack</h2>
+              <span class="page-kicker">03 / Skills</span>
+              <h2 class="page-title" id="skills-heading">Skills</h2>
             </div>
-            <p class="page-subtitle">Filter by domain, or click an interactive skill to trace matching bullets in Experience.</p>
+            <p class="page-subtitle">Filter by category, or select a highlighted skill to trace matching bullets in Experience.</p>
           </div>
 
           <div class="exp-controls js-only stagger" style="--i:1">
@@ -572,7 +576,7 @@
 
           <div class="skills-grid stagger" style="--i:2" id="skills-grid">
             <div class="skill-group" data-group="backend">
-              <h3 class="skill-group-title">Backend Engineering</h3>
+              <h3 class="skill-group-title">Backend</h3>
               <div class="skill-pills">
                 <button type="button" class="skill-pill" data-skill="go">Go</button>
                 <button type="button" class="skill-pill" data-skill="graphql">GraphQL</button>
@@ -648,7 +652,7 @@
             </div>
           </div>
 
-          <p class="skill-legend stagger" style="--i:3">Outlined buttons link directly to matching Experience highlights; muted tags denote additional working familiarity.</p>
+          <p class="skill-legend stagger" style="--i:3">Outlined buttons link directly to matching Experience bullets; muted tags denote additional working familiarity.</p>
         </div>
       </section>
 
@@ -659,8 +663,8 @@
         <div class="container">
           <div class="page-head stagger" style="--i:0">
             <div>
-              <span class="page-kicker">04 / Credentials &amp; Contact</span>
-              <h2 class="page-title" id="credentials-heading">Education, Certifications &amp; Reach</h2>
+              <span class="page-kicker">04 / Credentials</span>
+              <h2 class="page-title" id="credentials-heading">Education &amp; Contact</h2>
             </div>
             <p class="page-subtitle">Open to new roles · 60 days notice · Ahmedabad.</p>
           </div>
@@ -702,7 +706,7 @@
 
           <div class="contact-card stagger" style="--i:2" id="contact">
             <div>
-              <span class="page-kicker">Direct Reach</span>
+              <span class="page-kicker">Contact</span>
               <h3 class="contact-heading">Let’s build reliable cloud software.</h3>
               <p class="contact-lead">Always glad to connect regarding backend architecture, Go &amp; AWS serverless systems, or collaborative engineering teams across time zones.</p>
             </div>
@@ -744,22 +748,20 @@
         <div class="footer-actions">
           <a href="https://github.com/ksisodiya90/ksisodiya90.github.io" target="_blank" rel="noopener noreferrer" class="footer-link" id="footer-source-link">Source ↗</a>
           <button type="button" class="footer-link js-only" id="print-resume-btn">Print / Save PDF</button>
-          <button type="button" class="footer-link js-only" data-open-modal="contact-modal">Quick Contact</button>
+          <button type="button" class="footer-link js-only" data-open-modal="contact-modal">Contact</button>
         </div>
       </div>
     </footer>
 
-    <!-- ================================================================
-         POPUP 1: SYSTEM ARCHITECTURE INSPECTOR MODAL
-         ================================================================ -->
+    <!-- POPUP 1: PROJECT FLOW MODAL -->
     <div class="modal-backdrop js-only" id="system-modal" role="dialog" aria-modal="true" aria-labelledby="sys-modal-title" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-head">
           <div>
-            <span class="modal-kicker" id="sys-modal-kicker">SYSTEM BLUEPRINT</span>
+            <span class="modal-kicker" id="sys-modal-kicker">PROJECT FLOW</span>
             <h3 class="modal-title" id="sys-modal-title"></h3>
           </div>
-          <button type="button" class="icon-btn" data-close-modal aria-label="Close system blueprint">
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close project details">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
             </svg>
@@ -776,9 +778,7 @@
       </div>
     </div>
 
-    <!-- ================================================================
-         POPUP 2: QUICK CONTACT MODAL
-         ================================================================ -->
+    <!-- POPUP 2: QUICK CONTACT MODAL -->
     <div class="modal-backdrop js-only" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true">
       <div class="modal-dialog modal-dialog--sm">
         <div class="modal-head">
@@ -819,17 +819,15 @@
       </div>
     </div>
 
-    <!-- ================================================================
-         POPUP 3: COMMAND PALETTE (⌘K)
-         ================================================================ -->
-    <div class="modal-backdrop js-only" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick command menu" aria-hidden="true">
+    <!-- POPUP 3: QUICK JUMP COMMAND PALETTE (⌘K) -->
+    <div class="modal-backdrop js-only" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick jump menu" aria-hidden="true">
       <div class="modal-dialog modal-dialog--sm">
         <div class="cmd-input-wrap">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
           </svg>
-          <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to a page, architecture blueprint, or theme..." autocomplete="off" />
+          <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to a page, project flow, or theme..." autocomplete="off" />
           <span class="kbd">ESC</span>
         </div>
         <ul class="cmd-list" id="cmd-list" role="listbox"></ul>

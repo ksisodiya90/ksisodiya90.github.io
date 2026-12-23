@@ -68,8 +68,8 @@
     wrap.addEventListener('scroll', updateOverflowCues, { passive: true });
   });
 
-  /* 4. Multi-Page Hash Router */
-  const PAGES = ['overview', 'experience', 'systems', 'skills', 'credentials'];
+  /* 4. Multi-Page Hash Router (#projects + #systems alias) */
+  const PAGES = ['overview', 'experience', 'projects', 'skills', 'credentials'];
   const pageEls = Array.from(document.querySelectorAll('.app-page[data-page]'));
   const navLinks = Array.from(document.querySelectorAll('.app-nav__link[data-route]'));
   const mobileLinks = Array.from(document.querySelectorAll('.mobile-nav a[data-route]'));
@@ -109,6 +109,7 @@
     const options = opts || {};
     let target = route;
     let scrollToContact = false;
+    if (target === 'systems') target = 'projects';
     if (target === 'contact') {
       target = 'credentials';
       scrollToContact = true;
@@ -117,8 +118,7 @@
     currentPage = target;
 
     pageEls.forEach((sec) => {
-      const match = sec.dataset.page === target;
-      sec.classList.toggle('is-active', match);
+      sec.classList.toggle('is-active', sec.dataset.page === target);
     });
 
     navLinks.forEach((l) => {
@@ -234,8 +234,7 @@
     moveIndicator(roleIndicator, active);
 
     roleCards.forEach((card) => {
-      const show = role === 'all' || card.dataset.role === role;
-      card.classList.toggle('is-hidden', !show);
+      card.classList.toggle('is-hidden', role !== 'all' && card.dataset.role !== role);
     });
   }
 
@@ -326,28 +325,28 @@
 
   if (clearFilterBtn) clearFilterBtn.addEventListener('click', clearSkillHighlight);
 
-  /* 8. Modal System (System Architecture Inspector, Quick Contact, Command Palette) */
+  /* 8. Modal System (Project Flow, Quick Contact, Command Palette) */
   const SYSTEMS = [
     {
       id: 'graphql-platform',
-      kicker: 'SYSTEM 01 · 5 AWS DATA REGIONS',
-      title: 'Multi-Region Go GraphQL Platform',
-      leftLabel: 'Six Functional API Areas',
+      kicker: 'PROJECT 01 · GO + AWS APPSYNC',
+      title: 'Serverless Go GraphQL Services',
+      leftLabel: 'Services Built',
       leftText:
-        'Serverless Go services on AWS Lambda behind AWS AppSync covering geospatial geometry shapes (point, line, polygon, circle), versioned CRUD & SPX/XML export, subscription management (subscribe, unsubscribe, status, subscriber lists), external water-level data, optional feature config in licensing, and license admin account management (creation, email/username lookup, invitation emails).',
-      rightLabel: 'DynamoDB & Cognito Design Decisions',
+        'Go resolvers on AWS Lambda behind AppSync for spatial geometry shapes (point, line, polygon, circle), versioned CRUD & SPX/XML export, subscription lifecycle (subscribe, unsubscribe, status, subscriber lists), external water-level data, optional feature config in licensing, and license admin accounts (creation, email/username search, invitation emails).',
+      rightLabel: 'DynamoDB & Cognito Design',
       rightText:
-        'Runs across 5 AWS data regions with a global user table across dev, test, and production. For username search, avoided adding a new DynamoDB GSI by leveraging Cognito’s existing username lookup—eliminating both an index and a migration. Proposed a key account manager GSI modelled on the existing email index.',
-      tags: ['Go', 'AWS AppSync', 'AWS Lambda', 'DynamoDB', 'Amazon Cognito', '5 AWS Regions'],
+        'Runs on a multi-region AWS platform (5 data regions with a global user table) across dev, test, and production. For username search, reused Cognito’s existing username lookup instead of adding a new DynamoDB GSI—avoiding both an extra index and a migration. Proposed a key account manager index modelled on the existing email index.',
+      tags: ['Go', 'AWS AppSync', 'AWS Lambda', 'DynamoDB', 'Amazon Cognito'],
       svg: `
-        <svg class="arch-svg" viewBox="0 0 740 154" role="img" aria-label="Multi-region Go GraphQL Platform architecture: Cognito OTP and username lookup plus AppSync GraphQL across six areas invoking Go AWS Lambda resolvers backed by DynamoDB and a global user table across 5 AWS regions">
+        <svg class="arch-svg" viewBox="0 0 740 154" role="img" aria-label="Serverless Go GraphQL Services flow: Cognito OTP and username lookup plus Global User Table feeding AWS AppSync GraphQL services, Go on AWS Lambda, and DynamoDB">
           <defs>
             <marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" class="arch-arrow" /></marker>
             <marker id="m1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" class="arch-arrow--accent" /></marker>
           </defs>
           <rect x="8" y="8" width="184" height="110" rx="6" class="arch-group" />
-          <text x="18" y="24" class="arch-caption">GLOBAL IDENTITY</text>
-          <rect x="20" y="34" width="160" height="34" rx="5" class="arch-box" />
+          <text x="18" y="24" class="arch-caption">IDENTITY &amp; LOOKUP</text>
+          <rect x="20" y="34" width="160" height="34" rx="5" class="arch-box arch-box--accent" />
           <text x="100" y="50" text-anchor="middle" class="arch-title">Amazon Cognito</text>
           <text x="100" y="62" text-anchor="middle" class="arch-sub">OTP · Username Lookup</text>
           <rect x="20" y="76" width="160" height="32" rx="5" class="arch-box" />
@@ -355,10 +354,10 @@
           <text x="100" y="103" text-anchor="middle" class="arch-sub">Email &amp; Admin Access</text>
 
           <rect x="214" y="8" width="518" height="110" rx="6" class="arch-group" />
-          <text x="226" y="24" class="arch-caption">5 AWS DATA REGIONS (DEV · TEST · PROD)</text>
+          <text x="226" y="24" class="arch-caption">REGIONAL API &amp; DATA (DEV · TEST · PROD)</text>
           <rect x="228" y="40" width="144" height="58" rx="5" class="arch-box arch-box--accent" />
           <text x="300" y="65" text-anchor="middle" class="arch-title">AWS AppSync</text>
-          <text x="300" y="81" text-anchor="middle" class="arch-sub">6 GraphQL Areas</text>
+          <text x="300" y="81" text-anchor="middle" class="arch-sub">GraphQL Services</text>
 
           <rect x="404" y="40" width="146" height="58" rx="5" class="arch-box arch-box--accent" />
           <text x="477" y="65" text-anchor="middle" class="arch-title">Go on Lambda</text>
@@ -366,29 +365,29 @@
 
           <rect x="582" y="40" width="136" height="58" rx="5" class="arch-box" />
           <text x="650" y="65" text-anchor="middle" class="arch-title">DynamoDB</text>
-          <text x="650" y="81" text-anchor="middle" class="arch-sub">Pragmatic GSIs</text>
+          <text x="650" y="81" text-anchor="middle" class="arch-sub">Email &amp; Manager GSIs</text>
 
           <path d="M180 51 L224 62" class="arch-line arch-line--accent" marker-end="url(#m1a)" />
           <path d="M180 92 L224 80" class="arch-line" marker-end="url(#m1)" />
           <path d="M372 69 L400 69" class="arch-line arch-line--accent" marker-end="url(#m1a)" />
           <path d="M550 69 L578 69" class="arch-line" marker-end="url(#m1)" />
-          <text x="370" y="140" text-anchor="middle" class="arch-sub">Username lookup served via Cognito — zero new GSI, zero data migration</text>
+          <text x="370" y="140" text-anchor="middle" class="arch-sub">Username search served via Cognito — no new GSI, no migration</text>
         </svg>
       `,
     },
     {
       id: 'telemetry-pipeline',
-      kicker: 'SYSTEM 02 · REAL-TIME TELEMETRY',
+      kicker: 'PROJECT 02 · TELEMETRY',
       title: 'Water-Level Telemetry Pipeline',
       leftLabel: 'External Data Ingestion',
       leftText:
-        'Integrated external maritime observation and water-level REST APIs (including wind, tide, current, and water-level readings) directly into the marine cloud platform.',
-      rightLabel: 'Transformation & Delivery',
+        'Integrated external maritime observation and water-level REST APIs (wind, tide, current, and water-level readings) into the marine cloud platform.',
+      rightLabel: 'Normalization & Delivery',
       rightText:
-        'Built an event-driven Go AWS Lambda function that fetches incoming readings, normalizes unit scales by converting water-level values from centimetres to metres, and publishes live streams downstream over MQTT (Mosquitto).',
+        'Built an event-driven Go AWS Lambda that fetches incoming observations, converts water-level values from centimetres to metres, and publishes live updates downstream over MQTT (Mosquitto).',
       tags: ['Go', 'AWS Lambda', 'MQTT (Mosquitto)', 'External RESTful APIs'],
       svg: `
-        <svg class="arch-svg" viewBox="0 0 740 112" role="img" aria-label="Water-Level Telemetry Pipeline flow: External Maritime Observation REST API to Go AWS Lambda fetching and converting centimetres to metres to MQTT Mosquitto broker to Marine Cloud Platform">
+        <svg class="arch-svg" viewBox="0 0 740 112" role="img" aria-label="Water-Level Telemetry Pipeline flow: External Maritime Observation REST API to Go AWS Lambda converting centimetres to metres to MQTT Mosquitto broker to Cloud Platform">
           <defs>
             <marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" class="arch-arrow" /></marker>
             <marker id="m2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" class="arch-arrow--accent" /></marker>
@@ -417,17 +416,17 @@
     },
     {
       id: 'test-harness',
-      kicker: 'SYSTEM 03 · 42 AUTOMATED TESTS · ~2 MIN PARALLEL CI',
-      title: 'Parallel GraphQL API Test Harness',
-      leftLabel: 'Coverage & Contract Verification',
+      kicker: 'PROJECT 03 · QUALITY & CI',
+      title: 'GraphQL API Integration Test Harness',
+      leftLabel: 'Schema & Access Verification',
       leftText:
-        '42 automated tests (33 service tests and 9 cross-user flow tests) validating 13 GraphQL schemas directly against the deployed API. Exercises Cognito authentication, role permissions across 3 roles, strict tenant isolation, and cross-user resource sharing.',
-      rightLabel: 'CI Automation & Speed',
+        'Automated service tests and cross-user flow tests checking 13 GraphQL schemas directly against the deployed API. Verifies Cognito authentication, role permissions across 3 roles, tenant isolation, and resource sharing.',
+      rightLabel: 'CI Automation',
       rightText:
-        'Runs automatically on every GitLab merge request using OIDC authentication to AWS and publishes a structured HTML report. Parallel test execution cut total runtime down to approximately 2 minutes.',
-      tags: ['GraphQL', '13 Schemas', '42 Tests', '3 Roles', 'GitLab CI', 'HTML Report'],
+        'Runs automatically on every GitLab merge request using OIDC authentication to AWS and outputs an HTML report. Parallel execution runs the suite in about 2 minutes.',
+      tags: ['GraphQL', '13 Schemas', '3 Roles', 'GitLab CI', 'HTML Report'],
       svg: `
-        <svg class="arch-svg" viewBox="0 0 740 124" role="img" aria-label="Parallel GraphQL API Test Harness flow: GitLab Merge Request with OIDC AWS Auth invokes parallel runner of 42 tests across 33 service and 9 cross-user flows against 13 deployed AppSync schemas and 3 roles, generating an HTML report in ~2 minutes">
+        <svg class="arch-svg" viewBox="0 0 740 124" role="img" aria-label="GraphQL API Integration Test Harness flow: GitLab Merge Request with OIDC AWS Auth runs parallel service and cross-user flow tests against 13 deployed AppSync schemas and 3 roles in about 2 minutes, generating an HTML report">
           <defs>
             <marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" class="arch-arrow" /></marker>
             <marker id="m3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" class="arch-arrow--accent" /></marker>
@@ -438,7 +437,7 @@
 
           <rect x="190" y="20" width="188" height="64" rx="5" class="arch-box arch-box--accent" />
           <text x="284" y="46" text-anchor="middle" class="arch-title">Parallel Suite (~2m)</text>
-          <text x="284" y="64" text-anchor="middle" class="arch-sub">33 Service + 9 Flow Tests</text>
+          <text x="284" y="64" text-anchor="middle" class="arch-sub">Service + Cross-User Flows</text>
 
           <rect x="412" y="20" width="166" height="64" rx="5" class="arch-box" />
           <text x="495" y="46" text-anchor="middle" class="arch-title">Deployed AppSync</text>
@@ -451,23 +450,23 @@
           <path d="M156 52 L186 52" class="arch-line" marker-end="url(#m3)" />
           <path d="M378 52 L408 52" class="arch-line arch-line--accent" marker-end="url(#m3a)" />
           <path d="M578 52 L608 52" class="arch-line" marker-end="url(#m3)" />
-          <text x="370" y="108" text-anchor="middle" class="arch-sub">Schema drift checks · RBAC · Tenant isolation · Resource sharing</text>
+          <text x="370" y="108" text-anchor="middle" class="arch-sub">Schema checks · Role permissions · Tenant isolation · Resource sharing</text>
         </svg>
       `,
     },
     {
       id: 'gmde-mvp',
-      kicker: 'SYSTEM 04 · FRONTEND GEOSPATIAL MVP',
-      title: 'Maritime Alert Map Web App',
+      kicker: 'PROJECT 04 · FRONTEND MVP',
+      title: 'Maritime Alert Map MVP',
       leftLabel: 'Interactive Map Workflows',
       leftText:
-        'Built an MVP web application displaying maritime alerts on Google Maps with geographic boundary filtering and structured alert creation forms.',
+        'Built an MVP web app displaying maritime alerts on Google Maps with geographic boundary filtering and structured alert creation.',
       rightLabel: 'Frontend Stack & Delivery',
       rightText:
-        'Engineered with React, TypeScript, and Material UI and shipped continuously via automated GitLab Pages deployments.',
+        'Developed with React, TypeScript, and Material UI and shipped continuously via automated GitLab Pages deployments.',
       tags: ['React', 'TypeScript', 'Material UI', 'Google Maps', 'GitLab Pages'],
       svg: `
-        <svg class="arch-svg" viewBox="0 0 740 112" role="img" aria-label="Maritime Alert Map Web App flow: GitLab Pages CI deployment serves React, TypeScript, and Material UI frontend integrated with Google Maps for geographic alert filtering and alert creation">
+        <svg class="arch-svg" viewBox="0 0 740 112" role="img" aria-label="Maritime Alert Map MVP flow: GitLab Pages CI deployment serves React, TypeScript, and Material UI app integrated with Google Maps for geographic alert filtering and alert creation">
           <defs>
             <marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" class="arch-arrow" /></marker>
             <marker id="m4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" class="arch-arrow--accent" /></marker>
@@ -477,7 +476,7 @@
           <text x="112" y="66" text-anchor="middle" class="arch-sub">Automated CI Deploy</text>
 
           <rect x="258" y="22" width="212" height="64" rx="5" class="arch-box arch-box--accent" />
-          <text x="364" y="48" text-anchor="middle" class="arch-title">Alert Map Web App</text>
+          <text x="364" y="48" text-anchor="middle" class="arch-title">Alert Map MVP</text>
           <text x="364" y="66" text-anchor="middle" class="arch-sub">React · TypeScript · MUI</text>
 
           <rect x="526" y="22" width="192" height="64" rx="5" class="arch-box" />
@@ -590,13 +589,13 @@
   const COMMANDS = [
     { label: 'Go to Overview', meta: 'Page', run: () => navigateTo('overview') },
     { label: 'Go to Experience', meta: 'Page', run: () => navigateTo('experience') },
-    { label: 'Go to Systems Explorer', meta: 'Page', run: () => navigateTo('systems') },
-    { label: 'Go to Skills Matrix', meta: 'Page', run: () => navigateTo('skills') },
-    { label: 'Go to Credentials & Contact', meta: 'Page', run: () => navigateTo('credentials') },
-    { label: 'Inspect Multi-Region Go GraphQL Platform', meta: 'Blueprint', run: () => openSystemModal('graphql-platform') },
-    { label: 'Inspect Water-Level Telemetry Pipeline', meta: 'Blueprint', run: () => openSystemModal('telemetry-pipeline') },
-    { label: 'Inspect Parallel GraphQL API Test Harness (42 tests)', meta: 'Blueprint', run: () => openSystemModal('test-harness') },
-    { label: 'Inspect Maritime Alert Map Web App', meta: 'Blueprint', run: () => openSystemModal('gmde-mvp') },
+    { label: 'Go to Projects', meta: 'Page', run: () => navigateTo('projects') },
+    { label: 'Go to Skills', meta: 'Page', run: () => navigateTo('skills') },
+    { label: 'Go to Education & Contact', meta: 'Page', run: () => navigateTo('credentials') },
+    { label: 'Inspect Serverless Go GraphQL Services', meta: 'Project', run: () => openSystemModal('graphql-platform') },
+    { label: 'Inspect Water-Level Telemetry Pipeline', meta: 'Project', run: () => openSystemModal('telemetry-pipeline') },
+    { label: 'Inspect GraphQL API Integration Test Harness', meta: 'Project', run: () => openSystemModal('test-harness') },
+    { label: 'Inspect Maritime Alert Map MVP', meta: 'Project', run: () => openSystemModal('gmde-mvp') },
     { label: 'Open Quick Contact', meta: 'Popup', run: () => openModal(document.getElementById('contact-modal')) },
     { label: 'Copy Email (ksisodiya90@gmail.com)', meta: 'Action', run: () => copyEmail('ksisodiya90@gmail.com') },
     { label: 'Theme: Alabaster (Warm Light)', meta: 'Theme', run: () => applyTheme('alabaster', true) },

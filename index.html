@@ -35,8 +35,18 @@
         "@type": "Person",
         "name": "Karan Sisodiya",
         "url": "https://ksisodiya90.github.io/",
+        "image": "https://ksisodiya90.github.io/assets/og-card.png",
         "jobTitle": "Software Engineer — Backend and AWS Cloud",
         "email": "mailto:ksisodiya90@gmail.com",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Trelleborg Marine Systems India"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "The Maharaja Sayajirao University of Baroda"
+        },
+        "knowsAbout": ["Go", "AWS Lambda", "AWS AppSync", "GraphQL", "DynamoDB", "Amazon Cognito", "MQTT", "Java", "Spring Boot", "AWS EKS", "React", "TypeScript"],
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Ahmedabad",
@@ -73,7 +83,7 @@
       <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
     </div>
 
-    <!-- Clean 2-Tab App Header -->
+    <!-- Clean 3-Tab App Header -->
     <header class="app-header" id="site-header">
       <div class="container header-bar">
         <a href="#overview" class="brand-mark" data-route="overview" id="brand-home" aria-label="Karan Sisodiya — Overview">
@@ -89,9 +99,13 @@
         </nav>
 
         <div class="header-actions">
-          <button type="button" class="header-contact-pill js-only" id="header-email-pill" data-copy-email="ksisodiya90@gmail.com" title="Click to copy ksisodiya90@gmail.com">
+          <button type="button" class="header-contact-pill js-only" id="header-email-pill" data-copy-email="ksisodiya90@gmail.com" aria-label="Copy email address ksisodiya90@gmail.com" title="Click to copy ksisodiya90@gmail.com">
             <span class="status-dot" aria-hidden="true"></span>
             <span>ksisodiya90@gmail.com</span>
+            <svg class="pill-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
           </button>
 
           <button type="button" class="icon-btn js-only" id="open-term-btn" data-open-modal="term-modal" aria-label="Open interactive developer terminal" title="Interactive Terminal (`)">
@@ -118,11 +132,13 @@
             </svg>
           </button>
 
-          <!-- 6-Palette Theme Studio Modal Trigger -->
+          <!-- 6-Palette Theme Studio Modal Trigger (Distinct 4-Swatch Icon) -->
           <button type="button" class="icon-btn js-only" id="theme-menu-btn" data-open-modal="theme-modal" aria-label="Open 6-palette theme studio" title="Theme Studio (T)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 3v18M12 12l6.4 6.4M12 12l6.4-6.4" stroke-linecap="round" />
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+              <rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" />
+              <rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.22" />
+              <circle cx="17" cy="17" r="3.5" />
             </svg>
           </button>
         </div>
@@ -138,18 +154,18 @@
           <!-- Hero -->
           <div class="hero-eyebrow stagger" style="--i:0">
             <span>Ahmedabad, Gujarat, India</span>
-            <span class="hero-eyebrow__sep" aria-hidden="true">/</span>
+            <span class="hero-eyebrow__sep" aria-hidden="true">·</span>
             <span>5 Years Experience</span>
-            <span class="hero-eyebrow__sep" aria-hidden="true">/</span>
+            <span class="hero-eyebrow__sep" aria-hidden="true">·</span>
             <span>Go &amp; AWS Serverless</span>
           </div>
 
-          <h1 class="hero-title stagger" id="hero-heading" style="--i:1">Karan Sisodiya</h1>
+          <h1 class="hero-title stagger" id="hero-heading" tabindex="-1" style="--i:1">Karan Sisodiya</h1>
 
           <p class="hero-role stagger" style="--i:2">Software Engineer — Backend &amp; AWS Cloud</p>
 
           <p class="hero-summary stagger" style="--i:3">
-            Collaborative backend and cloud engineer with 5 years of experience building AWS serverless systems in Go and containerized Java microservices. I focus on clean GraphQL APIs, pragmatic DynamoDB design, and automated API testing with teams across time zones.
+            Backend and AWS cloud engineer with 5 years of experience shipping AWS serverless systems in Go and containerized Java microservices. I focus on clean GraphQL APIs, pragmatic DynamoDB design, and automated API testing with teams across time zones.
           </p>
 
           <div class="hero-actions stagger" style="--i:4">
@@ -202,12 +218,11 @@
               <div class="ledger-avail-left">
                 <span class="ledger-label">Availability</span>
                 <span class="ledger-value">Open to new roles · 60 days notice · Ahmedabad</span>
-                <span class="ist-clock js-only" id="ist-clock" aria-label="Local time in Ahmedabad">IST</span>
+                <span class="ist-clock js-only" id="ist-clock" data-ist-clock aria-label="Local time in Ahmedabad">IST</span>
               </div>
               <div class="ledger-avail-contact">
                 <a href="mailto:ksisodiya90@gmail.com" class="ledger-contact-link">ksisodiya90@gmail.com ↗</a>
                 <button type="button" class="contact-copy-btn js-only" data-copy-email="ksisodiya90@gmail.com">Copy</button>
-                <a href="#contact" class="ledger-contact-more" data-route="contact">Contact →</a>
               </div>
             </div>
           </div>
@@ -219,21 +234,21 @@
                 <span class="page-kicker">01 / Skills</span>
                 <h2 class="section-title">Technical Stack</h2>
               </div>
-              <p class="section-sub">Filter by category, or tap an outlined skill to trace matching bullets in Experience.</p>
+              <p class="section-sub">Filter by category, or select any outlined skill to trace matching bullets in Experience.</p>
             </div>
 
             <div class="exp-controls js-only">
               <div class="pill-tabs-shell" data-tab-shell>
                 <div class="pill-tabs-wrap" data-tab-wrap>
-                  <div class="pill-tabs" role="tablist" aria-label="Skill categories" id="skill-tabs">
+                  <div class="pill-tabs" role="group" aria-label="Filter skills by category" id="skill-tabs">
                     <div class="pill-tabs__indicator" id="skill-tab-indicator" aria-hidden="true"></div>
-                    <button type="button" role="tab" class="pill-tab is-active" aria-selected="true" data-category="all" id="tab-all">All</button>
-                    <button type="button" role="tab" class="pill-tab" aria-selected="false" data-category="backend" id="tab-backend">Backend</button>
-                    <button type="button" role="tab" class="pill-tab" aria-selected="false" data-category="aws" id="tab-aws">AWS Cloud</button>
-                    <button type="button" role="tab" class="pill-tab" aria-selected="false" data-category="frontend" id="tab-frontend">Frontend</button>
-                    <button type="button" role="tab" class="pill-tab" aria-selected="false" data-category="testing" id="tab-testing">Testing &amp; CI/CD</button>
-                    <button type="button" role="tab" class="pill-tab" aria-selected="false" data-category="data" id="tab-data">Data &amp; Integration</button>
-                    <button type="button" role="tab" class="pill-tab" aria-selected="false" data-category="ai" id="tab-ai">AI-Assisted</button>
+                    <button type="button" class="pill-tab is-active" aria-pressed="true" data-category="all" id="tab-all">All</button>
+                    <button type="button" class="pill-tab" aria-pressed="false" data-category="backend" id="tab-backend">Backend</button>
+                    <button type="button" class="pill-tab" aria-pressed="false" data-category="aws" id="tab-aws">AWS Cloud</button>
+                    <button type="button" class="pill-tab" aria-pressed="false" data-category="frontend" id="tab-frontend">Frontend</button>
+                    <button type="button" class="pill-tab" aria-pressed="false" data-category="testing" id="tab-testing">Testing &amp; CI/CD</button>
+                    <button type="button" class="pill-tab" aria-pressed="false" data-category="data" id="tab-data">Data &amp; Integration</button>
+                    <button type="button" class="pill-tab" aria-pressed="false" data-category="ai" id="tab-ai">AI-Assisted</button>
                   </div>
                 </div>
               </div>
@@ -316,7 +331,7 @@
                 </div>
               </div>
             </div>
-            <p class="skill-legend">Outlined buttons jump to Experience with matching bullets highlighted; muted tags denote additional working familiarity.</p>
+            <p class="skill-legend js-only">Outlined skills filter matching Experience highlights; recessed tags list supporting tools used across these roles.</p>
           </div>
 
           <!-- Front-Page Section 2: Lead Story (Username Search Case Study) -->
@@ -367,7 +382,7 @@
                   <p class="system-card__desc">Spatial geometry workflows (point, line, polygon, circle), versioned CRUD &amp; SPX/XML export, subscription lifecycle, licensing feature config, and license admin account services.</p>
                 </div>
                 <div class="no-js-details">
-                  <p class="modal-text">Runs on a multi-region AWS platform (5 data regions, global user table) across dev, test, and production. Reused Cognito’s username lookup to avoid a new DynamoDB GSI and migration, and proposed a key account manager index modelled on the existing email index.</p>
+                  <p class="modal-text">Runs on a multi-region AWS platform (5 data regions, global user table) across dev, test, and production. Reused Cognito’s username lookup to avoid a new DynamoDB GSI and migration, and proposed a key account manager index modeled on the existing email index.</p>
                 </div>
                 <div class="system-card__footer">
                   <div class="skill-pills">
@@ -387,10 +402,10 @@
                     <span class="system-card__badge">MQTT Stream</span>
                   </div>
                   <h3 class="system-card__title">Water-Level Telemetry Pipeline</h3>
-                  <p class="system-card__desc">Go AWS Lambda fetching external maritime water-level observations, normalizing values from centimetres to metres, and publishing live data over MQTT.</p>
+                  <p class="system-card__desc">Go AWS Lambda fetching external maritime water-level observations, normalizing values from centimeters to meters, and publishing live data over MQTT.</p>
                 </div>
                 <div class="no-js-details">
-                  <p class="modal-text">Bridges external hydro-meteo and water-level REST observations into the marine cloud platform, standardizing measurements in metres before publishing over Mosquitto MQTT.</p>
+                  <p class="modal-text">Bridges external hydro-meteo and water-level REST observations into the marine cloud platform, standardizing measurements in meters before publishing over Mosquitto MQTT.</p>
                 </div>
                 <div class="system-card__footer">
                   <div class="skill-pills">
@@ -442,10 +457,10 @@
                   <div class="skill-pills">
                     <span class="micro-tag">React</span>
                     <span class="micro-tag">TypeScript</span>
-                    <span class="micro-tag">Material UI</span>
+                    <span class="micro-tag">MUI</span>
                     <span class="micro-tag">Google Maps</span>
                   </div>
-                  <button type="button" class="system-card__cta js-only" data-open-system="gmde-mvp">Play flow ↗</button>
+                  <button type="button" class="system-card__cta js-only" data-open-system="maritime-alert-map">Play flow ↗</button>
                 </div>
               </article>
             </div>
@@ -454,8 +469,8 @@
           <!-- Clean Next-Tab Prompt -->
           <div class="next-tab-banner js-only stagger" style="--i:9">
             <div>
-              <h3 class="next-tab-banner__title">Full Career Timeline &amp; Credentials</h3>
-              <p class="next-tab-banner__sub">Explore Trelleborg, TCS, and MSU roles alongside education and certifications.</p>
+              <h3 class="next-tab-banner__title">Full Career Timeline &amp; Background</h3>
+              <p class="next-tab-banner__sub">Explore Trelleborg, TCS, and MSU roles alongside education and courses.</p>
             </div>
             <button type="button" class="btn btn--primary" data-route="experience">Open Experience →</button>
           </div>
@@ -463,14 +478,14 @@
       </section>
 
       <!-- ================================================================
-           TAB 2: EXPERIENCE & CREDENTIALS (Full Timeline + Education & Certs)
+           TAB 2: EXPERIENCE & BACKGROUND (Full Timeline + Education & Courses)
            ================================================================ -->
       <section class="app-page" id="experience" data-page="experience" aria-labelledby="experience-heading">
         <div class="container">
           <div class="section-head stagger" style="--i:0">
             <div>
               <span class="page-kicker">01 / Experience</span>
-              <h2 class="section-title" id="experience-heading">Career Timeline</h2>
+              <h2 class="section-title" id="experience-heading" tabindex="-1">Career Timeline</h2>
             </div>
             <p class="section-sub">Filter by company or launch any animated project walkthrough.</p>
           </div>
@@ -478,12 +493,12 @@
           <div class="exp-controls js-only stagger" style="--i:1">
             <div class="pill-tabs-shell" data-tab-shell>
               <div class="pill-tabs-wrap" data-tab-wrap>
-                <div class="pill-tabs" role="tablist" aria-label="Filter experience by company" id="role-tabs">
+                <div class="pill-tabs" role="group" aria-label="Filter experience by company" id="role-tabs">
                   <div class="pill-tabs__indicator" id="role-tab-indicator" aria-hidden="true"></div>
-                  <button type="button" role="tab" class="pill-tab is-active" aria-selected="true" data-role-filter="all">All Roles</button>
-                  <button type="button" role="tab" class="pill-tab" aria-selected="false" data-role-filter="trelleborg">Trelleborg</button>
-                  <button type="button" role="tab" class="pill-tab" aria-selected="false" data-role-filter="tcs">TCS</button>
-                  <button type="button" role="tab" class="pill-tab" aria-selected="false" data-role-filter="msu">MSU Baroda</button>
+                  <button type="button" class="pill-tab is-active" aria-pressed="true" data-role-filter="all">All Roles</button>
+                  <button type="button" class="pill-tab" aria-pressed="false" data-role-filter="trelleborg">Trelleborg</button>
+                  <button type="button" class="pill-tab" aria-pressed="false" data-role-filter="tcs">TCS</button>
+                  <button type="button" class="pill-tab" aria-pressed="false" data-role-filter="msu">MSU Baroda</button>
                 </div>
               </div>
             </div>
@@ -491,7 +506,10 @@
 
           <div class="active-filter-bar js-only" id="active-filter-bar" role="status" aria-live="polite">
             <span id="active-filter-text"></span>
-            <button type="button" class="active-filter-clear" id="clear-skill-filter">Clear filter</button>
+            <div class="active-filter-actions">
+              <button type="button" class="active-filter-clear" id="back-to-skills-btn" data-route="skills">← Skills</button>
+              <button type="button" class="active-filter-clear" id="clear-skill-filter">Clear filter</button>
+            </div>
           </div>
 
           <div class="experience-list">
@@ -513,10 +531,10 @@
                     Implemented Cognito OTP login and token refresh; avoided a new DynamoDB GSI for username search by reusing Cognito lookup (no migration).
                   </li>
                   <li class="role-bullet" data-keywords="dynamodb">
-                    Proposed a dedicated key account manager DynamoDB index modelled on the existing email index.
+                    Proposed a dedicated DynamoDB GSI for key account manager lookups, modeled on the existing email index pattern.
                   </li>
                   <li class="role-bullet" data-keywords="go,lambda,mqtt,external-rest-apis">
-                    Built a Go Lambda ingesting external water-level data, converting centimetres to metres, and publishing live updates over MQTT.
+                    Built a Go Lambda ingesting external water-level data, converting centimeters to meters, and publishing live updates over MQTT.
                     <button type="button" class="inline-inspect-btn js-only" data-open-system="telemetry-pipeline">Play flow ↗</button>
                   </li>
                   <li class="role-bullet" data-keywords="graphql,gitlab-ci">
@@ -525,10 +543,10 @@
                   </li>
                   <li class="role-bullet" data-keywords="react,typescript,material-ui">
                     Built an MVP maritime alert map in React, TypeScript, Material UI, and Google Maps, deployed via GitLab Pages.
-                    <button type="button" class="inline-inspect-btn js-only" data-open-system="gmde-mvp">Play flow ↗</button>
+                    <button type="button" class="inline-inspect-btn js-only" data-open-system="maritime-alert-map">Play flow ↗</button>
                   </li>
                   <li class="role-bullet" data-keywords="sonarqube,gitlab-ci,claude-code,chatgpt-codex">
-                    Ship with the Denmark product team across dev, test, and production environments; run OIDC GitLab pipelines, fix SonarQube issues, and use Claude Code / Codex.
+                    Deliver with the Denmark product team across dev, test, and production; run OIDC GitLab pipelines, resolve SonarQube code-quality findings, and use Claude Code / Codex in daily delivery.
                   </li>
                 </ul>
                 <div class="role-tags" aria-label="Core technologies used">
@@ -595,12 +613,12 @@
             </article>
           </div>
 
-          <!-- Education & Certifications -->
+          <!-- Education & Courses -->
           <div class="front-section stagger" style="--i:5" id="credentials">
             <div class="section-head">
               <div>
-                <span class="page-kicker">02 / Credentials</span>
-                <h2 class="section-title">Education &amp; Certifications</h2>
+                <span class="page-kicker">02 / Background</span>
+                <h2 class="section-title">Education &amp; Courses</h2>
               </div>
             </div>
 
@@ -620,21 +638,21 @@
               </div>
 
               <div class="cred-card">
-                <h3 class="cred-col-title">Certifications</h3>
+                <h3 class="cred-col-title">Courses &amp; Training</h3>
                 <article class="cred-item">
                   <h4 class="cred-title">AWS Essential Training for Developers</h4>
                   <p class="cred-org">LinkedIn Learning — EC2, S3, Lambda, RDS, DynamoDB, ECS</p>
-                  <p class="cred-meta">Issued Mar 2025</p>
+                  <p class="cred-meta">Completed Mar 2025</p>
                 </article>
                 <article class="cred-item">
                   <h4 class="cred-title">The Complete Prompt Engineering for AI Bootcamp</h4>
                   <p class="cred-org">Udemy</p>
-                  <p class="cred-meta">Issued Mar 2025</p>
+                  <p class="cred-meta">Completed Mar 2025</p>
                 </article>
                 <article class="cred-item">
                   <h4 class="cred-title">Career Essentials in Generative AI</h4>
                   <p class="cred-org">Microsoft and LinkedIn</p>
-                  <p class="cred-meta">Issued Aug 2024</p>
+                  <p class="cred-meta">Completed Aug 2024</p>
                 </article>
               </div>
             </div>
@@ -658,8 +676,8 @@
         <div class="container">
           <div class="section-head stagger" style="--i:0">
             <div>
-              <span class="page-kicker">03 / Contact · Open to new roles</span>
-              <h2 class="section-title" id="contact-heading">Let’s build reliable cloud software.</h2>
+              <span class="page-kicker">Contact · Open to new roles</span>
+              <h2 class="section-title" id="contact-heading" tabindex="-1">Let’s build reliable cloud software.</h2>
             </div>
             <p class="section-sub">Based in Ahmedabad, India (60 days notice) — glad to connect about backend architecture, Go &amp; AWS serverless systems, or cross-timezone product teams.</p>
           </div>
@@ -697,6 +715,14 @@
                   <span class="contact-row__value">60 days</span>
                 </div>
               </div>
+
+              <div class="contact-panel__foot js-only">
+                <span class="contact-status-label">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Available for backend &amp; AWS cloud roles</span>
+                </span>
+                <span class="ist-clock" data-ist-clock aria-label="Local time in Ahmedabad">IST</span>
+              </div>
             </div>
 
             <!-- Copyable Quick Summary (Below on Mobile, Right on Desktop) -->
@@ -707,10 +733,10 @@
               </div>
 
               <div class="brief-box" id="quick-summary-text">Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)
-Experience: 5 years (Trelleborg Marine Systems · TCS · MSU Baroda)
+Experience: 5 years (Cloud Developer at Trelleborg Marine Systems · previously Software Engineer at TCS; MCA, MSU Baroda)
 Core Stack: Go, AWS Lambda, AppSync GraphQL, DynamoDB, Cognito, MQTT, Java/Spring Boot, AWS EKS, React/TS
 Availability: Open to new roles · 60 days notice · Ahmedabad, India
-Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com/ksisodiya90 | ksisodiya90@gmail.com</div>
+Links: https://ksisodiya90.github.io/ | https://www.linkedin.com/in/ksisodiya90 | https://github.com/ksisodiya90 | ksisodiya90@gmail.com</div>
 
               <div class="contact-summary-actions">
                 <button type="button" class="btn btn--primary js-only" id="copy-summary-btn">Copy Summary</button>
@@ -730,7 +756,7 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
           <button type="button" class="footer-link js-only" data-open-modal="term-modal" title="Press ` anytime">&gt;_ Terminal</button>
           <a href="https://github.com/ksisodiya90/ksisodiya90.github.io" target="_blank" rel="noopener noreferrer" class="footer-link" id="footer-source-link">Source ↗</a>
           <a href="#contact" class="footer-link" data-route="contact">Contact &amp; Summary</a>
-          <button type="button" class="footer-link js-only" id="print-resume-btn">Print / Save PDF</button>
+          <button type="button" class="footer-link js-only" id="print-resume-btn">Print Web Page</button>
         </div>
       </div>
     </footer>
@@ -762,7 +788,7 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
     </nav>
 
     <!-- POPUP 1: ANIMATED STEP-BY-STEP PROJECT FLOW MODAL -->
-    <div class="modal-backdrop js-only" id="system-modal" role="dialog" aria-modal="true" aria-labelledby="sys-modal-title" aria-hidden="true">
+    <div class="modal-backdrop js-only" id="system-modal" role="dialog" aria-modal="true" aria-labelledby="sys-modal-title" aria-hidden="true" inert>
       <div class="modal-dialog" data-sheet>
         <div class="modal-handle" aria-hidden="true"></div>
         <div class="modal-head">
@@ -780,15 +806,15 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
         <div class="modal-foot">
           <div class="skill-pills" id="sys-modal-tags"></div>
           <div class="header-actions">
-            <button type="button" class="btn btn--ghost" id="sys-prev-btn">← Prev</button>
-            <button type="button" class="btn btn--ghost" id="sys-next-btn">Next →</button>
+            <button type="button" class="btn btn--ghost" id="sys-prev-btn">← Prev System</button>
+            <button type="button" class="btn btn--ghost" id="sys-next-btn">Next System →</button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- POPUP 2: THEME STUDIO MODAL / MOBILE BOTTOM SHEET -->
-    <div class="modal-backdrop js-only" id="theme-modal" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title" aria-hidden="true">
+    <div class="modal-backdrop js-only" id="theme-modal" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title" aria-hidden="true" inert>
       <div class="modal-dialog modal-dialog--sm" data-sheet>
         <div class="modal-handle" aria-hidden="true"></div>
         <div class="modal-head">
@@ -803,8 +829,8 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
           </button>
         </div>
         <div class="modal-body">
-          <div class="theme-grid">
-            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="alabaster">
+          <div class="theme-grid" role="group" aria-label="Color palettes">
+            <button type="button" class="theme-option" aria-pressed="false" data-theme-choice="alabaster">
               <span class="theme-option__top">
                 <span class="theme-swatch-bar" aria-hidden="true">
                   <span class="theme-dot" style="background:#f9f8f5"></span>
@@ -815,7 +841,7 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
               </span>
               <span>Alabaster</span>
             </button>
-            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="tidewater">
+            <button type="button" class="theme-option" aria-pressed="false" data-theme-choice="tidewater">
               <span class="theme-option__top">
                 <span class="theme-swatch-bar" aria-hidden="true">
                   <span class="theme-dot" style="background:#f2f6f7"></span>
@@ -826,7 +852,7 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
               </span>
               <span>Tidewater</span>
             </button>
-            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="sandstone">
+            <button type="button" class="theme-option" aria-pressed="false" data-theme-choice="sandstone">
               <span class="theme-option__top">
                 <span class="theme-swatch-bar" aria-hidden="true">
                   <span class="theme-dot" style="background:#f7f3eb"></span>
@@ -837,7 +863,7 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
               </span>
               <span>Sandstone</span>
             </button>
-            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="chartroom">
+            <button type="button" class="theme-option" aria-pressed="false" data-theme-choice="chartroom">
               <span class="theme-option__top">
                 <span class="theme-swatch-bar" aria-hidden="true">
                   <span class="theme-dot" style="background:#12171d"></span>
@@ -848,7 +874,7 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
               </span>
               <span>Chartroom</span>
             </button>
-            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="abyss">
+            <button type="button" class="theme-option" aria-pressed="false" data-theme-choice="abyss">
               <span class="theme-option__top">
                 <span class="theme-swatch-bar" aria-hidden="true">
                   <span class="theme-dot" style="background:#0b141a"></span>
@@ -859,7 +885,7 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
               </span>
               <span>Abyss</span>
             </button>
-            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="graphite">
+            <button type="button" class="theme-option" aria-pressed="false" data-theme-choice="graphite">
               <span class="theme-option__top">
                 <span class="theme-swatch-bar" aria-hidden="true">
                   <span class="theme-dot" style="background:#111315"></span>
@@ -880,7 +906,7 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
     </div>
 
     <!-- POPUP 3: INTERACTIVE DEVELOPER TERMINAL (`) -->
-    <div class="modal-backdrop js-only" id="term-modal" role="dialog" aria-modal="true" aria-labelledby="term-modal-title" aria-hidden="true">
+    <div class="modal-backdrop js-only" id="term-modal" role="dialog" aria-modal="true" aria-labelledby="term-modal-title" aria-hidden="true" inert>
       <div class="modal-dialog" data-sheet>
         <div class="modal-handle" aria-hidden="true"></div>
         <div class="modal-head">
@@ -916,7 +942,7 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
     </div>
 
     <!-- POPUP 4: QUICK JUMP COMMAND PALETTE (⌘K) -->
-    <div class="modal-backdrop js-only" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick jump menu" aria-hidden="true">
+    <div class="modal-backdrop js-only" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick jump menu" aria-hidden="true" inert>
       <div class="modal-dialog modal-dialog--sm" data-sheet>
         <div class="modal-handle" aria-hidden="true"></div>
         <div class="cmd-input-wrap">
@@ -924,10 +950,10 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
           </svg>
-          <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to a section, project walkthrough, or theme..." autocomplete="off" />
+          <input type="text" class="cmd-input" id="cmd-input" role="combobox" aria-label="Search commands" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Jump to a section, project walkthrough, or theme..." autocomplete="off" />
           <span class="kbd">ESC</span>
         </div>
-        <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+        <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Quick jump commands"></ul>
       </div>
     </div>
 

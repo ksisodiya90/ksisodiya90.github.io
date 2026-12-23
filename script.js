@@ -1,4 +1,4 @@
-/* Karan Sisodiya — 2-Tab Interactive Resume App Engine
+/* Karan Sisodiya — 3-Tab Interactive Resume App Engine
    Animated SVG Walkthroughs · Contact & Quick Summary · 1-Tap Dark/Light + 6-Palette Studio */
 
 (function () {
@@ -59,8 +59,9 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand('copy');
+      const ok = document.execCommand('copy');
       document.body.removeChild(ta);
+      if (!ok) throw new Error('copy failed');
       showToast(successMsg);
     } catch {
       showToast('Copy unavailable — select text manually');
@@ -160,6 +161,8 @@
   const navIndicator = document.getElementById('app-nav-indicator');
 
   let currentPage = 'overview';
+  let pendingRoute = 'overview';
+  let pendingAnchor = null;
 
   function syncActivePageIndicators() {
     const activeNav = navLinks.find((l) => l.dataset.route === currentPage);
@@ -175,7 +178,10 @@
     updateScrollProgress();
   }
 
-  function applyRouteDOM(target, goingBack, scrollAnchor, preserveScroll) {
+  function applyRouteDOM(target, goingBack, scrollAnchor, preserveScroll, isInitial, scrollTargetEl) {
+    const prevPageEl = pageEls.find((sec) => sec.classList.contains('is-active'));
+    const focusWasInsidePrev = !isInitial && prevPageEl && prevPageEl.dataset.page !== target && prevPageEl.contains(document.activeElement);
+
     currentPage = target;
 
     pageEls.forEach((sec) => {
@@ -196,13 +202,25 @@
       l.setAttribute('aria-current', match ? 'page' : 'false');
     });
 
-    if (scrollAnchor) {
+    if (scrollTargetEl) {
+      requestAnimationFrame(() => scrollTargetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' }));
+    } else if (scrollAnchor) {
       const anchorEl = document.getElementById(scrollAnchor);
       if (anchorEl) {
         requestAnimationFrame(() => anchorEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' }));
       }
     } else if (!preserveScroll) {
       window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    if (focusWasInsidePrev) {
+      const activeSec = pageEls.find((sec) => sec.dataset.page === target);
+      const heading = activeSec ? activeSec.querySelector('h1[tabindex="-1"], h2[tabindex="-1"]') : null;
+      if (heading) {
+        requestAnimationFrame(() => {
+          try { heading.focus({ preventScroll: true }); } catch { heading.focus(); }
+        });
+      }
     }
 
     requestAnimationFrame(syncActivePageIndicators);
@@ -223,14 +241,24 @@
 
     if (!PAGES.includes(target)) target = 'overview';
 
-    const prevIdx = PAGES.indexOf(currentPage);
+    // Deduplicate simultaneous popstate + hashchange events in the same tick
+    if (options.fromHash && !options.initial && target === pendingRoute && scrollAnchor === pendingAnchor) {
+      return;
+    }
+
+    const prevIdx = PAGES.indexOf(pendingRoute);
     const nextIdx = PAGES.indexOf(target);
     const goingBack = nextIdx < prevIdx;
-    const changed = target !== currentPage;
+    const changed = target !== pendingRoute;
 
-    if (!options.fromHash) safePushHash(`#${scrollAnchor || target}`);
+    pendingRoute = target;
+    pendingAnchor = scrollAnchor;
 
-    const runUpdate = () => applyRouteDOM(target, goingBack, scrollAnchor, options.preserveScroll);
+    if (!options.fromHash && (changed || scrollAnchor)) {
+      safePushHash(`#${scrollAnchor || target}`);
+    }
+
+    const runUpdate = () => applyRouteDOM(target, goingBack, scrollAnchor, options.preserveScroll, options.initial, options.scrollTargetEl);
 
     if (changed && !options.initial && !prefersReducedMotion && typeof document.startViewTransition === 'function') {
       try {
@@ -255,10 +283,12 @@
     });
   });
 
-  window.addEventListener('hashchange', () => {
+  function syncFromHash() {
     const hash = window.location.hash.replace(/^#/, '').toLowerCase();
     navigateTo(hash || 'overview', { fromHash: true });
-  });
+  }
+  window.addEventListener('hashchange', syncFromHash);
+  window.addEventListener('popstate', syncFromHash);
 
   /* 6. 1-Tap Quick Light/Dark Toggle + 6-Palette Theme Studio */
   const quickThemeBtn = document.getElementById('quick-theme-toggle');
@@ -295,7 +325,7 @@
     themeOptions.forEach((opt) => {
       const active = opt.dataset.themeChoice === name;
       opt.classList.toggle('is-selected', active);
-      opt.setAttribute('aria-checked', String(active));
+      opt.setAttribute('aria-pressed', String(active));
     });
     if (options.announce) showToast(`Theme: ${cfg.label}`);
   }
@@ -347,7 +377,7 @@
     roleTabs.forEach((t) => {
       const match = t === active;
       t.classList.toggle('is-active', match);
-      t.setAttribute('aria-selected', String(match));
+      t.setAttribute('aria-pressed', String(match));
     });
     moveIndicator(roleIndicator, active);
 
@@ -370,7 +400,7 @@
     skillTabs.forEach((t) => {
       const match = t === active;
       t.classList.toggle('is-active', match);
-      t.setAttribute('aria-selected', String(match));
+      t.setAttribute('aria-pressed', String(match));
     });
     moveIndicator(skillIndicator, active);
 
@@ -387,6 +417,7 @@
   skillTabs.forEach((t) => t.addEventListener('click', () => selectSkillCategory(t.dataset.category)));
 
   const skillPills = Array.from(document.querySelectorAll('button.skill-pill[data-skill]'));
+  skillPills.forEach((p) => p.setAttribute('aria-pressed', 'false'));
   const roleBullets = Array.from(document.querySelectorAll('.role-bullet'));
   const bulletTokens = new Map();
   roleBullets.forEach((b) => {
@@ -403,7 +434,10 @@
 
   function clearSkillHighlight() {
     activeSkill = null;
-    skillPills.forEach((p) => p.classList.remove('is-selected'));
+    skillPills.forEach((p) => {
+      p.classList.remove('is-selected');
+      p.setAttribute('aria-pressed', 'false');
+    });
     roleBullets.forEach((b) => b.classList.remove('is-match', 'is-dimmed'));
     if (filterBar) filterBar.classList.remove('is-visible');
   }
@@ -411,19 +445,28 @@
   function applySkillHighlight(key, label) {
     if (activeSkill === key) {
       clearSkillHighlight();
+      showToast(`Cleared ${label} filter`);
       return;
     }
     activeSkill = key;
     const norm = key.trim().toLowerCase();
 
-    skillPills.forEach((p) => p.classList.toggle('is-selected', p.dataset.skill === key));
+    skillPills.forEach((p) => {
+      const selected = p.dataset.skill === key;
+      p.classList.toggle('is-selected', selected);
+      p.setAttribute('aria-pressed', String(selected));
+    });
 
     let matches = 0;
+    let firstMatchEl = null;
     roleBullets.forEach((b) => {
       const hit = bulletTokens.get(b).has(norm);
       b.classList.toggle('is-match', hit);
       b.classList.toggle('is-dimmed', !hit);
-      if (hit) matches += 1;
+      if (hit) {
+        matches += 1;
+        if (!firstMatchEl) firstMatchEl = b;
+      }
     });
 
     if (filterBar && filterText) {
@@ -434,7 +477,9 @@
     }
 
     selectRoleFilter('all');
-    navigateTo('experience');
+    const firstCard = firstMatchEl ? firstMatchEl.closest('.role-card') : null;
+    const shouldScrollToMatch = firstCard && firstCard.dataset.role !== 'trelleborg';
+    navigateTo('experience', shouldScrollToMatch ? { scrollTargetEl: firstMatchEl } : undefined);
   }
 
   skillPills.forEach((pill) => {
@@ -447,78 +492,78 @@
   const SYSTEMS = [
     {
       id: 'graphql-platform',
-      kicker: 'PROJECT 01 · GO + AWS APPSYNC',
+      kicker: 'PROJECT 1 OF 4 · GO + AWS APPSYNC',
       title: 'Serverless Go GraphQL Services',
       leftLabel: 'Services Built',
       leftText:
         'Go resolvers on AWS Lambda behind AppSync for spatial geometry shapes (point, line, polygon, circle), versioned CRUD & SPX/XML export, subscription lifecycle (subscribe, unsubscribe, status, subscriber lists), external water-level data, optional feature config in licensing, and license admin accounts (creation, email/username search, invitation emails).',
       rightLabel: 'DynamoDB & Cognito Design',
       rightText:
-        'Runs on a multi-region AWS platform (5 data regions with a global user table) across dev, test, and production. For username search, reused Cognito’s existing username lookup instead of adding a new DynamoDB GSI—avoiding both an extra index and a migration. Proposed a key account manager index modelled on the existing email index.',
+        'Runs on a multi-region AWS platform (5 data regions with a global user table) across dev, test, and production. For username search, reused Cognito’s existing username lookup instead of adding a new DynamoDB GSI—avoiding both an extra index and a migration. Proposed a key account manager index modeled on the existing email index.',
       tags: ['Go', 'AWS AppSync', 'AWS Lambda', 'DynamoDB', 'Amazon Cognito'],
       steps: [
         { label: '1. Auth & Lookup', nodes: ['n1'], edges: ['e1'], text: 'Amazon Cognito handles OTP login, token refresh, and direct username lookup—eliminating a redundant DynamoDB GSI and migration.' },
-        { label: '2. GraphQL API', nodes: ['n1', 'n2', 'n3'], edges: ['e1', 'e2'], text: 'AWS AppSync dispatches authorized GraphQL queries and mutations across spatial, subscription, licensing, and admin workflows.' },
+        { label: '2. GraphQL API', nodes: ['n1', 'n2', 'n3'], edges: ['e1', 'e2'], text: 'AWS AppSync dispatches authorized GraphQL queries and mutations, resolving account context against the global user table.' },
         { label: '3. Go Resolvers', nodes: ['n3', 'n4'], edges: ['e3'], text: 'Go services on AWS Lambda execute business rules using clean repository and dependency-injection patterns.' },
-        { label: '4. DynamoDB Store', nodes: ['n4', 'n5'], edges: ['e4'], text: 'Regional DynamoDB tables and the global user table persist domain records with targeted indexes (email & proposed manager GSI).' },
+        { label: '4. DynamoDB Store', nodes: ['n4', 'n5'], edges: ['e4'], text: 'Regional DynamoDB tables and the global user table persist domain records with targeted indexes (email GSI and proposed manager index).' },
       ],
       svg: `
-        <svg class="arch-svg" viewBox="0 0 740 154" role="img" aria-label="Serverless Go GraphQL Services flow">
+        <svg class="arch-svg" viewBox="0 0 740 176" role="img" aria-label="Serverless Go GraphQL Services flow">
           <defs>
             <marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" class="arch-arrow" /></marker>
             <marker id="m1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" class="arch-arrow--accent" /></marker>
           </defs>
-          <rect x="8" y="8" width="184" height="110" rx="6" class="arch-group" />
-          <text x="18" y="24" class="arch-caption">IDENTITY &amp; LOOKUP</text>
+          <rect x="8" y="8" width="184" height="132" rx="6" class="arch-group" />
+          <text x="18" y="25" class="arch-caption">IDENTITY &amp; LOOKUP</text>
           <g data-step-node="n1">
-            <rect x="20" y="34" width="160" height="34" rx="5" class="arch-box arch-box--accent" />
-            <text x="100" y="50" text-anchor="middle" class="arch-title">Amazon Cognito</text>
-            <text x="100" y="62" text-anchor="middle" class="arch-sub">OTP · Username Lookup</text>
+            <rect x="20" y="36" width="160" height="44" rx="5" class="arch-box arch-box--accent" />
+            <text x="100" y="55" text-anchor="middle" class="arch-title">Amazon Cognito</text>
+            <text x="100" y="70" text-anchor="middle" class="arch-sub">OTP · Username Lookup</text>
           </g>
           <g data-step-node="n2">
-            <rect x="20" y="76" width="160" height="32" rx="5" class="arch-box" />
-            <text x="100" y="92" text-anchor="middle" class="arch-title">Global User Table</text>
-            <text x="100" y="103" text-anchor="middle" class="arch-sub">Email &amp; Admin Access</text>
+            <rect x="20" y="88" width="160" height="44" rx="5" class="arch-box" />
+            <text x="100" y="107" text-anchor="middle" class="arch-title">Global User Table</text>
+            <text x="100" y="122" text-anchor="middle" class="arch-sub">Email &amp; Admin Access</text>
           </g>
 
-          <rect x="214" y="8" width="518" height="110" rx="6" class="arch-group" />
-          <text x="226" y="24" class="arch-caption">REGIONAL API &amp; DATA (DEV · TEST · PROD)</text>
+          <rect x="214" y="8" width="518" height="132" rx="6" class="arch-group" />
+          <text x="226" y="25" class="arch-caption">REGIONAL API &amp; DATA (DEV · TEST · PROD)</text>
           <g data-step-node="n3">
-            <rect x="228" y="40" width="144" height="58" rx="5" class="arch-box arch-box--accent" />
-            <text x="300" y="65" text-anchor="middle" class="arch-title">AWS AppSync</text>
-            <text x="300" y="81" text-anchor="middle" class="arch-sub">GraphQL Services</text>
+            <rect x="228" y="50" width="144" height="62" rx="5" class="arch-box arch-box--accent" />
+            <text x="300" y="77" text-anchor="middle" class="arch-title">AWS AppSync</text>
+            <text x="300" y="94" text-anchor="middle" class="arch-sub">GraphQL Services</text>
           </g>
           <g data-step-node="n4">
-            <rect x="404" y="40" width="146" height="58" rx="5" class="arch-box arch-box--accent" />
-            <text x="477" y="65" text-anchor="middle" class="arch-title">Go on Lambda</text>
-            <text x="477" y="81" text-anchor="middle" class="arch-sub">Repo &amp; DI Patterns</text>
+            <rect x="404" y="50" width="146" height="62" rx="5" class="arch-box arch-box--accent" />
+            <text x="477" y="77" text-anchor="middle" class="arch-title">Go on Lambda</text>
+            <text x="477" y="94" text-anchor="middle" class="arch-sub">Repo &amp; DI Patterns</text>
           </g>
           <g data-step-node="n5">
-            <rect x="582" y="40" width="136" height="58" rx="5" class="arch-box" />
-            <text x="650" y="65" text-anchor="middle" class="arch-title">DynamoDB</text>
-            <text x="650" y="81" text-anchor="middle" class="arch-sub">Email &amp; Manager GSIs</text>
+            <rect x="582" y="50" width="136" height="62" rx="5" class="arch-box" />
+            <text x="650" y="77" text-anchor="middle" class="arch-title">DynamoDB</text>
+            <text x="650" y="94" text-anchor="middle" class="arch-sub">Email GSI · Regional</text>
           </g>
 
-          <path data-step-edge="e1" d="M180 51 L224 62" class="arch-line arch-line--accent" marker-end="url(#m1a)" />
-          <path data-step-edge="e2" d="M180 92 L224 80" class="arch-line" marker-end="url(#m1)" />
-          <path data-step-edge="e3" d="M372 69 L400 69" class="arch-line arch-line--accent" marker-end="url(#m1a)" />
-          <path data-step-edge="e4" d="M550 69 L578 69" class="arch-line" marker-end="url(#m1)" />
-          <text x="370" y="140" text-anchor="middle" class="arch-sub">Username search served via Cognito — no new GSI, no migration</text>
+          <path data-step-edge="e1" d="M180 58 L224 72" class="arch-line arch-line--accent" marker-end="url(#m1a)" />
+          <path data-step-edge="e2" d="M228 96 L184 108" class="arch-line" marker-end="url(#m1)" />
+          <path data-step-edge="e3" d="M372 81 L400 81" class="arch-line arch-line--accent" marker-end="url(#m1a)" />
+          <path data-step-edge="e4" d="M550 81 L578 81" class="arch-line" marker-end="url(#m1)" />
+          <text x="370" y="162" text-anchor="middle" class="arch-sub">Username search served via Cognito — no new GSI, no migration</text>
         </svg>
       `,
     },
     {
       id: 'telemetry-pipeline',
-      kicker: 'PROJECT 02 · TELEMETRY',
+      kicker: 'PROJECT 2 OF 4 · TELEMETRY',
       title: 'Water-Level Telemetry Pipeline',
       leftLabel: 'External Data Ingestion',
       leftText: 'Integrated external maritime observation and water-level REST APIs (wind, tide, current, and water-level readings) into the marine cloud platform.',
       rightLabel: 'Normalization & Delivery',
-      rightText: 'Built an event-driven Go AWS Lambda that fetches incoming observations, converts water-level values from centimetres to metres, and publishes live updates downstream over MQTT (Mosquitto).',
+      rightText: 'Built a Go AWS Lambda that fetches incoming observations, converts water-level values from centimeters to meters, and publishes live updates downstream over MQTT (Mosquitto).',
       tags: ['Go', 'AWS Lambda', 'MQTT (Mosquitto)', 'External RESTful APIs'],
       steps: [
         { label: '1. Ingest API', nodes: ['n1', 'n2'], edges: ['e1'], text: 'Go AWS Lambda polls external maritime observation REST endpoints for wind, tide, current, and water-level readings.' },
-        { label: '2. Convert cm → m', nodes: ['n2'], edges: [], text: 'Incoming payloads are validated and normalized, converting raw water-level readings from centimetres to metres.' },
+        { label: '2. Convert cm → m', nodes: ['n2'], edges: [], text: 'Incoming payloads are validated and normalized, converting raw water-level readings from centimeters to meters.' },
         { label: '3. Publish MQTT', nodes: ['n2', 'n3'], edges: ['e2'], text: 'Normalized telemetry messages are published to the Mosquitto MQTT broker.' },
         { label: '4. Live Product', nodes: ['n3', 'n4'], edges: ['e3'], text: 'Downstream cloud services consume live standardized telemetry for maritime operations.' },
       ],
@@ -556,7 +601,7 @@
     },
     {
       id: 'test-harness',
-      kicker: 'PROJECT 03 · QUALITY & CI',
+      kicker: 'PROJECT 3 OF 4 · QUALITY & CI',
       title: 'GraphQL API Integration Test Harness',
       leftLabel: 'Schema & Access Verification',
       leftText: 'Automated service tests and cross-user flow tests checking 13 GraphQL schemas directly against the deployed API. Verifies Cognito authentication, role permissions across 3 roles, tenant isolation, and resource sharing.',
@@ -603,8 +648,8 @@
       `,
     },
     {
-      id: 'gmde-mvp',
-      kicker: 'PROJECT 04 · FRONTEND MVP',
+      id: 'maritime-alert-map',
+      kicker: 'PROJECT 4 OF 4 · FRONTEND MVP',
       title: 'Maritime Alert Map MVP',
       leftLabel: 'Interactive Map Workflows',
       leftText: 'Built an MVP web app displaying maritime alerts on Google Maps with geographic boundary filtering and structured alert creation.',
@@ -649,6 +694,13 @@
   let activeSystemIdx = 0;
   let activeStepIdx = -1;
   let walkTimer = null;
+  let modalFocusTimer = null;
+  let sysSwapTimer = null;
+  const termTimers = [];
+
+  function clearTermTimers() {
+    while (termTimers.length) clearTimeout(termTimers.pop());
+  }
 
   function stopWalkthrough() {
     if (walkTimer) {
@@ -656,7 +708,10 @@
       walkTimer = null;
     }
     const playBtn = document.getElementById('step-play-btn');
-    if (playBtn) playBtn.textContent = '▶ Play';
+    if (playBtn) {
+      playBtn.textContent = '▶ Play';
+      playBtn.setAttribute('aria-pressed', 'false');
+    }
   }
 
   function applyWalkthroughStep(stepIdx) {
@@ -671,7 +726,10 @@
     if (!step) {
       svg.classList.remove('has-step');
       svg.querySelectorAll('[data-step-node], [data-step-edge]').forEach((el) => el.classList.remove('is-step-active'));
-      chips.forEach((c) => c.classList.remove('is-active'));
+      chips.forEach((c) => {
+        c.classList.remove('is-active');
+        c.setAttribute('aria-pressed', 'false');
+      });
       if (caption) caption.textContent = 'Press Play or pick a step to trace the flow through each component.';
       return;
     }
@@ -683,7 +741,11 @@
     svg.querySelectorAll('[data-step-edge]').forEach((el) => {
       el.classList.toggle('is-step-active', step.edges.includes(el.dataset.stepEdge));
     });
-    chips.forEach((c, idx) => c.classList.toggle('is-active', idx === stepIdx));
+    chips.forEach((c, idx) => {
+      const match = idx === stepIdx;
+      c.classList.toggle('is-active', match);
+      c.setAttribute('aria-pressed', String(match));
+    });
     if (caption) caption.textContent = step.text;
   }
 
@@ -692,7 +754,10 @@
     const item = SYSTEMS[activeSystemIdx];
     if (!item || !item.steps.length) return;
     const playBtn = document.getElementById('step-play-btn');
-    if (playBtn) playBtn.textContent = '⏸ Pause';
+    if (playBtn) {
+      playBtn.textContent = '⏸ Pause';
+      playBtn.setAttribute('aria-pressed', 'true');
+    }
     let next = activeStepIdx >= 0 ? (activeStepIdx + 1) % item.steps.length : 0;
     applyWalkthroughStep(next);
     walkTimer = setInterval(() => {
@@ -707,23 +772,36 @@
     ).filter((el) => el.offsetParent !== null);
   }
 
-  function openModal(modalEl) {
+  function openModal(modalEl, initialFocusEl) {
     if (!modalEl) return;
     if (activeModalEl && activeModalEl !== modalEl) closeAllModals();
+    clearTimeout(modalFocusTimer);
     lastFocusedEl = document.activeElement;
     activeModalEl = modalEl;
+    modalEl.inert = false;
+    modalEl.removeAttribute('inert');
     modalEl.classList.add('is-open');
     modalEl.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
-    const focusables = getFocusable(modalEl);
-    if (focusables[0]) setTimeout(() => focusables[0].focus(), 50);
+    const focusTarget = () => {
+      if (activeModalEl !== modalEl) return;
+      const target = initialFocusEl || getFocusable(modalEl)[0];
+      if (target && typeof target.focus === 'function') target.focus();
+    };
+    focusTarget();
+    modalFocusTimer = setTimeout(focusTarget, 40);
   }
 
   function closeAllModals() {
     stopWalkthrough();
-    document.querySelectorAll('.modal-backdrop.is-open').forEach((m) => {
+    clearTimeout(modalFocusTimer);
+    clearTimeout(sysSwapTimer);
+    clearTermTimers();
+    if (sysBody) sysBody.classList.remove('is-swapping');
+    document.querySelectorAll('.modal-backdrop').forEach((m) => {
       m.classList.remove('is-open');
       m.setAttribute('aria-hidden', 'true');
+      m.inert = true;
       const sheet = m.querySelector('[data-sheet]');
       if (sheet) sheet.style.transform = '';
     });
@@ -735,6 +813,9 @@
     }
   }
 
+  // Ensure all closed modals start inert for keyboard & assistive tech safety
+  document.querySelectorAll('.modal-backdrop').forEach((m) => { m.inert = true; });
+
   const sysModal = document.getElementById('system-modal');
   const sysKicker = document.getElementById('sys-modal-kicker');
   const sysTitle = document.getElementById('sys-modal-title');
@@ -743,20 +824,20 @@
 
   function populateSystemModal(idx) {
     stopWalkthrough();
-    activeSystemIdx = (idx + SYSTEMS.length) % SYSTEMS.length;
+    activeSystemIdx = ((idx % SYSTEMS.length) + SYSTEMS.length) % SYSTEMS.length;
     activeStepIdx = -1;
     const item = SYSTEMS[activeSystemIdx];
     if (sysKicker) sysKicker.textContent = item.kicker;
     if (sysTitle) sysTitle.textContent = item.title;
     if (sysBody) {
       const chipsHtml = item.steps
-        .map((s, i) => `<button type="button" class="step-chip" data-walk-step="${i}">${s.label}</button>`)
+        .map((s, i) => `<button type="button" class="step-chip" aria-pressed="false" data-walk-step="${i}">${s.label}</button>`)
         .join('');
       sysBody.innerHTML = `
         <div class="system-diagram">${item.svg}</div>
         <div class="walkthrough-bar">
           <div class="walkthrough-controls">
-            <button type="button" class="step-play-btn" id="step-play-btn">▶ Play</button>
+            <button type="button" class="step-play-btn" id="step-play-btn" aria-pressed="false">▶ Play</button>
             ${chipsHtml}
           </div>
           <p class="walkthrough-caption" id="walkthrough-caption"></p>
@@ -785,7 +866,6 @@
           applyWalkthroughStep(parseInt(chip.dataset.walkStep, 10));
         });
       });
-      // Highlight step 1 immediately so the interactive flow is clear on open
       applyWalkthroughStep(0);
     }
     if (sysTags) {
@@ -793,14 +873,18 @@
     }
   }
 
-  function stepSystemModal(nextIdx) {
+  function stepSystemModal(delta) {
+    clearTimeout(sysSwapTimer);
+    activeSystemIdx = ((activeSystemIdx + delta) % SYSTEMS.length + SYSTEMS.length) % SYSTEMS.length;
+    const targetIdx = activeSystemIdx;
     if (!sysBody || prefersReducedMotion) {
-      populateSystemModal(nextIdx);
+      populateSystemModal(targetIdx);
       return;
     }
     sysBody.classList.add('is-swapping');
-    setTimeout(() => {
-      populateSystemModal(nextIdx);
+    sysSwapTimer = setTimeout(() => {
+      if (activeModalEl !== sysModal) return;
+      populateSystemModal(targetIdx);
       sysBody.classList.remove('is-swapping');
     }, 150);
   }
@@ -817,11 +901,15 @@
 
   const sysPrev = document.getElementById('sys-prev-btn');
   const sysNext = document.getElementById('sys-next-btn');
-  if (sysPrev) sysPrev.addEventListener('click', () => stepSystemModal(activeSystemIdx - 1));
-  if (sysNext) sysNext.addEventListener('click', () => stepSystemModal(activeSystemIdx + 1));
+  if (sysPrev) sysPrev.addEventListener('click', () => stepSystemModal(-1));
+  if (sysNext) sysNext.addEventListener('click', () => stepSystemModal(1));
 
   document.querySelectorAll('[data-open-modal]').forEach((btn) => {
-    btn.addEventListener('click', () => openModal(document.getElementById(btn.dataset.openModal)));
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.openModal;
+      if (targetId === 'term-modal') openTerminal();
+      else openModal(document.getElementById(targetId));
+    });
   });
 
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
@@ -834,14 +922,28 @@
     });
   });
 
-  /* Mobile Bottom-Sheet Swipe-Down-to-Dismiss */
+  /* Mobile Bottom-Sheet Swipe-Down-to-Dismiss (scroll & axis safe) */
   document.querySelectorAll('[data-sheet]').forEach((sheet) => {
+    let startX = 0;
     let startY = 0;
     let deltaY = 0;
     let dragging = false;
 
+    function resetDrag() {
+      if (!dragging) return;
+      dragging = false;
+      sheet.style.transition = '';
+      sheet.style.transform = '';
+      deltaY = 0;
+    }
+
     sheet.addEventListener('touchstart', (e) => {
       if (window.innerWidth > 680 || sheet.scrollTop > 0 || !e.touches[0]) return;
+      const target = e.target;
+      if (target && target.closest('.system-diagram')) return;
+      const scroller = target && target.closest('.term-screen, .cmd-list, .modal-body');
+      if (scroller && scroller.scrollTop > 0) return;
+      startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
       deltaY = 0;
       dragging = true;
@@ -850,17 +952,26 @@
 
     sheet.addEventListener('touchmove', (e) => {
       if (!dragging || !e.touches[0]) return;
-      deltaY = Math.max(0, e.touches[0].clientY - startY);
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+      if (Math.abs(dx) > Math.abs(dy) && deltaY === 0) {
+        resetDrag();
+        return;
+      }
+      deltaY = Math.max(0, dy);
       if (deltaY > 4) sheet.style.transform = `translateY(${deltaY}px)`;
     }, { passive: true });
 
     sheet.addEventListener('touchend', () => {
       if (!dragging) return;
+      const finalY = deltaY;
       dragging = false;
       sheet.style.transition = '';
-      if (deltaY > 85) closeAllModals();
+      if (finalY > 85) closeAllModals();
       else sheet.style.transform = '';
     });
+
+    sheet.addEventListener('touchcancel', resetDrag);
   });
 
   /* 10. Command Palette (⌘K / Ctrl+K) */
@@ -869,9 +980,14 @@
   const cmdList = document.getElementById('cmd-list');
   const openCmdBtn = document.getElementById('open-cmd-btn');
 
+  function triggerResumeDownload() {
+    const link = document.getElementById('hero-download-pdf');
+    if (link) link.click();
+  }
+
   const COMMANDS = [
     { label: 'Go to Overview (Hero, Skills & Projects)', meta: 'Tab 1', run: () => navigateTo('overview') },
-    { label: 'Go to Experience & Credentials', meta: 'Tab 2', run: () => navigateTo('experience') },
+    { label: 'Go to Experience & Background', meta: 'Tab 2', run: () => navigateTo('experience') },
     { label: 'Go to Contact & Quick Summary', meta: 'Tab 3', run: () => navigateTo('contact') },
     { label: 'Open Interactive Terminal', meta: 'CLI · `', run: () => openTerminal() },
     { label: 'Jump to Skills', meta: 'Section', run: () => navigateTo('skills') },
@@ -879,10 +995,12 @@
     { label: 'Play Serverless Go GraphQL Services Flow', meta: 'Walkthrough', run: () => openSystemModal('graphql-platform') },
     { label: 'Play Water-Level Telemetry Pipeline Flow', meta: 'Walkthrough', run: () => openSystemModal('telemetry-pipeline') },
     { label: 'Play GraphQL API Test Harness Flow', meta: 'Walkthrough', run: () => openSystemModal('test-harness') },
-    { label: 'Play Maritime Alert Map MVP Flow', meta: 'Walkthrough', run: () => openSystemModal('gmde-mvp') },
+    { label: 'Play Maritime Alert Map MVP Flow', meta: 'Walkthrough', run: () => openSystemModal('maritime-alert-map') },
+    { label: 'Download Resume PDF', meta: 'PDF', run: triggerResumeDownload },
+    { label: 'Copy Quick Summary (5-Line Snapshot)', meta: 'Copy', run: () => summaryTextEl && copyText(summaryTextEl.textContent.trim(), 'Quick summary copied to clipboard') },
+    { label: 'Copy Email (ksisodiya90@gmail.com)', meta: 'Copy', run: () => copyText('ksisodiya90@gmail.com', 'Copied ksisodiya90@gmail.com to clipboard') },
     { label: 'Open Theme Studio (6 Palettes)', meta: 'Theme · T', run: () => openModal(themeModal) },
-    { label: 'Copy Email (ksisodiya90@gmail.com)', meta: 'Action', run: () => copyText('ksisodiya90@gmail.com', 'Copied ksisodiya90@gmail.com to clipboard') },
-    { label: 'Print / Save PDF', meta: 'Action', run: () => window.print() },
+    { label: 'Print Web Page', meta: 'Action', run: () => window.print() },
   ];
 
   let cmdResults = COMMANDS.slice();
@@ -892,22 +1010,37 @@
     if (!cmdList) return;
     cmdList.innerHTML = '';
     if (!cmdResults.length) {
-      cmdList.innerHTML = '<li class="cmd-item-btn"><span>No matching commands</span></li>';
+      if (cmdInput) cmdInput.removeAttribute('aria-activedescendant');
+      const empty = document.createElement('li');
+      empty.className = 'cmd-item-btn';
+      empty.setAttribute('role', 'option');
+      empty.setAttribute('aria-disabled', 'true');
+      empty.innerHTML = '<span>No matching commands</span>';
+      cmdList.appendChild(empty);
       return;
     }
+    let activeLi = null;
     cmdResults.forEach((cmd, idx) => {
+      const focused = idx === cmdIndex;
       const li = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `cmd-item-btn${idx === cmdIndex ? ' is-focused' : ''}`;
-      btn.innerHTML = `<span>${cmd.label}</span><span class="cmd-item-meta">${cmd.meta}</span>`;
-      btn.addEventListener('click', () => {
+      li.id = `cmd-opt-${idx}`;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', String(focused));
+      li.className = `cmd-item-btn${focused ? ' is-focused' : ''}`;
+      li.innerHTML = `<span>${cmd.label}</span><span class="cmd-item-meta">${cmd.meta}</span>`;
+      li.addEventListener('click', () => {
         closeAllModals();
         cmd.run();
       });
-      li.appendChild(btn);
       cmdList.appendChild(li);
+      if (focused) activeLi = li;
     });
+    if (cmdInput && activeLi) {
+      cmdInput.setAttribute('aria-activedescendant', activeLi.id);
+    }
+    if (activeLi && typeof activeLi.scrollIntoView === 'function') {
+      activeLi.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   function openCmdPalette() {
@@ -915,7 +1048,7 @@
     cmdResults = COMMANDS.slice();
     cmdIndex = 0;
     renderCmdList();
-    openModal(cmdModal);
+    openModal(cmdModal, cmdInput);
   }
 
   if (openCmdBtn) openCmdBtn.addEventListener('click', openCmdPalette);
@@ -1005,17 +1138,9 @@
   function openTerminal(initialMsg) {
     if (!termModal) return;
     bootTerminal();
-    openModal(termModal);
+    openModal(termModal, termInput);
     if (initialMsg) termPrint(initialMsg, 'ok');
-    if (termInput) setTimeout(() => termInput.focus(), 60);
   }
-
-  document.querySelectorAll('[data-open-modal="term-modal"]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      bootTerminal();
-      if (termInput) setTimeout(() => termInput.focus(), 80);
-    });
-  });
 
   function runTermCommand(raw) {
     const trimmed = (raw || '').trim();
@@ -1026,13 +1151,14 @@
 
     const low = trimmed.toLowerCase();
     if (low === 'clear' || low === 'cls') {
+      clearTermTimers();
       if (termOutput) termOutput.innerHTML = '';
       return;
     }
     if (low === 'help' || low === '?') {
       termPrint('Available commands:', 'accent');
       termPrint('  whoami            Profile summary & availability');
-      termPrint('  stack             Core backend, cloud, and frontend tools');
+      termPrint('  stack             Core backend, cloud, messaging, and frontend tools');
       termPrint('  go test ./...     Run live portfolio check suite');
       termPrint('  curl contact      JSON contact payload');
       termPrint('  theme <name>      Switch palette (alabaster|tidewater|sandstone|chartroom|abyss|graphite)');
@@ -1044,18 +1170,20 @@
     }
     if (low === 'whoami') {
       termPrint('Karan Sisodiya — Software Engineer (Backend & AWS Cloud)', 'ok');
-      termPrint('5 years experience · Trelleborg Marine Systems India · previously TCS & MSU Baroda');
+      termPrint('5 years experience · Cloud Developer at Trelleborg Marine Systems · previously TCS; MCA, MSU Baroda');
       termPrint('Open to new roles · 60 days notice · Ahmedabad, Gujarat, India (IST)', 'muted');
       return;
     }
     if (low === 'stack') {
       termPrint('Backend:   Go, Java, Spring Boot, Apache Camel, GraphQL', 'accent');
-      termPrint('AWS Cloud: Lambda, AppSync, DynamoDB, Cognito, EKS, MQTT, Secrets Manager');
+      termPrint('AWS Cloud: Lambda, AppSync, DynamoDB, Cognito, EKS, Secrets Manager');
+      termPrint('Messaging: MQTT (Mosquitto), External RESTful APIs');
       termPrint('Frontend:  React, TypeScript, Material UI, Apollo Client, Zod');
       termPrint('Delivery:  GitLab CI/CD, Azure DevOps, SonarQube, Claude Code / Codex');
       return;
     }
     if (low === 'go test ./...' || low === 'go test') {
+      clearTermTimers();
       const steps = [
         ['=== RUN   TestCognitoUsernameLookup', 'muted'],
         ['    cognito_test.go:18: reused existing lookup — 0 new DynamoDB GSIs, 0 migrations', 'muted'],
@@ -1073,7 +1201,7 @@
         steps.forEach(([line, cls]) => termPrint(line, cls));
       } else {
         steps.forEach(([line, cls], idx) => {
-          setTimeout(() => termPrint(line, cls), idx * 75);
+          termTimers.push(setTimeout(() => termPrint(line, cls), idx * 75));
         });
       }
       return;
@@ -1081,7 +1209,9 @@
     if (low === 'curl contact' || low === 'contact') {
       termPrint('{', 'accent');
       termPrint('  "name": "Karan Sisodiya",');
+      termPrint('  "status": "Open to new roles",');
       termPrint('  "email": "ksisodiya90@gmail.com",');
+      termPrint('  "portfolio": "https://ksisodiya90.github.io/",');
       termPrint('  "linkedin": "https://www.linkedin.com/in/ksisodiya90",');
       termPrint('  "github": "https://github.com/ksisodiya90",');
       termPrint('  "location": "Ahmedabad, India (IST)",');
@@ -1112,10 +1242,11 @@
       const dest = low.slice(5).trim();
       if (PAGES.includes(dest)) {
         termPrint(`Opening ${dest}...`, 'ok');
-        setTimeout(() => {
+        termTimers.push(setTimeout(() => {
+          if (activeModalEl !== termModal) return;
           closeAllModals();
           navigateTo(dest);
-        }, 240);
+        }, 240));
       } else {
         termPrint(`Unknown tab "${dest}". Try: overview, experience, or contact.`, 'err');
       }
@@ -1125,11 +1256,12 @@
       termPrint('[sudo] permission granted immediately!', 'ok');
       termPrint('Opening Contact & Quick Summary...', 'accent');
       burstAt(window.innerWidth / 2, window.innerHeight / 2, 22);
-      setTimeout(() => {
+      termTimers.push(setTimeout(() => {
+        if (activeModalEl !== termModal) return;
         closeAllModals();
         navigateTo('contact');
         showToast('Ready to chat — email & summary right here!');
-      }, 650);
+      }, 650));
       return;
     }
     termPrint(`command not found: ${trimmed}. Type 'help' to see available commands.`, 'err');
@@ -1150,7 +1282,7 @@
         termInput.value = termHistory[termHistIdx];
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
-        termHistIdx -= 1;
+        termHistIdx = Math.max(-1, termHistIdx - 1);
         termInput.value = termHistIdx >= 0 ? termHistory[termHistIdx] : '';
       } else if (e.key === 'Tab') {
         const val = termInput.value.trim().toLowerCase();
@@ -1173,9 +1305,10 @@
   });
 
   /* 12. Live Ahmedabad Clock (IST / UTC+5:30) */
-  const istClockEl = document.getElementById('ist-clock');
+  const istClockEls = Array.from(document.querySelectorAll('[data-ist-clock]'));
   function updateIstClock() {
-    if (!istClockEl) return;
+    if (!istClockEls.length) return;
+    let display = 'UTC+5:30 IST';
     try {
       const formatted = new Intl.DateTimeFormat('en-IN', {
         timeZone: 'Asia/Kolkata',
@@ -1183,10 +1316,12 @@
         minute: '2-digit',
         hour12: true,
       }).format(new Date());
-      istClockEl.textContent = `${formatted} IST`;
-    } catch {
-      istClockEl.textContent = 'UTC+5:30 IST';
-    }
+      display = `${formatted} IST`;
+    } catch {}
+    istClockEls.forEach((el) => {
+      el.textContent = display;
+      el.setAttribute('aria-label', `Local time in Ahmedabad: ${display}`);
+    });
   }
   updateIstClock();
   setInterval(updateIstClock, 30000);
@@ -1248,14 +1383,15 @@
     }
 
     if (activeModalEl && e.key === 'Tab') {
-      if (activeModalEl === termModal && document.activeElement === termInput && termInput && termInput.value.trim()) {
-        return;
-      }
+      if (e.defaultPrevented) return;
       const focusables = getFocusable(activeModalEl);
       if (focusables.length) {
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        if (!activeModalEl.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
           last.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
@@ -1267,8 +1403,13 @@
     }
 
     if (activeModalEl === sysModal) {
-      if (e.key === 'ArrowLeft') stepSystemModal(activeSystemIdx - 1);
-      if (e.key === 'ArrowRight') stepSystemModal(activeSystemIdx + 1);
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepSystemModal(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepSystemModal(1);
+      }
       return;
     }
 

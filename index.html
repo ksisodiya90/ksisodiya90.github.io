@@ -84,16 +84,14 @@
         <nav class="app-nav" id="app-nav" aria-label="Primary sections">
           <div class="app-nav__indicator js-only" id="app-nav-indicator" aria-hidden="true"></div>
           <a href="#overview" class="app-nav__link is-active" data-route="overview">Overview</a>
-          <a href="#experience" class="app-nav__link" data-route="experience">Experience &amp; Credentials</a>
+          <a href="#experience" class="app-nav__link" data-route="experience">Experience</a>
+          <a href="#contact" class="app-nav__link" data-route="contact">Contact</a>
         </nav>
 
         <div class="header-actions">
-          <button type="button" class="header-pill-btn js-only" id="header-contact-btn" data-open-modal="contact-modal" title="Contact details &amp; copyable quick summary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Contact</span>
+          <button type="button" class="header-contact-pill js-only" id="header-email-pill" data-copy-email="ksisodiya90@gmail.com" title="Click to copy ksisodiya90@gmail.com">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>ksisodiya90@gmail.com</span>
           </button>
 
           <button type="button" class="icon-btn js-only" id="open-cmd-btn" aria-label="Quick jump menu" title="Quick jump (⌘K / Ctrl+K)">
@@ -149,12 +147,12 @@
           </p>
 
           <div class="hero-actions stagger" style="--i:4">
-            <button type="button" class="btn btn--primary magnetic js-only" id="hero-contact-cta" data-open-modal="contact-modal">
-              <span>Get in touch</span>
+            <a href="#contact" class="btn btn--primary magnetic" id="hero-contact-cta" data-route="contact">
+              <span>Contact &amp; Summary</span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </button>
+            </a>
 
             <a href="./assets/Resume_Karan_Sisodiya.pdf" download="Resume_Karan_Sisodiya.pdf" class="btn btn--secondary magnetic" id="hero-download-pdf">
               <span>Download Resume</span>
@@ -195,8 +193,15 @@
               <span class="ledger-sub">India ↔ Denmark cross-timezone delivery across dev, test, and production</span>
             </div>
             <div class="ledger-item ledger-item--wide" id="availability-row">
-              <span class="ledger-label">Availability</span>
-              <span class="ledger-value">Open to new roles · 60 days notice · Ahmedabad</span>
+              <div class="ledger-avail-left">
+                <span class="ledger-label">Availability</span>
+                <span class="ledger-value">Open to new roles · 60 days notice · Ahmedabad</span>
+              </div>
+              <div class="ledger-avail-contact">
+                <a href="mailto:ksisodiya90@gmail.com" class="ledger-contact-link">ksisodiya90@gmail.com ↗</a>
+                <button type="button" class="contact-copy-btn js-only" data-copy-email="ksisodiya90@gmail.com">Copy</button>
+                <a href="#contact" class="ledger-contact-more" data-route="contact">Full contact &amp; summary →</a>
+              </div>
             </div>
           </div>
 
@@ -442,16 +447,16 @@
           <!-- Clean Next-Tab Prompt -->
           <div class="next-tab-banner js-only stagger" style="--i:9">
             <div>
-              <h3 class="next-tab-banner__title">Full Career Timeline, Education &amp; Contact</h3>
-              <p class="next-tab-banner__sub">Explore Trelleborg, TCS, and MSU roles alongside certifications and direct reach.</p>
+              <h3 class="next-tab-banner__title">Full Career Timeline &amp; Credentials</h3>
+              <p class="next-tab-banner__sub">Explore Trelleborg, TCS, and MSU roles alongside education and certifications.</p>
             </div>
-            <button type="button" class="btn btn--primary" data-route="experience">Open Experience &amp; Credentials →</button>
+            <button type="button" class="btn btn--primary" data-route="experience">Open Experience →</button>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           TAB 2: EXPERIENCE & CREDENTIALS (Full Timeline + Education + Contact)
+           TAB 2: EXPERIENCE & CREDENTIALS (Full Timeline + Education & Certs)
            ================================================================ -->
       <section class="app-page" id="experience" data-page="experience" aria-labelledby="experience-heading">
         <div class="container">
@@ -628,13 +633,36 @@
             </div>
           </div>
 
-          <!-- Contact -->
-          <div class="front-section stagger" style="--i:6" id="contact">
-            <div class="contact-card">
-              <div>
-                <span class="page-kicker">03 / Contact</span>
-                <h3 class="contact-heading">Let’s build reliable cloud software.</h3>
-                <p class="contact-lead">Always glad to connect regarding backend architecture, Go &amp; AWS serverless systems, or collaborative engineering teams across time zones.</p>
+          <!-- Clean Next-Tab Prompt -->
+          <div class="next-tab-banner js-only stagger" style="--i:6">
+            <div>
+              <h3 class="next-tab-banner__title">Get in Touch or Copy Quick Summary</h3>
+              <p class="next-tab-banner__sub">Direct email, LinkedIn, GitHub, and a shareable 5-line snapshot.</p>
+            </div>
+            <button type="button" class="btn btn--primary" data-route="contact">Open Contact →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: CONTACT (Single Source of Truth: Direct Contact + Quick Summary)
+           ================================================================ -->
+      <section class="app-page" id="contact" data-page="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="section-head stagger" style="--i:0">
+            <div>
+              <span class="page-kicker">03 / Contact · Open to new roles</span>
+              <h2 class="section-title" id="contact-heading">Let’s build reliable cloud software.</h2>
+            </div>
+            <p class="section-sub">Based in Ahmedabad, India (60 days notice) — glad to connect about backend architecture, Go &amp; AWS serverless systems, or cross-timezone product teams.</p>
+          </div>
+
+          <div class="contact-page-grid stagger" style="--i:1">
+            <!-- Direct Contact Details (Top on Mobile, Left on Desktop) -->
+            <div class="contact-panel spotlight-card">
+              <div class="contact-panel__head">
+                <span class="modal-label" style="margin:0">Direct Contact</span>
+                <span class="summary-block__hint">Fastest via email or LinkedIn</span>
               </div>
 
               <div class="contact-links">
@@ -663,6 +691,25 @@
                 </div>
               </div>
             </div>
+
+            <!-- Copyable Quick Summary (Below on Mobile, Right on Desktop) -->
+            <div class="contact-panel spotlight-card">
+              <div class="contact-panel__head">
+                <span class="modal-label" style="margin:0">Quick Summary</span>
+                <span class="summary-block__hint">Copyable 5-line snapshot</span>
+              </div>
+
+              <div class="brief-box" id="quick-summary-text">Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)
+Experience: 5 years (Trelleborg Marine Systems · TCS · MSU Baroda)
+Core Stack: Go, AWS Lambda, AppSync GraphQL, DynamoDB, Cognito, MQTT, Java/Spring Boot, AWS EKS, React/TS
+Availability: Open to new roles · 60 days notice · Ahmedabad, India
+Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com/ksisodiya90 | ksisodiya90@gmail.com</div>
+
+              <div class="contact-summary-actions">
+                <button type="button" class="btn btn--primary js-only" id="copy-summary-btn">Copy Summary</button>
+                <a href="./assets/Resume_Karan_Sisodiya.pdf" download="Resume_Karan_Sisodiya.pdf" class="btn btn--secondary">Download PDF ↓</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -674,13 +721,13 @@
         <span>© <span id="footer-year">2026</span> Karan Sisodiya · Ahmedabad, India</span>
         <div class="footer-actions">
           <a href="https://github.com/ksisodiya90/ksisodiya90.github.io" target="_blank" rel="noopener noreferrer" class="footer-link" id="footer-source-link">Source ↗</a>
-          <button type="button" class="footer-link js-only" data-open-modal="contact-modal">Contact &amp; Summary</button>
+          <a href="#contact" class="footer-link" data-route="contact">Contact &amp; Summary</a>
           <button type="button" class="footer-link js-only" id="print-resume-btn">Print / Save PDF</button>
         </div>
       </div>
     </footer>
 
-    <!-- Clean 3-Action Mobile Bottom Dock (<= 680px) -->
+    <!-- Clean 3-Tab Mobile Bottom Dock (<= 680px) -->
     <nav class="mobile-dock js-only" id="mobile-dock" aria-label="Mobile navigation">
       <div class="mobile-dock__inner">
         <a href="#overview" class="dock-item is-active" data-route="overview">
@@ -696,13 +743,13 @@
           </svg>
           <span>Experience</span>
         </a>
-        <button type="button" class="dock-item" data-open-modal="contact-modal">
+        <a href="#contact" class="dock-item" data-route="contact">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span>Contact</span>
-        </button>
+        </a>
       </div>
     </nav>
 
@@ -732,60 +779,7 @@
       </div>
     </div>
 
-    <!-- POPUP 2: CONTACT & COPYABLE QUICK SUMMARY MODAL -->
-    <div class="modal-backdrop js-only" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true">
-      <div class="modal-dialog modal-dialog--sm" data-sheet>
-        <div class="modal-handle" aria-hidden="true"></div>
-        <div class="modal-head">
-          <div>
-            <span class="modal-kicker">Open to new roles · 60 days notice · Ahmedabad</span>
-            <h3 class="modal-title" id="contact-modal-title">Contact</h3>
-          </div>
-          <button type="button" class="icon-btn" data-close-modal aria-label="Close contact popup">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
-            </svg>
-          </button>
-        </div>
-        <div class="modal-body">
-          <div class="contact-links">
-            <div class="contact-row">
-              <span class="contact-row__label">Email</span>
-              <span class="contact-row__value-group">
-                <a href="mailto:ksisodiya90@gmail.com" class="contact-row__value">ksisodiya90@gmail.com ↗</a>
-                <button type="button" class="contact-copy-btn" data-copy-email="ksisodiya90@gmail.com">Copy</button>
-              </span>
-            </div>
-            <a href="https://www.linkedin.com/in/ksisodiya90" target="_blank" rel="noopener noreferrer" class="contact-row">
-              <span class="contact-row__label">LinkedIn</span>
-              <span class="contact-row__value">linkedin.com/in/ksisodiya90 ↗</span>
-            </a>
-            <a href="https://github.com/ksisodiya90" target="_blank" rel="noopener noreferrer" class="contact-row">
-              <span class="contact-row__label">GitHub</span>
-              <span class="contact-row__value">github.com/ksisodiya90 ↗</span>
-            </a>
-          </div>
-
-          <div class="summary-block">
-            <div class="summary-block__head">
-              <span class="modal-label" style="margin:0">Quick Summary</span>
-              <span class="summary-block__hint">Copyable 5-line snapshot</span>
-            </div>
-            <div class="brief-box" id="quick-summary-text">Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)
-Experience: 5 years (Trelleborg Marine Systems · TCS · MSU Baroda)
-Core Stack: Go, AWS Lambda, AppSync GraphQL, DynamoDB, Cognito, MQTT, Java/Spring Boot, AWS EKS, React/TS
-Availability: Open to new roles · 60 days notice · Ahmedabad, India
-Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com/ksisodiya90 | ksisodiya90@gmail.com</div>
-          </div>
-        </div>
-        <div class="modal-foot">
-          <button type="button" class="btn btn--primary" id="copy-summary-btn">Copy Summary</button>
-          <a href="./assets/Resume_Karan_Sisodiya.pdf" download="Resume_Karan_Sisodiya.pdf" class="btn btn--secondary">Download PDF ↓</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- POPUP 4: THEME STUDIO MODAL / MOBILE BOTTOM SHEET -->
+    <!-- POPUP 2: THEME STUDIO MODAL / MOBILE BOTTOM SHEET -->
     <div class="modal-backdrop js-only" id="theme-modal" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title" aria-hidden="true">
       <div class="modal-dialog modal-dialog--sm" data-sheet>
         <div class="modal-handle" aria-hidden="true"></div>

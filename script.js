@@ -120,8 +120,8 @@
     wrap.addEventListener('scroll', updateOverflowCues, { passive: true });
   });
 
-  /* 5. Streamlined 2-Tab Router (with section anchors & View Transitions) */
-  const PAGES = ['overview', 'experience'];
+  /* 5. Streamlined 3-Tab Router (Overview · Experience · Contact) */
+  const PAGES = ['overview', 'experience', 'contact'];
   const pageEls = Array.from(document.querySelectorAll('.app-page[data-page]'));
   const navLinks = Array.from(document.querySelectorAll('.app-nav__link[data-route]'));
   const dockLinks = Array.from(document.querySelectorAll('.dock-item[data-route]'));
@@ -184,7 +184,7 @@
     if (target === 'skills' || target === 'projects' || target === 'systems') {
       scrollAnchor = target === 'systems' ? 'projects' : target;
       target = 'overview';
-    } else if (target === 'credentials' || target === 'contact') {
+    } else if (target === 'credentials') {
       scrollAnchor = target;
       target = 'experience';
     }
@@ -202,7 +202,12 @@
 
     if (changed && !options.initial && !prefersReducedMotion && typeof document.startViewTransition === 'function') {
       try {
-        document.startViewTransition(runUpdate);
+        const vt = document.startViewTransition(runUpdate);
+        if (vt) {
+          if (vt.ready) vt.ready.catch(() => {});
+          if (vt.finished) vt.finished.catch(() => {});
+          if (vt.updateCallbackDone) vt.updateCallbackDone.catch(() => {});
+        }
         return;
       } catch {}
     }
@@ -835,9 +840,9 @@
   const COMMANDS = [
     { label: 'Go to Overview (Hero, Skills & Projects)', meta: 'Tab 1', run: () => navigateTo('overview') },
     { label: 'Go to Experience & Credentials', meta: 'Tab 2', run: () => navigateTo('experience') },
+    { label: 'Go to Contact & Quick Summary', meta: 'Tab 3', run: () => navigateTo('contact') },
     { label: 'Jump to Skills', meta: 'Section', run: () => navigateTo('skills') },
     { label: 'Jump to Projects', meta: 'Section', run: () => navigateTo('projects') },
-    { label: 'Open Contact & Quick Summary', meta: 'Popup', run: () => openModal(document.getElementById('contact-modal')) },
     { label: 'Play Serverless Go GraphQL Services Flow', meta: 'Walkthrough', run: () => openSystemModal('graphql-platform') },
     { label: 'Play Water-Level Telemetry Pipeline Flow', meta: 'Walkthrough', run: () => openSystemModal('telemetry-pipeline') },
     { label: 'Play GraphQL API Test Harness Flow', meta: 'Walkthrough', run: () => openSystemModal('test-harness') },
@@ -947,6 +952,7 @@
 
     if (e.key === '1') navigateTo('overview');
     else if (e.key === '2') navigateTo('experience');
+    else if (e.key === '3') navigateTo('contact');
     else if (e.key.toLowerCase() === 't' && themeModal) openModal(themeModal);
   });
 

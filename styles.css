@@ -407,25 +407,34 @@ html.no-js .js-only { display: none !important; }
   flex-shrink: 0;
 }
 
-.header-pill-btn {
+.header-contact-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   height: 2.35rem;
-  padding: 0 0.78rem;
+  padding: 0 0.85rem;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-card);
-  color: var(--ink-primary);
-  font-size: 0.82rem;
+  border: 1px solid var(--btn-primary-bg);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: border-color 200ms ease, color 200ms ease, transform 200ms var(--ease-settle);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms var(--ease-settle);
 }
 
-.header-pill-btn:hover { border-color: var(--accent); color: var(--accent); }
-.header-pill-btn:active { transform: scale(0.97); }
-.header-pill-btn svg { width: 0.92rem; height: 0.92rem; flex-shrink: 0; }
+.header-contact-pill:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); }
+.header-contact-pill:active { transform: scale(0.97); }
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24);
+  flex-shrink: 0;
+}
 
 .icon-btn {
   display: inline-grid;
@@ -718,11 +727,46 @@ html:not(.no-js) .app-page.is-active .stagger {
   border-top: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 1.25rem;
+}
+
+.ledger-avail-left {
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem 1.15rem;
+  gap: 0.25rem 0.9rem;
 }
 
 .ledger-item--wide .ledger-label { margin-bottom: 0; }
+
+.ledger-avail-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.ledger-contact-link {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  transition: color 180ms ease;
+}
+
+.ledger-contact-link:hover { color: var(--accent); }
+
+.ledger-contact-more {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.ledger-contact-more:hover { text-decoration: underline; }
 
 .ledger-label {
   display: block;
@@ -1119,19 +1163,46 @@ button.skill-pill.is-selected { background: var(--accent); border-color: var(--a
 .cred-org { margin: 0.2rem 0 0; font-size: 0.89rem; color: var(--ink-secondary); }
 .cred-meta { margin: 0.28rem 0 0; font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); }
 
-.contact-card {
-  padding: clamp(1.3rem, 3.5vw, 2.1rem);
+/* Dedicated Tab 3: Contact Page (Direct Contact + Quick Summary) */
+.contact-page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.contact-panel {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   background: var(--bg-card);
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 1.75rem 3rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
 }
 
-.contact-heading { margin: 0.25rem 0 0.65rem; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.75rem, 3.4vw, 2.35rem); line-height: 1.1; letter-spacing: -0.025em; }
-.contact-lead { margin: 0; max-width: 46ch; color: var(--ink-secondary); font-size: 0.94rem; }
+.contact-panel:hover { border-color: var(--accent); box-shadow: var(--shadow-subtle); }
+
+.contact-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
 .contact-links { display: flex; flex-direction: column; }
 
 .contact-row {
@@ -1473,6 +1544,10 @@ html.no-js .no-js-details { display: block; margin-top: 0.85rem; }
 /* ==========================================================================
    Adaptive Breakpoints (Desktop -> Tablet 730/768 -> Mobile 390/320)
    ========================================================================== */
+@media (max-width: 990px) {
+  #header-email-pill { display: none; }
+}
+
 @media (max-width: 960px) and (min-width: 681px) {
   .brand-name-text { display: none; }
   .app-nav__link { padding: 0.4rem 0.72rem; font-size: 0.82rem; }
@@ -1485,7 +1560,7 @@ html.no-js .no-js-details { display: block; margin-top: 0.85rem; }
   .systems-grid,
   .skills-grid,
   .credentials-grid,
-  .contact-card,
+  .contact-page-grid,
   .modal-cols { grid-template-columns: 1fr; }
 
   .case-step + .case-step { padding-left: 0; padding-top: 1rem; border-left: none; border-top: 1px solid var(--border); }
@@ -1500,7 +1575,7 @@ html.no-js .no-js-details { display: block; margin-top: 0.85rem; }
 /* Mobile App Mode (<= 680px): 1-Tap Dark Toggle + Bottom Dock + Slide-Up Sheets */
 @media (max-width: 680px) {
   .app-nav,
-  #header-contact-btn,
+  #header-email-pill,
   #open-cmd-btn { display: none; }
 
   .icon-btn { width: 2.5rem; height: 2.5rem; }
@@ -1525,6 +1600,7 @@ html.no-js .no-js-details { display: block; margin-top: 0.85rem; }
 
   .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.56rem; }
   .hero-actions .btn { width: 100%; padding: 0.65rem 0.55rem; font-size: 0.83rem; }
+  .ledger-contact-more { display: none; }
 
   /* Bottom Sheet Modals */
   .modal-backdrop { align-items: flex-end; padding: 0; }
@@ -1561,6 +1637,7 @@ html.no-js .no-js-details { display: block; margin-top: 0.85rem; }
   body { background: #fff !important; color: #111 !important; font-size: 10.5pt; line-height: 1.45; }
   body::before, .scroll-progress, .app-header, .mobile-dock, .hero-actions, .next-tab-banner,
   .exp-controls, .pill-tabs-shell, .active-filter-bar, .inline-inspect-btn, .contact-copy-btn,
+  .contact-summary-actions, .ledger-avail-contact,
   .footer-actions, .modal-backdrop, .toast, .system-card__cta { display: none !important; }
   .app-page { display: block !important; margin-bottom: 1.5rem; }
   .role-card.is-hidden, .skill-group.is-hidden { display: block !important; }

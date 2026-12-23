@@ -67,10 +67,41 @@
     }
   }
 
+  function burstAt(x, y, count) {
+    if (prefersReducedMotion) return;
+    const n = count || 12;
+    const style = getComputedStyle(document.documentElement);
+    const colors = [
+      style.getPropertyValue('--accent').trim() || '#1b6474',
+      style.getPropertyValue('--ink-primary').trim() || '#161e27',
+      '#34d399',
+    ];
+    for (let i = 0; i < n; i += 1) {
+      const dot = document.createElement('span');
+      dot.className = 'spark-dot';
+      const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.35;
+      const dist = 28 + Math.random() * 44;
+      dot.style.left = `${x}px`;
+      dot.style.top = `${y}px`;
+      dot.style.background = colors[i % colors.length];
+      dot.style.setProperty('--dx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+      dot.style.setProperty('--dy', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 720);
+    }
+  }
+
+  function burstFromEl(el, count) {
+    if (!el || prefersReducedMotion) return;
+    const r = el.getBoundingClientRect();
+    burstAt(r.left + r.width / 2, r.top + r.height / 2, count || 12);
+  }
+
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const email = btn.dataset.copyEmail || 'ksisodiya90@gmail.com';
       copyText(email, `Copied ${email} to clipboard`);
+      burstFromEl(btn, 12);
     });
   });
 
@@ -79,6 +110,7 @@
   if (copySummaryBtn && summaryTextEl) {
     copySummaryBtn.addEventListener('click', () => {
       copyText(summaryTextEl.textContent.trim(), 'Quick summary copied to clipboard');
+      burstFromEl(copySummaryBtn, 14);
     });
   }
 
@@ -841,6 +873,7 @@
     { label: 'Go to Overview (Hero, Skills & Projects)', meta: 'Tab 1', run: () => navigateTo('overview') },
     { label: 'Go to Experience & Credentials', meta: 'Tab 2', run: () => navigateTo('experience') },
     { label: 'Go to Contact & Quick Summary', meta: 'Tab 3', run: () => navigateTo('contact') },
+    { label: 'Open Interactive Terminal', meta: 'CLI · `', run: () => openTerminal() },
     { label: 'Jump to Skills', meta: 'Section', run: () => navigateTo('skills') },
     { label: 'Jump to Projects', meta: 'Section', run: () => navigateTo('projects') },
     { label: 'Play Serverless Go GraphQL Services Flow', meta: 'Walkthrough', run: () => openSystemModal('graphql-platform') },
@@ -912,8 +945,297 @@
     });
   }
 
-  /* 11. Keyboard Shortcuts & Modal Focus Trap */
+  /* 11. Interactive Developer Terminal (`) */
+  const termModal = document.getElementById('term-modal');
+  const termOutput = document.getElementById('term-output');
+  const termForm = document.getElementById('term-form');
+  const termInput = document.getElementById('term-input');
+  const termHistory = [];
+  let termHistIdx = -1;
+  let termBooted = false;
+  const TERM_CMDS = [
+    'help',
+    'whoami',
+    'stack',
+    'go test ./...',
+    'curl contact',
+    'theme alabaster',
+    'theme tidewater',
+    'theme sandstone',
+    'theme chartroom',
+    'theme abyss',
+    'theme graphite',
+    'open overview',
+    'open experience',
+    'open contact',
+    'coffee',
+    'sudo hire karan',
+    'clear',
+  ];
+
+  function termPrint(text, cls) {
+    if (!termOutput) return;
+    const div = document.createElement('div');
+    div.className = `term-line${cls ? ` term-line--${cls}` : ''}`;
+    div.textContent = text;
+    termOutput.appendChild(div);
+    termOutput.scrollTop = termOutput.scrollHeight;
+  }
+
+  function termPrompt(cmd) {
+    if (!termOutput) return;
+    const div = document.createElement('div');
+    div.className = 'term-line term-line--prompt';
+    const user = document.createElement('span');
+    user.className = 'term-prompt-user';
+    user.textContent = 'karan@ahmedabad:~$ ';
+    div.appendChild(user);
+    div.appendChild(document.createTextNode(cmd));
+    termOutput.appendChild(div);
+    termOutput.scrollTop = termOutput.scrollHeight;
+  }
+
+  function bootTerminal() {
+    if (termBooted || !termOutput) return;
+    termBooted = true;
+    termPrint('Karan Sisodiya CLI v1.0 · Plain HTML/CSS/JS · 0 frameworks', 'accent');
+    termPrint("Type 'help' or tap any quick command chip above.", 'muted');
+  }
+
+  function openTerminal(initialMsg) {
+    if (!termModal) return;
+    bootTerminal();
+    openModal(termModal);
+    if (initialMsg) termPrint(initialMsg, 'ok');
+    if (termInput) setTimeout(() => termInput.focus(), 60);
+  }
+
+  document.querySelectorAll('[data-open-modal="term-modal"]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      bootTerminal();
+      if (termInput) setTimeout(() => termInput.focus(), 80);
+    });
+  });
+
+  function runTermCommand(raw) {
+    const trimmed = (raw || '').trim();
+    if (!trimmed) return;
+    termHistory.unshift(trimmed);
+    termHistIdx = -1;
+    termPrompt(trimmed);
+
+    const low = trimmed.toLowerCase();
+    if (low === 'clear' || low === 'cls') {
+      if (termOutput) termOutput.innerHTML = '';
+      return;
+    }
+    if (low === 'help' || low === '?') {
+      termPrint('Available commands:', 'accent');
+      termPrint('  whoami            Profile summary & availability');
+      termPrint('  stack             Core backend, cloud, and frontend tools');
+      termPrint('  go test ./...     Run live portfolio check suite');
+      termPrint('  curl contact      JSON contact payload');
+      termPrint('  theme <name>      Switch palette (alabaster|tidewater|sandstone|chartroom|abyss|graphite)');
+      termPrint('  open <tab>        Jump to overview | experience | contact');
+      termPrint('  coffee            Brew a quick developer cup');
+      termPrint('  sudo hire karan   Grant interview permissions');
+      termPrint('  clear             Clear terminal output');
+      return;
+    }
+    if (low === 'whoami') {
+      termPrint('Karan Sisodiya — Software Engineer (Backend & AWS Cloud)', 'ok');
+      termPrint('5 years experience · Trelleborg Marine Systems India · previously TCS & MSU Baroda');
+      termPrint('Open to new roles · 60 days notice · Ahmedabad, Gujarat, India (IST)', 'muted');
+      return;
+    }
+    if (low === 'stack') {
+      termPrint('Backend:   Go, Java, Spring Boot, Apache Camel, GraphQL', 'accent');
+      termPrint('AWS Cloud: Lambda, AppSync, DynamoDB, Cognito, EKS, MQTT, Secrets Manager');
+      termPrint('Frontend:  React, TypeScript, Material UI, Apollo Client, Zod');
+      termPrint('Delivery:  GitLab CI/CD, Azure DevOps, SonarQube, Claude Code / Codex');
+      return;
+    }
+    if (low === 'go test ./...' || low === 'go test') {
+      const steps = [
+        ['=== RUN   TestCognitoUsernameLookup', 'muted'],
+        ['    cognito_test.go:18: reused existing lookup — 0 new DynamoDB GSIs, 0 migrations', 'muted'],
+        ['--- PASS: TestCognitoUsernameLookup (0.00s)', 'ok'],
+        ['=== RUN   TestWaterLevelUnitConversion', 'muted'],
+        ['    telemetry_test.go:24: cm -> m conversion verified before MQTT publish', 'muted'],
+        ['--- PASS: TestWaterLevelUnitConversion (0.00s)', 'ok'],
+        ['=== RUN   TestGraphQLSchemaGate', 'muted'],
+        ['    harness_test.go:41: 13 deployed schemas · 3 roles · parallel GitLab CI (~2 min)', 'muted'],
+        ['--- PASS: TestGraphQLSchemaGate (0.01s)', 'ok'],
+        ['PASS', 'ok'],
+        ['ok   github.com/ksisodiya90/portfolio   0.042s', 'accent'],
+      ];
+      if (prefersReducedMotion) {
+        steps.forEach(([line, cls]) => termPrint(line, cls));
+      } else {
+        steps.forEach(([line, cls], idx) => {
+          setTimeout(() => termPrint(line, cls), idx * 75);
+        });
+      }
+      return;
+    }
+    if (low === 'curl contact' || low === 'contact') {
+      termPrint('{', 'accent');
+      termPrint('  "name": "Karan Sisodiya",');
+      termPrint('  "email": "ksisodiya90@gmail.com",');
+      termPrint('  "linkedin": "https://www.linkedin.com/in/ksisodiya90",');
+      termPrint('  "github": "https://github.com/ksisodiya90",');
+      termPrint('  "location": "Ahmedabad, India (IST)",');
+      termPrint('  "notice_period": "60 days"');
+      termPrint('}', 'accent');
+      return;
+    }
+    if (low === 'coffee') {
+      termPrint('     ( (', 'accent');
+      termPrint('      ) )', 'accent');
+      termPrint('   ........');
+      termPrint('   |      |]');
+      termPrint('   \\      /');
+      termPrint("    `----'   HTTP 200 OK · Freshly brewed in Ahmedabad", 'ok');
+      return;
+    }
+    if (low.startsWith('theme ')) {
+      const name = low.slice(6).trim();
+      if (THEMES[name]) {
+        applyTheme(name, { persist: true, announce: true });
+        termPrint(`Switched palette to ${THEMES[name].label}.`, 'ok');
+      } else {
+        termPrint(`Unknown theme "${name}". Try: ${Object.keys(THEMES).join(', ')}`, 'err');
+      }
+      return;
+    }
+    if (low.startsWith('open ')) {
+      const dest = low.slice(5).trim();
+      if (PAGES.includes(dest)) {
+        termPrint(`Opening ${dest}...`, 'ok');
+        setTimeout(() => {
+          closeAllModals();
+          navigateTo(dest);
+        }, 240);
+      } else {
+        termPrint(`Unknown tab "${dest}". Try: overview, experience, or contact.`, 'err');
+      }
+      return;
+    }
+    if (low === 'sudo hire karan' || low === 'hire karan' || low === 'hire') {
+      termPrint('[sudo] permission granted immediately!', 'ok');
+      termPrint('Opening Contact & Quick Summary...', 'accent');
+      burstAt(window.innerWidth / 2, window.innerHeight / 2, 22);
+      setTimeout(() => {
+        closeAllModals();
+        navigateTo('contact');
+        showToast('Ready to chat — email & summary right here!');
+      }, 650);
+      return;
+    }
+    termPrint(`command not found: ${trimmed}. Type 'help' to see available commands.`, 'err');
+  }
+
+  if (termForm && termInput) {
+    termForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = termInput.value;
+      termInput.value = '';
+      runTermCommand(val);
+    });
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && termHistory.length) {
+        e.preventDefault();
+        termHistIdx = Math.min(termHistory.length - 1, termHistIdx + 1);
+        termInput.value = termHistory[termHistIdx];
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        termHistIdx -= 1;
+        termInput.value = termHistIdx >= 0 ? termHistory[termHistIdx] : '';
+      } else if (e.key === 'Tab') {
+        const val = termInput.value.trim().toLowerCase();
+        if (!val) return;
+        const match = TERM_CMDS.find((c) => c.startsWith(val));
+        if (match) {
+          e.preventDefault();
+          termInput.value = match;
+        }
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-term-cmd]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      bootTerminal();
+      runTermCommand(chip.dataset.termCmd);
+      if (termInput) termInput.focus();
+    });
+  });
+
+  /* 12. Live Ahmedabad Clock (IST / UTC+5:30) */
+  const istClockEl = document.getElementById('ist-clock');
+  function updateIstClock() {
+    if (!istClockEl) return;
+    try {
+      const formatted = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      }).format(new Date());
+      istClockEl.textContent = `${formatted} IST`;
+    } catch {
+      istClockEl.textContent = 'UTC+5:30 IST';
+    }
+  }
+  updateIstClock();
+  setInterval(updateIstClock, 30000);
+
+  /* 13. Playful KS Monogram Easter Egg (5 taps) */
+  const brandHome = document.getElementById('brand-home');
+  let ksTapCount = 0;
+  let ksTapTimer = null;
+  const KS_NOTES = [
+    'Built with plain HTML, CSS & JS — 0 frameworks',
+    'Tip: press ` anytime for the interactive CLI',
+    'Go + AWS Serverless · Zero DynamoDB migrations',
+    'One more tap for a surprise...',
+  ];
+  if (brandHome) {
+    brandHome.addEventListener('click', () => {
+      ksTapCount += 1;
+      clearTimeout(ksTapTimer);
+      ksTapTimer = setTimeout(() => { ksTapCount = 0; }, 2200);
+      if (ksTapCount >= 2 && ksTapCount <= 5) {
+        if (ksTapCount === 5) {
+          ksTapCount = 0;
+          burstFromEl(brandHome, 20);
+          showToast('Achievement unlocked: Curious Recruiter!');
+        } else {
+          showToast(KS_NOTES[ksTapCount - 2]);
+        }
+      }
+    });
+  }
+
+  /* 14. Keyboard Shortcuts, Konami Code & Modal Focus Trap */
+  const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let konamiPos = 0;
+
   document.addEventListener('keydown', (e) => {
+    const keyLower = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (keyLower === KONAMI[konamiPos]) {
+      konamiPos += 1;
+      if (konamiPos === KONAMI.length) {
+        konamiPos = 0;
+        burstAt(window.innerWidth / 2, window.innerHeight / 3, 24);
+        openTerminal("↑↑↓↓←→←→BA unlocked! Try 'go test ./...' or 'sudo hire karan'.");
+        return;
+      }
+    } else {
+      konamiPos = keyLower === KONAMI[0] ? 1 : 0;
+    }
+
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (activeModalEl === cmdModal) closeAllModals();
@@ -926,6 +1248,9 @@
     }
 
     if (activeModalEl && e.key === 'Tab') {
+      if (activeModalEl === termModal && document.activeElement === termInput && termInput && termInput.value.trim()) {
+        return;
+      }
       const focusables = getFocusable(activeModalEl);
       if (focusables.length) {
         const first = focusables[0];
@@ -953,10 +1278,13 @@
     if (e.key === '1') navigateTo('overview');
     else if (e.key === '2') navigateTo('experience');
     else if (e.key === '3') navigateTo('contact');
-    else if (e.key.toLowerCase() === 't' && themeModal) openModal(themeModal);
+    else if (e.key === '`') {
+      e.preventDefault();
+      openTerminal();
+    } else if (e.key.toLowerCase() === 't' && themeModal) openModal(themeModal);
   });
 
-  /* 12. Fine-Pointer Micro-Interactions (Magnetic + Card Spotlight) */
+  /* 15. Fine-Pointer Micro-Interactions (Magnetic + Card Spotlight) */
   if (!prefersReducedMotion && finePointer) {
     document.querySelectorAll('.magnetic').forEach((el) => {
       el.addEventListener('mousemove', (e) => {
@@ -977,14 +1305,14 @@
     });
   }
 
-  /* 13. Print & Footer Year */
+  /* 16. Print & Footer Year */
   const printBtn = document.getElementById('print-resume-btn');
   if (printBtn) printBtn.addEventListener('click', () => window.print());
 
   const footerYear = document.getElementById('footer-year');
   if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
-  /* 14. Boot Initial Route & Resize Sync */
+  /* 17. Boot Initial Route & Resize Sync */
   const initialHash = window.location.hash.replace(/^#/, '').toLowerCase();
   navigateTo(initialHash || 'overview', { fromHash: true, preserveScroll: true, initial: true });
 

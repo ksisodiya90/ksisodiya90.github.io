@@ -1619,16 +1619,139 @@ html.no-js .no-js-details { display: block; margin-top: 0.85rem; }
   .modal-foot { padding: 0.85rem 1.15rem; }
 }
 
+@media (max-width: 370px) {
+  .brand-name-text { display: none; }
+}
+
+/* ==========================================================================
+   Playful Developer Touches (Live IST Clock, Interactive Terminal, Sparkles)
+   ========================================================================== */
+.ist-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.14rem 0.52rem;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.ist-clock::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Interactive Mini Developer Terminal */
+.term-window {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.term-chip {
+  padding: 0.28rem 0.62rem;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 180ms var(--ease-spring);
+}
+
+.term-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+.term-chip:active { transform: scale(0.96); }
+
+.term-screen {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: #10161c;
+  color: #e6edf3;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.62;
+  padding: 0.9rem 1rem;
+  min-height: 220px;
+  max-height: 310px;
+  overflow-y: auto;
+}
+
+.term-line { white-space: pre-wrap; word-break: break-word; margin-bottom: 0.2rem; }
+.term-line--prompt { color: #8b9bb0; margin-top: 0.45rem; }
+.term-line--prompt:first-child { margin-top: 0; }
+.term-prompt-user { color: #56bfc9; font-weight: 600; }
+.term-line--ok { color: #4ade80; }
+.term-line--accent { color: #7ad1d9; }
+.term-line--muted { color: #94a3b8; }
+.term-line--err { color: #fb7185; }
+
+.term-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.term-input-row:focus-within { border-color: var(--accent); }
+.term-input-prefix { color: var(--accent); font-weight: 600; flex-shrink: 0; }
+.term-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  outline: none;
+}
+.term-input::placeholder { color: var(--ink-muted); }
+
+/* Tactile Micro-Celebration Particles */
+.spark-dot {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 300;
+  will-change: transform, opacity;
+  animation: sparkFly 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparkFly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
 @media (pointer: coarse) {
   .pill-tab { min-height: 44px; padding-inline: 0.92rem; }
   button.skill-pill { min-height: 42px; }
-  .step-play-btn, .step-chip { min-height: 40px; }
+  .step-play-btn, .step-chip, .term-chip { min-height: 38px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .app-page.is-active, .app-page.is-active .stagger { animation: none !important; }
   .arch-svg.has-step [data-step-edge].is-step-active { animation: none !important; }
+  .spark-dot { display: none !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
   * { transition-duration: 0.01ms !important; }
 }
@@ -1637,7 +1760,7 @@ html.no-js .no-js-details { display: block; margin-top: 0.85rem; }
   body { background: #fff !important; color: #111 !important; font-size: 10.5pt; line-height: 1.45; }
   body::before, .scroll-progress, .app-header, .mobile-dock, .hero-actions, .next-tab-banner,
   .exp-controls, .pill-tabs-shell, .active-filter-bar, .inline-inspect-btn, .contact-copy-btn,
-  .contact-summary-actions, .ledger-avail-contact,
+  .contact-summary-actions, .ledger-avail-contact, .ist-clock,
   .footer-actions, .modal-backdrop, .toast, .system-card__cta { display: none !important; }
   .app-page { display: block !important; margin-bottom: 1.5rem; }
   .role-card.is-hidden, .skill-group.is-hidden { display: block !important; }

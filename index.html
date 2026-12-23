@@ -94,6 +94,12 @@
             <span>ksisodiya90@gmail.com</span>
           </button>
 
+          <button type="button" class="icon-btn js-only" id="open-term-btn" data-open-modal="term-modal" aria-label="Open interactive developer terminal" title="Interactive Terminal (`)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 17l6-5-6-5M12 19h8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
           <button type="button" class="icon-btn js-only" id="open-cmd-btn" aria-label="Quick jump menu" title="Quick jump (⌘K / Ctrl+K)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
@@ -196,11 +202,12 @@
               <div class="ledger-avail-left">
                 <span class="ledger-label">Availability</span>
                 <span class="ledger-value">Open to new roles · 60 days notice · Ahmedabad</span>
+                <span class="ist-clock js-only" id="ist-clock" aria-label="Local time in Ahmedabad">IST</span>
               </div>
               <div class="ledger-avail-contact">
                 <a href="mailto:ksisodiya90@gmail.com" class="ledger-contact-link">ksisodiya90@gmail.com ↗</a>
                 <button type="button" class="contact-copy-btn js-only" data-copy-email="ksisodiya90@gmail.com">Copy</button>
-                <a href="#contact" class="ledger-contact-more" data-route="contact">Full contact &amp; summary →</a>
+                <a href="#contact" class="ledger-contact-more" data-route="contact">Contact →</a>
               </div>
             </div>
           </div>
@@ -720,6 +727,7 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
       <div class="container footer-inner">
         <span>© <span id="footer-year">2026</span> Karan Sisodiya · Ahmedabad, India</span>
         <div class="footer-actions">
+          <button type="button" class="footer-link js-only" data-open-modal="term-modal" title="Press ` anytime">&gt;_ Terminal</button>
           <a href="https://github.com/ksisodiya90/ksisodiya90.github.io" target="_blank" rel="noopener noreferrer" class="footer-link" id="footer-source-link">Source ↗</a>
           <a href="#contact" class="footer-link" data-route="contact">Contact &amp; Summary</a>
           <button type="button" class="footer-link js-only" id="print-resume-btn">Print / Save PDF</button>
@@ -871,7 +879,43 @@ Links: https://ksisodiya90.github.io/ | linkedin.com/in/ksisodiya90 | github.com
       </div>
     </div>
 
-    <!-- POPUP 5: QUICK JUMP COMMAND PALETTE (⌘K) -->
+    <!-- POPUP 3: INTERACTIVE DEVELOPER TERMINAL (`) -->
+    <div class="modal-backdrop js-only" id="term-modal" role="dialog" aria-modal="true" aria-labelledby="term-modal-title" aria-hidden="true">
+      <div class="modal-dialog" data-sheet>
+        <div class="modal-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <div>
+            <span class="modal-kicker">Interactive CLI · Press ` anytime</span>
+            <h3 class="modal-title" id="term-modal-title">karan@ahmedabad:~</h3>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close terminal">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="term-window">
+            <div class="term-chips" aria-label="Quick terminal commands">
+              <button type="button" class="term-chip" data-term-cmd="go test ./...">go test ./...</button>
+              <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
+              <button type="button" class="term-chip" data-term-cmd="stack">stack</button>
+              <button type="button" class="term-chip" data-term-cmd="curl contact">curl contact</button>
+              <button type="button" class="term-chip" data-term-cmd="coffee">coffee</button>
+              <button type="button" class="term-chip" data-term-cmd="sudo hire karan">sudo hire karan</button>
+              <button type="button" class="term-chip" data-term-cmd="help">help</button>
+            </div>
+            <div class="term-screen" id="term-output" role="log" aria-live="polite"></div>
+            <form class="term-input-row" id="term-form" autocomplete="off">
+              <span class="term-input-prefix" aria-hidden="true">$</span>
+              <input type="text" class="term-input" id="term-input" placeholder="Type a command (try: go test ./... or help) — Tab autocompletes" aria-label="Terminal command input" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP 4: QUICK JUMP COMMAND PALETTE (⌘K) -->
     <div class="modal-backdrop js-only" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick jump menu" aria-hidden="true">
       <div class="modal-dialog modal-dialog--sm" data-sheet>
         <div class="modal-handle" aria-hidden="true"></div>

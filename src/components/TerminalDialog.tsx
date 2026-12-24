@@ -71,6 +71,7 @@ export function TerminalDialog({
   const nextIdRef = useRef(3);
   const timersRef = useRef<number[]>([]);
   const outputRef = useRef<HTMLElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   const [lines, setLines] = useState<TermLine[]>([
     {
@@ -292,7 +293,10 @@ export function TerminalDialog({
               label={cmd}
               variant="secondary"
               size="sm"
-              onClick={() => runCommand(cmd)}
+              onClick={() => {
+                runCommand(cmd);
+                inputRef.current?.focus();
+              }}
             />
           ))}
         </HStack>
@@ -330,6 +334,7 @@ export function TerminalDialog({
         </Card>
 
         <TextInput
+          ref={inputRef}
           label="Terminal command"
           isLabelHidden
           value={inputValue}

@@ -176,31 +176,29 @@ export function SystemWalkthroughDialog({
           </VStack>
         </Grid>
 
+        <HStack gap={1.5} wrap="wrap">
+          {system.tags.map((tag) => (
+            <Token key={tag} label={tag} size="sm" />
+          ))}
+        </HStack>
+
         <Divider />
 
-        <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
-          <HStack gap={1.5} wrap="wrap">
-            {system.tags.map((tag) => (
-              <Token key={tag} label={tag} size="sm" />
-            ))}
-          </HStack>
-
-          <HStack gap={2} wrap="nowrap">
-            <Button
-              label="Prev System"
-              variant="ghost"
-              size="md"
-              icon={<Icon icon={ArrowLeft} size="sm" />}
-              onClick={handlePrevSystem}
-            />
-            <Button
-              label="Next System"
-              variant="ghost"
-              size="md"
-              endContent={<Icon icon={ArrowRight} size="sm" />}
-              onClick={handleNextSystem}
-            />
-          </HStack>
+        <HStack hAlign="between" vAlign="center" width="100%" gap={2}>
+          <Button
+            label="Prev System"
+            variant="ghost"
+            size="md"
+            icon={<Icon icon={ArrowLeft} size="sm" />}
+            onClick={handlePrevSystem}
+          />
+          <Button
+            label="Next System"
+            variant="ghost"
+            size="md"
+            endContent={<Icon icon={ArrowRight} size="sm" />}
+            onClick={handleNextSystem}
+          />
         </HStack>
       </VStack>
     </Dialog>

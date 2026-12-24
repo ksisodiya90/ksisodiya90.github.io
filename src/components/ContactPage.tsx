@@ -118,12 +118,30 @@ export function ContactPage({
                 <ListItem
                   label={
                     <Text type="supporting" color="secondary" weight="medium">
-                      Work Mode
+                      Location
                     </Text>
                   }
                   endContent={
                     <Text type="body" weight="medium">
-                      {PROFILE.workModes}
+                      Ahmedabad, India
+                    </Text>
+                  }
+                />
+
+                <ListItem
+                  label={
+                    <Text type="supporting" color="secondary" weight="medium">
+                      Work Mode
+                    </Text>
+                  }
+                  description={
+                    <Text type="supporting" color="secondary">
+                      India · EU · Global overlap
+                    </Text>
+                  }
+                  endContent={
+                    <Text type="body" weight="medium">
+                      Remote / Hybrid
                     </Text>
                   }
                 />

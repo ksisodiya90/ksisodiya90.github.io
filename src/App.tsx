@@ -142,26 +142,50 @@ function isEditableElement(el: Element | null): boolean {
   return (el as HTMLElement).isContentEditable === true;
 }
 
-function scrollToElementWithRetry(id: string, behavior: ScrollBehavior, attempts = 12) {
-  const el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior, block: 'start' });
-    return;
-  }
-  if (attempts > 0) {
-    window.setTimeout(() => scrollToElementWithRetry(id, behavior, attempts - 1), 60);
-  }
+function scrollToElementWithRetry(
+  id: string,
+  behavior: ScrollBehavior,
+  attempts = 12,
+): () => void {
+  let timer: number | null = null;
+  let cancelled = false;
+  const run = (left: number) => {
+    if (cancelled) return;
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior, block: 'start' });
+      return;
+    }
+    if (left > 0) {
+      timer = window.setTimeout(() => run(left - 1), 60);
+    }
+  };
+  run(attempts);
+  return () => {
+    cancelled = true;
+    if (timer !== null) window.clearTimeout(timer);
+  };
 }
 
-function focusHeadingWithRetry(id: string, attempts = 12) {
-  const el = document.getElementById(id);
-  if (el) {
-    el.focus({ preventScroll: true });
-    return;
-  }
-  if (attempts > 0) {
-    window.setTimeout(() => focusHeadingWithRetry(id, attempts - 1), 60);
-  }
+function focusHeadingWithRetry(id: string, attempts = 12): () => void {
+  let timer: number | null = null;
+  let cancelled = false;
+  const run = (left: number) => {
+    if (cancelled) return;
+    const el = document.getElementById(id);
+    if (el) {
+      el.focus({ preventScroll: true });
+      return;
+    }
+    if (left > 0) {
+      timer = window.setTimeout(() => run(left - 1), 60);
+    }
+  };
+  run(attempts);
+  return () => {
+    cancelled = true;
+    if (timer !== null) window.clearTimeout(timer);
+  };
 }
 
 interface ResumeShellProps {
@@ -200,6 +224,7 @@ function ResumeShell({
 
   const konamiPosRef = useRef(0);
   const hasInteractedNavRef = useRef(false);
+  const cancelScrollRef = useRef<(() => void) | null>(null);
 
   const notify = useCallback(
     (message: string) => {
@@ -227,12 +252,17 @@ function ResumeShell({
       }
     }
 
+    cancelScrollRef.current?.();
     if (sectionAnchor) {
       const reduced =
         window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      scrollToElementWithRetry(sectionAnchor, reduced ? 'auto' : 'smooth');
+      cancelScrollRef.current = scrollToElementWithRetry(
+        sectionAnchor,
+        reduced ? 'auto' : 'smooth',
+      );
     } else {
+      cancelScrollRef.current = null;
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, []);
@@ -242,15 +272,17 @@ function ResumeShell({
     const meta = ROUTE_META[route];
     document.title = meta.title;
     if (hasInteractedNavRef.current) {
-      focusHeadingWithRetry(meta.headingId);
+      return focusHeadingWithRetry(meta.headingId);
     }
+    return undefined;
   }, [route]);
 
   // Handle initial deep-link section anchor on mount + hashchange/popstate
   useEffect(() => {
     const initial = parseHashRoute(window.location.hash);
     if (initial.anchor) {
-      scrollToElementWithRetry(initial.anchor, 'auto');
+      cancelScrollRef.current?.();
+      cancelScrollRef.current = scrollToElementWithRetry(initial.anchor, 'auto');
     }
 
     const onHash = () => {
@@ -258,12 +290,17 @@ function ResumeShell({
       hasInteractedNavRef.current = true;
       setRoute(parsed.route);
       setRouteAnnouncement(`Navigated to ${ROUTE_META[parsed.route].label}`);
+      cancelScrollRef.current?.();
       if (parsed.anchor) {
         const reduced =
           window.matchMedia &&
           window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        scrollToElementWithRetry(parsed.anchor, reduced ? 'auto' : 'smooth');
+        cancelScrollRef.current = scrollToElementWithRetry(
+          parsed.anchor,
+          reduced ? 'auto' : 'smooth',
+        );
       } else {
+        cancelScrollRef.current = null;
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
@@ -271,6 +308,7 @@ function ResumeShell({
     window.addEventListener('hashchange', onHash);
     window.addEventListener('popstate', onHash);
     return () => {
+      cancelScrollRef.current?.();
       window.removeEventListener('hashchange', onHash);
       window.removeEventListener('popstate', onHash);
     };
@@ -504,7 +542,7 @@ function ResumeShell({
                     <Text type="supporting" color="secondary" weight="semibold">
                       RESUME
                     </Text>
-                    <List density="balanced" edge="flush">
+                    <List density="spacious" edge="flush">
                       <ListItem
                         label="Overview"
                         startContent={<Icon icon={Home} size="sm" />}
@@ -532,7 +570,7 @@ function ResumeShell({
                     <Text type="supporting" color="secondary" weight="semibold">
                       ACTIONS &amp; TOOLS
                     </Text>
-                    <List density="balanced" edge="flush">
+                    <List density="spacious" edge="flush">
                       <ListItem
                         label="Download Resume PDF"
                         startContent={<Icon icon={Download} size="sm" />}
@@ -798,7 +836,9 @@ export function App() {
 
   return (
     <Theme theme={themes[themeSlug]} mode={effectiveMode}>
-      <ToastViewport />
+      <VStack data-print-hide="">
+        <ToastViewport />
+      </VStack>
       <ResumeShell
         themeSlug={themeSlug}
         colorMode={colorMode}

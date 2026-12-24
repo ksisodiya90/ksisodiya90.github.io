@@ -109,6 +109,8 @@ export function PrintResume() {
         ))}
       </VStack>
 
+      <Divider />
+
       <VStack gap={1.5} data-print-section="">
         <Heading level={2}>Courses &amp; Training</Heading>
         {COURSES.map((item) => (

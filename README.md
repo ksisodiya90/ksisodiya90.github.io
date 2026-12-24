@@ -7,7 +7,7 @@ Interactive multi-view resume & portfolio web app for **Karan Sisodiya**, Backen
 - **3 hash-routed views** (`Overview`, `Experience`, `Contact`) inside Astryx `AppShell`, `TopNav`, and responsive `MobileNav`
 - **2 restrained Astryx themes** (`Neutral` and `Stone`) with live Light / Dark / System mode switching and zero-FOUC pre-hydration detection
 - **Interactive Architecture Walkthroughs**: accessible, horizontally scrollable step-by-step SVG diagrams for 4 selected systems inside Astryx `Dialog`
-- **Skill-to-Experience Cross-Filtering**: interactive Astryx `Token` chips highlight matching career bullets in `Experience`
+- **Skill-to-Experience Cross-Filtering**: interactive Astryx `Button` filter chips highlight matching career bullets in `Experience`
 - **Command Palette (`⌘K` / `Ctrl+K`)**, **Interactive Developer CLI**, and a complete `@media print` resume view
 
 ## Development

@@ -281,7 +281,7 @@ export function TerminalDialog({
       <VStack gap={4}>
         <DialogHeader
           title="karan@ahmedabad:~"
-          subtitle="Interactive CLI · Open via ⌘K or Footer"
+          subtitle="Interactive CLI · Try commands like go test ./... or whoami"
           onOpenChange={onOpenChange}
           hasDivider
         />

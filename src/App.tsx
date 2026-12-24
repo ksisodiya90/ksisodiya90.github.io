@@ -490,6 +490,19 @@ function ResumeShell({
               endContent={
                 <HStack gap={1} vAlign="center">
                   <IconButton
+                    label="Open interactive terminal"
+                    icon={<Icon icon={Terminal} size="sm" />}
+                    variant="ghost"
+                    size="md"
+                    tooltip="Interactive Terminal"
+                    onClick={() => {
+                      setIsPaletteOpen(false);
+                      setIsThemeOpen(false);
+                      setActiveSystemId(null);
+                      setIsTerminalOpen(true);
+                    }}
+                  />
+                  <IconButton
                     label="Open quick jump command palette"
                     icon={<Icon icon="search" size="sm" />}
                     variant="ghost"
@@ -627,6 +640,12 @@ function ResumeShell({
                     activeSkillKey={activeSkill?.key ?? null}
                     onSelectSkill={handleSelectSkill}
                     onOpenSystem={setActiveSystemId}
+                    onOpenTerminal={() => {
+                      setIsPaletteOpen(false);
+                      setIsThemeOpen(false);
+                      setActiveSystemId(null);
+                      setIsTerminalOpen(true);
+                    }}
                     onNavigate={navigate}
                     onCopyEmail={handleCopyEmail}
                     onDownloadResume={handleDownloadResume}

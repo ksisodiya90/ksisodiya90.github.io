@@ -14,7 +14,7 @@ import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Text } from '@astryxdesign/core/Text';
 import { Token } from '@astryxdesign/core/Token';
 import { VStack } from '@astryxdesign/core/VStack';
-import { ArrowRight, Check, Download, Filter, Play } from 'lucide-react';
+import { ArrowRight, Check, Download, Filter, Play, Terminal } from 'lucide-react';
 import {
   CASE_STUDY,
   PROFILE,
@@ -34,6 +34,7 @@ interface OverviewPageProps {
   activeSkillKey: string | null;
   onSelectSkill: (key: string, label: string) => void;
   onOpenSystem: (id: SystemId) => void;
+  onOpenTerminal: () => void;
   onNavigate: (route: PageRoute, sectionAnchor?: string) => void;
   onCopyEmail: () => void;
   onDownloadResume: () => void;
@@ -44,6 +45,7 @@ export function OverviewPage({
   activeSkillKey,
   onSelectSkill,
   onOpenSystem,
+  onOpenTerminal,
   onNavigate,
   onCopyEmail,
   onDownloadResume,
@@ -96,8 +98,24 @@ export function OverviewPage({
 
         <HStack gap={2} wrap="wrap" vAlign="center">
           <Button
-            label="Download Resume"
+            label="Contact & Summary"
             variant="primary"
+            size="lg"
+            endContent={<Icon icon={ArrowRight} size="sm" />}
+            onClick={() => onNavigate('contact')}
+          />
+          <Button
+            label="LinkedIn"
+            variant="secondary"
+            size="lg"
+            href={PROFILE.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            endContent={<Icon icon="externalLink" size="sm" />}
+          />
+          <Button
+            label="Download Resume"
+            variant="secondary"
             size="lg"
             icon={<Icon icon={Download} size="sm" />}
             href={PROFILE.resumePdfPath}
@@ -109,20 +127,11 @@ export function OverviewPage({
             }}
           />
           <Button
-            label="Contact & Summary"
+            label="Try Terminal"
             variant="secondary"
             size="lg"
-            endContent={<Icon icon={ArrowRight} size="sm" />}
-            onClick={() => onNavigate('contact')}
-          />
-          <Button
-            label="LinkedIn"
-            variant="ghost"
-            size="lg"
-            href={PROFILE.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            endContent={<Icon icon="externalLink" size="sm" />}
+            icon={<Icon icon={Terminal} size="sm" />}
+            onClick={onOpenTerminal}
           />
           <Button
             label="GitHub"

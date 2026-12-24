@@ -10,6 +10,15 @@ export function formatTenure(startYm: string): string {
   return `${Math.max(1, months)} mo`;
 }
 
+export function formatCareerYears(startYm: string): string {
+  const [sy, sm] = startYm.split('-').map((n) => parseInt(n, 10));
+  if (!sy || !sm) return '5+ years';
+  const now = new Date();
+  const totalMonths = Math.max(0, (now.getFullYear() - sy) * 12 + (now.getMonth() + 1 - sm));
+  const years = Math.floor(totalMonths / 12);
+  return `${Math.max(1, years)}+ years`;
+}
+
 export function formatIstTime(): string {
   try {
     const formatted = new Intl.DateTimeFormat('en-IN', {

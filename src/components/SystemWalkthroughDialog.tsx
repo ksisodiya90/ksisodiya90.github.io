@@ -50,19 +50,30 @@ export function SystemWalkthroughDialog({
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        const prevIdx = (activeIdx - 1 + SYSTEMS.length) % SYSTEMS.length;
-        onSelectSystem(SYSTEMS[prevIdx].id);
+        if (e.shiftKey) {
+          const prevIdx = (activeIdx - 1 + SYSTEMS.length) % SYSTEMS.length;
+          onSelectSystem(SYSTEMS[prevIdx].id);
+        } else {
+          setIsPlaying(false);
+          setStepIdx((prev) => (prev - 1 + system.steps.length) % system.steps.length);
+        }
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        const nextIdx = (activeIdx + 1) % SYSTEMS.length;
-        onSelectSystem(SYSTEMS[nextIdx].id);
+        if (e.shiftKey) {
+          const nextIdx = (activeIdx + 1) % SYSTEMS.length;
+          onSelectSystem(SYSTEMS[nextIdx].id);
+        } else {
+          setIsPlaying(false);
+          setStepIdx((prev) => (prev + 1) % system.steps.length);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, activeIdx, onSelectSystem]);
+  }, [isOpen, activeIdx, system.steps.length, onSelectSystem]);
 
   const currentStep = system.steps[stepIdx] ?? system.steps[0];
 
@@ -117,7 +128,8 @@ export function SystemWalkthroughDialog({
               <Button
                 label={isPlaying ? 'Pause' : 'Play'}
                 variant={isPlaying ? 'primary' : 'secondary'}
-                size="sm"
+                size="md"
+                aria-pressed={isPlaying}
                 icon={<Icon icon={isPlaying ? Pause : Play} size="sm" />}
                 onClick={() => setIsPlaying((p) => !p)}
               />
@@ -126,7 +138,8 @@ export function SystemWalkthroughDialog({
                   key={step.label}
                   label={step.label}
                   variant={idx === stepIdx ? 'primary' : 'ghost'}
-                  size="sm"
+                  size="md"
+                  aria-current={idx === stepIdx ? 'step' : undefined}
                   onClick={() => {
                     setIsPlaying(false);
                     setStepIdx(idx);
@@ -134,11 +147,13 @@ export function SystemWalkthroughDialog({
                 />
               ))}
             </HStack>
-            <Text type="body" color="secondary" as="p">
-              {currentStep
-                ? currentStep.text
-                : 'Press Play or pick a step to trace the flow through each component.'}
-            </Text>
+            <VStack aria-live="polite" aria-atomic="true">
+              <Text type="body" color="secondary" as="p">
+                {currentStep
+                  ? currentStep.text
+                  : 'Press Play or pick a step to trace the flow through each component.'}
+              </Text>
+            </VStack>
           </VStack>
         </Card>
 
@@ -170,18 +185,18 @@ export function SystemWalkthroughDialog({
             ))}
           </HStack>
 
-          <HStack gap={2}>
+          <HStack gap={2} wrap="nowrap">
             <Button
               label="Prev System"
               variant="ghost"
-              size="sm"
+              size="md"
               icon={<Icon icon={ArrowLeft} size="sm" />}
               onClick={handlePrevSystem}
             />
             <Button
               label="Next System"
               variant="ghost"
-              size="sm"
+              size="md"
               endContent={<Icon icon={ArrowRight} size="sm" />}
               onClick={handleNextSystem}
             />

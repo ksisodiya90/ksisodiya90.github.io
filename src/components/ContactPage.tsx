@@ -1,4 +1,4 @@
-import { Badge } from '@astryxdesign/core/Badge';
+import { useMemo } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { CodeBlock } from '@astryxdesign/core/CodeBlock';
@@ -13,33 +13,34 @@ import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
 import { Download } from 'lucide-react';
-import { PROFILE, QUICK_SUMMARY } from '../data/resumeData';
+import { PROFILE, buildQuickSummary } from '../data/resumeData';
 
 interface ContactPageProps {
   istTime: string;
   onCopyEmail: () => void;
   onCopySummary: () => void;
+  onDownloadResume: () => void;
 }
 
 export function ContactPage({
   istTime,
   onCopyEmail,
   onCopySummary,
+  onDownloadResume,
 }: ContactPageProps) {
+  const quickSummary = useMemo(() => buildQuickSummary(), []);
+
   return (
     <VStack gap={8} width="100%">
       <VStack gap={2}>
-        <HStack gap={2} vAlign="center">
-          <StatusDot variant="success" label="Open to new roles" isPulsing />
-          <Text type="supporting" color="secondary" weight="semibold">
-            CONTACT · OPEN TO NEW ROLES
-          </Text>
-        </HStack>
-        <Heading level={1} id="contact-heading">
+        <Text type="supporting" color="secondary" weight="semibold">
+          CONTACT · OPEN TO SENIOR BACKEND &amp; CLOUD ROLES
+        </Text>
+        <Heading level={1} type="display-2" id="contact-heading" tabIndex={-1}>
           Let’s build reliable cloud software.
         </Heading>
-        <Text type="body" color="secondary" as="p" style={{ maxWidth: '66ch' }}>
-          Based in Ahmedabad, India (60 days notice) — glad to connect about backend architecture, Go &amp; AWS serverless systems, or cross-timezone product teams.
+        <Text type="body" color="secondary" as="p" data-summary-measure="">
+          Based in Ahmedabad, India (60 days notice, open to Remote or Hybrid) — glad to connect about Senior Backend &amp; AWS Cloud engineering, Go serverless architecture, or distributed product teams.
         </Text>
       </VStack>
 
@@ -65,7 +66,7 @@ export function ContactPage({
                     </Text>
                   }
                   endContent={
-                    <HStack gap={2} vAlign="center">
+                    <HStack gap={2} vAlign="center" wrap="wrap">
                       <Link href={`mailto:${PROFILE.email}`} weight="medium">
                         {PROFILE.email}
                       </Link>
@@ -117,12 +118,12 @@ export function ContactPage({
                 <ListItem
                   label={
                     <Text type="supporting" color="secondary" weight="medium">
-                      Location
+                      Work Mode
                     </Text>
                   }
                   endContent={
                     <Text type="body" weight="medium">
-                      {PROFILE.location}
+                      {PROFILE.workModes}
                     </Text>
                   }
                 />
@@ -145,17 +146,18 @@ export function ContactPage({
             <VStack gap={3}>
               <Divider />
               <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
-                <HStack gap={2} vAlign="center">
+                <HStack gap={2} vAlign="center" wrap="nowrap">
                   <StatusDot variant="success" label="Available" />
                   <Text type="supporting" color="secondary">
-                    Available for backend &amp; AWS cloud roles
+                    Open to Senior Backend &amp; AWS Cloud roles
                   </Text>
                 </HStack>
-                <Badge
-                  label={istTime}
-                  variant="neutral"
-                  icon={<Icon icon="clock" size="xsm" />}
-                />
+                <HStack gap={1} vAlign="center" wrap="nowrap">
+                  <Icon icon="clock" size="xsm" color="secondary" />
+                  <Text type="supporting" color="secondary" hasTabularNumbers>
+                    {istTime}
+                  </Text>
+                </HStack>
               </HStack>
             </VStack>
           </VStack>
@@ -168,7 +170,7 @@ export function ContactPage({
               <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
                 <Heading level={2}>Quick Summary</Heading>
                 <Text type="supporting" color="secondary">
-                  Copyable 5-line snapshot
+                  Copyable recruiter snapshot
                 </Text>
               </HStack>
 
@@ -177,9 +179,8 @@ export function ContactPage({
               <CodeBlock
                 title="karan-sisodiya-summary.txt"
                 language="plaintext"
-                code={QUICK_SUMMARY}
-                hasCopyButton
-                onCopy={onCopySummary}
+                code={quickSummary}
+                hasCopyButton={false}
                 isWrapped
                 size="sm"
                 width="100%"
@@ -198,6 +199,12 @@ export function ContactPage({
                 variant="secondary"
                 icon={<Icon icon={Download} size="sm" />}
                 href={PROFILE.resumePdfPath}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onDownloadResume();
+                }}
               />
             </HStack>
           </VStack>

@@ -10,21 +10,16 @@
     "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs"
   },
   "dependencies": {
-    "@astryxdesign/core": "latest",
-    "@astryxdesign/theme-butter": "latest",
-    "@astryxdesign/theme-chocolate": "latest",
-    "@astryxdesign/theme-gothic": "latest",
-    "@astryxdesign/theme-matcha": "latest",
-    "@astryxdesign/theme-neutral": "latest",
-    "@astryxdesign/theme-stone": "latest",
-    "@astryxdesign/theme-y2k": "latest",
-    "@stylexjs/stylex": "latest",
+    "@astryxdesign/core": "^0.7.34",
+    "@astryxdesign/theme-neutral": "^0.7.34",
+    "@astryxdesign/theme-stone": "^0.7.34",
+    "@stylexjs/stylex": "^0.19.2",
     "lucide-react": "^1.96.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@astryxdesign/cli": "latest",
+    "@astryxdesign/cli": "^0.7.34",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.5.0",

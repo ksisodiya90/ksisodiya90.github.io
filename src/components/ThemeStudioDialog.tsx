@@ -1,5 +1,3 @@
-import { Badge } from '@astryxdesign/core/Badge';
-import { Banner } from '@astryxdesign/core/Banner';
 import { Button } from '@astryxdesign/core/Button';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
 import { Divider } from '@astryxdesign/core/Divider';
@@ -34,20 +32,18 @@ export function ThemeStudioDialog({
   onSelectTheme,
   onSelectMode,
 }: ThemeStudioDialogProps) {
-  const isDarkOnly = themeSlug === 'gothic';
-
   return (
     <Dialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      width={680}
+      width={600}
       maxHeight="85dvh"
       padding={5}
     >
       <VStack gap={4}>
         <DialogHeader
-          title="Astryx Theme Studio"
-          subtitle="7 official Astryx themes · live CSS token switching"
+          title="Appearance"
+          subtitle="Choose color mode and theme surface"
           onOpenChange={onOpenChange}
           hasDivider
         />
@@ -58,10 +54,9 @@ export function ThemeStudioDialog({
           </Text>
           <SegmentedControl
             label="Color mode"
-            value={isDarkOnly ? 'dark' : colorMode}
+            value={colorMode}
             onChange={(val) => onSelectMode(val as ColorMode)}
-            isDisabled={isDarkOnly}
-            disabledMessage="Gothic is a dark-only Astryx theme"
+            size="md"
             layout="fill"
           >
             <SegmentedControlItem
@@ -80,26 +75,13 @@ export function ThemeStudioDialog({
               icon={<Icon icon={Moon} size="sm" />}
             />
           </SegmentedControl>
-          {isDarkOnly && (
-            <Banner
-              status="info"
-              title="Gothic is a dark-only Astryx theme"
-              description="Switch to any other theme to toggle between light, dark, and system modes."
-            />
-          )}
         </VStack>
 
         <SelectableCardGroup
-          label="Official Astryx Themes"
+          label="Surface Theme"
           value={themeSlug}
           onChange={(val) => onSelectTheme(val as ThemeSlug)}
-          containerStyle={{ width: '100%' }}
-          controlStyle={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: 'var(--spacing-2)',
-            width: '100%',
-          }}
+          controlClassName="theme-cards-grid"
         >
           {ASTRYX_THEME_CATALOG.map((item) => (
             <SelectableCard
@@ -115,17 +97,17 @@ export function ThemeStudioDialog({
                   <Text type="label" weight="semibold">
                     {item.name}
                   </Text>
-                  {item.darkOnly ? (
-                    <Badge label="Dark only" variant="neutral" />
-                  ) : item.slug === 'neutral' ? (
-                    <Badge label="Default" variant="info" />
-                  ) : null}
+                  {item.slug === 'neutral' && (
+                    <Text type="supporting" color="secondary" weight="medium">
+                      Default
+                    </Text>
+                  )}
                 </HStack>
                 <Text type="supporting" color="secondary">
                   {item.tagline}
                 </Text>
-                <Text type="supporting" color="placeholder">
-                  {item.typography}
+                <Text type="supporting" color="secondary">
+                  Typography: {item.typography}
                 </Text>
               </VStack>
             </SelectableCard>
@@ -134,11 +116,11 @@ export function ThemeStudioDialog({
 
         <Divider />
 
-        <HStack hAlign="between" vAlign="center">
+        <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
           <Button
             label="Reset to Neutral (System)"
             variant="secondary"
-            size="sm"
+            size="md"
             onClick={() => {
               onSelectTheme('neutral');
               onSelectMode('system');
@@ -147,7 +129,7 @@ export function ThemeStudioDialog({
           <Button
             label="Done"
             variant="primary"
-            size="sm"
+            size="md"
             onClick={() => onOpenChange(false)}
           />
         </HStack>

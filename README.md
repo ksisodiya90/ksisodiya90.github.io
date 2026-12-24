@@ -1,14 +1,14 @@
 # Karan Sisodiya — Interactive Resume App (Astryx Design System)
 
-Interactive multi-view resume & portfolio web app for **Karan Sisodiya**, Software Engineer — Backend & AWS Cloud, rebuilt on Meta's open-source [**Astryx Design System**](https://astryx.atmeta.com/).
+Interactive multi-view resume & portfolio web app for **Karan Sisodiya**, Backend & AWS Cloud Software Engineer, rebuilt on Meta's open-source [**Astryx Design System**](https://astryx.atmeta.com/).
 
 ## Highlights
-- **React 19 + TypeScript + Vite** powered by `@astryxdesign/core` and official `@astryxdesign/theme-*` packages
+- **React 19 + TypeScript + Vite** powered by `@astryxdesign/core` with lazy-loaded views and dialogs
 - **3 hash-routed views** (`Overview`, `Experience`, `Contact`) inside Astryx `AppShell`, `TopNav`, and responsive `MobileNav`
-- **7 official Astryx themes** (`Neutral`, `Stone`, `Butter`, `Matcha`, `Chocolate`, `Gothic`, `Y2K`) with live Light / Dark / System mode switching
-- **Interactive Architecture Walkthroughs**: animated step-by-step theme-aware SVG diagrams for 4 production systems inside Astryx `Dialog`
-- **Skill-to-Experience Cross-Filtering**: interactive Astryx `Token` tags highlight matching career bullets in `Experience`
-- **Native Astryx `CommandPalette` (`⌘K` / `Ctrl+K`)** and **Interactive Developer CLI (`` ` ``)** with live `go test ./...`, `curl contact`, and `theme <slug>` commands
+- **2 restrained Astryx themes** (`Neutral` and `Stone`) with live Light / Dark / System mode switching and zero-FOUC pre-hydration detection
+- **Interactive Architecture Walkthroughs**: accessible, horizontally scrollable step-by-step SVG diagrams for 4 selected systems inside Astryx `Dialog`
+- **Skill-to-Experience Cross-Filtering**: interactive Astryx `Token` chips highlight matching career bullets in `Experience`
+- **Command Palette (`⌘K` / `Ctrl+K`)**, **Interactive Developer CLI**, and a complete `@media print` resume view
 
 ## Development
 ```bash
@@ -19,5 +19,5 @@ npm run dev
 ## Production Build & Astryx Diagnostics
 ```bash
 npm run build
-npm run astryx -- doctor --built dist
+npm run astryx -- doctor --built .
 ```

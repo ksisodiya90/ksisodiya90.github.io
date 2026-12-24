@@ -9,7 +9,6 @@ import { Heading } from '@astryxdesign/core/Heading';
 import { HStack } from '@astryxdesign/core/HStack';
 import { Icon } from '@astryxdesign/core/Icon';
 import { List, ListItem } from '@astryxdesign/core/List';
-import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { Text } from '@astryxdesign/core/Text';
 import { Token } from '@astryxdesign/core/Token';
 import { VStack } from '@astryxdesign/core/VStack';
@@ -23,6 +22,13 @@ import {
   type SystemId,
 } from '../data/resumeData';
 import { formatTenure } from '../utils/helpers';
+
+const ROLE_FILTERS: { id: RoleFilter; label: string }[] = [
+  { id: 'all', label: 'All Roles' },
+  { id: 'trelleborg', label: 'Trelleborg' },
+  { id: 'tcs', label: 'TCS' },
+  { id: 'msu', label: 'MSU Baroda' },
+];
 
 interface ExperiencePageProps {
   activeSkill: { key: string; label: string } | null;
@@ -38,6 +44,7 @@ export function ExperiencePage({
   onNavigate,
 }: ExperiencePageProps) {
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
+  const [matchesOnly, setMatchesOnly] = useState(false);
 
   const effectiveFilter = activeSkill ? 'all' : roleFilter;
   const visibleRoles =
@@ -65,31 +72,44 @@ export function ExperiencePage({
             <Text type="supporting" color="secondary" weight="semibold">
               01 / EXPERIENCE
             </Text>
-            <Heading level={1} id="experience-heading">
+            <Heading level={1} type="display-2" id="experience-heading" tabIndex={-1}>
               Career Timeline
             </Heading>
           </VStack>
           <Text type="supporting" color="secondary">
-            Filter by company or launch any animated project walkthrough.
+            Filter by company or launch any animated architecture walkthrough.
           </Text>
         </HStack>
 
-        <HStack isScrollable width="100%">
-          <SegmentedControl
-            label="Filter experience by company"
-            value={effectiveFilter}
-            onChange={(val) => {
-              if (activeSkill) onClearSkill();
-              setRoleFilter(val as RoleFilter);
-            }}
-            size="sm"
-          >
-            <SegmentedControlItem value="all" label="All Roles" />
-            <SegmentedControlItem value="trelleborg" label="Trelleborg" />
-            <SegmentedControlItem value="tcs" label="TCS" />
-            <SegmentedControlItem value="msu" label="MSU Baroda" />
-          </SegmentedControl>
+        <HStack
+          role="group"
+          aria-label="Filter experience by company"
+          gap={1.5}
+          wrap="wrap"
+        >
+          {ROLE_FILTERS.map((f) => (
+            <Button
+              key={f.id}
+              label={f.label}
+              variant={effectiveFilter === f.id ? 'primary' : 'secondary'}
+              size="md"
+              aria-pressed={effectiveFilter === f.id}
+              onClick={() => {
+                if (activeSkill) {
+                  setMatchesOnly(false);
+                  onClearSkill();
+                }
+                setRoleFilter(f.id);
+              }}
+            />
+          ))}
         </HStack>
+
+        <Text as="p" role="status" aria-live="polite" data-sr-only="">
+          {activeSkill
+            ? `${matchCount} career highlights match ${activeSkill.label}.`
+            : `Showing ${visibleRoles.length} ${visibleRoles.length === 1 ? 'role' : 'roles'}.`}
+        </Text>
 
         {activeSkill && (
           <Banner
@@ -99,9 +119,16 @@ export function ExperiencePage({
                 ? `1 highlight matches ${activeSkill.label}`
                 : `${matchCount} highlights match ${activeSkill.label}`
             }
-            description="Matching career achievements are marked below."
+            description="Matching career achievements are labeled below."
             endContent={
-              <HStack gap={2}>
+              <HStack gap={2} wrap="wrap">
+                <Button
+                  label={matchesOnly ? 'Show all bullets' : 'Matches only'}
+                  variant="ghost"
+                  size="sm"
+                  aria-pressed={matchesOnly}
+                  onClick={() => setMatchesOnly((prev) => !prev)}
+                />
                 <Button
                   label="Skills"
                   variant="ghost"
@@ -113,7 +140,10 @@ export function ExperiencePage({
                   label="Clear filter"
                   variant="secondary"
                   size="sm"
-                  onClick={onClearSkill}
+                  onClick={() => {
+                    setMatchesOnly(false);
+                    onClearSkill();
+                  }}
                 />
               </HStack>
             }
@@ -126,6 +156,17 @@ export function ExperiencePage({
               ? formatTenure(role.tenureStart)
               : role.durationLabel;
 
+            const renderedBullets =
+              activeSkill && matchesOnly
+                ? role.bullets.filter((b) =>
+                    b.keywords.includes(activeSkill.key.toLowerCase()),
+                  )
+                : role.bullets;
+
+            if (activeSkill && matchesOnly && renderedBullets.length === 0) {
+              return null;
+            }
+
             return (
               <Card key={role.id} padding={5}>
                 <VStack gap={4}>
@@ -135,15 +176,18 @@ export function ExperiencePage({
                       <Text type="large" color="secondary" weight="medium">
                         {role.company}
                       </Text>
+                      {role.companyContext && (
+                        <Text type="supporting" color="secondary">
+                          {role.companyContext}
+                        </Text>
+                      )}
                     </VStack>
 
-                    <VStack gap={0.5} hAlign="end">
-                      <HStack gap={2} vAlign="center">
-                        <Text type="label" weight="semibold">
-                          {role.period}
-                        </Text>
-                        {duration && <Badge label={duration} variant="neutral" />}
-                      </HStack>
+                    <VStack gap={0.5} hAlign="start">
+                      <Text type="label" weight="semibold" hasTabularNumbers>
+                        {role.period}
+                        {duration ? ` · ${duration}` : ''}
+                      </Text>
                       <Text type="supporting" color="secondary">
                         {role.location}
                       </Text>
@@ -153,7 +197,7 @@ export function ExperiencePage({
                   <Divider />
 
                   <List listStyle="disc" density="balanced" edge="flush">
-                    {role.bullets.map((bullet, idx) => {
+                    {renderedBullets.map((bullet) => {
                       const isMatch = activeSkill
                         ? bullet.keywords.includes(activeSkill.key.toLowerCase())
                         : false;
@@ -161,35 +205,32 @@ export function ExperiencePage({
 
                       return (
                         <ListItem
-                          key={idx}
+                          key={bullet.id}
                           align="first-line"
                           label={
-                            <HStack
-                              gap={2}
-                              wrap="wrap"
-                              vAlign="center"
-                              style={{ opacity: isDimmed ? 0.42 : 1 }}
-                            >
-                              {isMatch && <Badge label="Match" variant="info" />}
-                              <Text
-                                type="body"
-                                color={isMatch ? 'primary' : 'primary'}
-                                weight={isMatch ? 'medium' : 'normal'}
-                              >
-                                {bullet.text}
-                              </Text>
-                            </HStack>
-                          }
-                          endContent={
-                            bullet.systemId ? (
-                              <Button
-                                label="Play flow"
-                                variant="ghost"
-                                size="sm"
-                                icon={<Icon icon={Play} size="sm" />}
-                                onClick={() => onOpenSystem(bullet.systemId!)}
-                              />
-                            ) : undefined
+                            <VStack gap={1.5} width="100%">
+                              <HStack gap={2} wrap="wrap" vAlign="center">
+                                {isMatch && <Badge label="Match" variant="info" />}
+                                <Text
+                                  type="body"
+                                  color={isDimmed ? 'secondary' : 'primary'}
+                                  weight={isMatch ? 'medium' : 'normal'}
+                                >
+                                  {bullet.text}
+                                </Text>
+                              </HStack>
+                              {bullet.systemId && (
+                                <HStack>
+                                  <Button
+                                    label="Play architecture flow"
+                                    variant="ghost"
+                                    size="sm"
+                                    icon={<Icon icon={Play} size="sm" />}
+                                    onClick={() => onOpenSystem(bullet.systemId!)}
+                                  />
+                                </HStack>
+                              )}
+                            </VStack>
                           }
                         />
                       );
@@ -241,7 +282,7 @@ export function ExperiencePage({
                         <Text type="body" color="secondary">
                           {item.org}
                         </Text>
-                        <Text type="supporting" color="placeholder">
+                        <Text type="supporting" color="secondary" hasTabularNumbers>
                           {item.meta}
                         </Text>
                       </VStack>
@@ -271,7 +312,7 @@ export function ExperiencePage({
                         <Text type="body" color="secondary">
                           {item.org}
                         </Text>
-                        <Text type="supporting" color="placeholder">
+                        <Text type="supporting" color="secondary" hasTabularNumbers>
                           {item.meta}
                         </Text>
                       </VStack>
@@ -290,7 +331,7 @@ export function ExperiencePage({
           <VStack gap={0.5}>
             <Heading level={3}>Get in Touch or Copy Quick Summary</Heading>
             <Text type="body" color="secondary">
-              Direct email, LinkedIn, GitHub, and a shareable 5-line snapshot.
+              Direct email, LinkedIn, GitHub, and a shareable recruiter snapshot.
             </Text>
           </VStack>
           <Button

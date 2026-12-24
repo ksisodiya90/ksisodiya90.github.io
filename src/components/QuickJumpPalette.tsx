@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { CommandPalette } from '@astryxdesign/core/CommandPalette';
 import { HStack } from '@astryxdesign/core/HStack';
-import { Kbd } from '@astryxdesign/core/Kbd';
 import { Text } from '@astryxdesign/core/Text';
 import { createStaticSource } from '@astryxdesign/core/Typeahead';
 import type { ThemeSlug } from '../astryx-themes';
@@ -12,7 +11,6 @@ interface PaletteAction {
   label: string;
   auxiliaryData: {
     group: string;
-    shortcut?: string;
     hint?: string;
   };
 }
@@ -49,17 +47,17 @@ export function QuickJumpPalette({
       {
         id: 'nav:overview',
         label: 'Go to Overview (Hero, Skills & Projects)',
-        auxiliaryData: { group: 'Navigation', shortcut: '1' },
+        auxiliaryData: { group: 'Navigation', hint: 'Page' },
       },
       {
         id: 'nav:experience',
         label: 'Go to Experience & Background',
-        auxiliaryData: { group: 'Navigation', shortcut: '2' },
+        auxiliaryData: { group: 'Navigation', hint: 'Page' },
       },
       {
         id: 'nav:contact',
         label: 'Go to Contact & Quick Summary',
-        auxiliaryData: { group: 'Navigation', shortcut: '3' },
+        auxiliaryData: { group: 'Navigation', hint: 'Page' },
       },
       {
         id: 'nav:skills',
@@ -73,13 +71,13 @@ export function QuickJumpPalette({
       },
       {
         id: 'sys:graphql-platform',
-        label: 'Play Serverless Go GraphQL Services Flow',
-        auxiliaryData: { group: 'Architecture Walkthroughs', hint: 'Go + AppSync' },
+        label: 'Play Serverless Go GraphQL Platform Flow',
+        auxiliaryData: { group: 'Architecture Walkthroughs', hint: 'Go · AppSync · CDK' },
       },
       {
         id: 'sys:telemetry-pipeline',
-        label: 'Play Water-Level Telemetry Pipeline Flow',
-        auxiliaryData: { group: 'Architecture Walkthroughs', hint: 'MQTT Stream' },
+        label: 'Play Port of Rotterdam Telemetry Pipeline Flow',
+        auxiliaryData: { group: 'Architecture Walkthroughs', hint: 'Go · MQTT' },
       },
       {
         id: 'sys:test-harness',
@@ -88,18 +86,8 @@ export function QuickJumpPalette({
       },
       {
         id: 'sys:maritime-alert-map',
-        label: 'Play Maritime Alert Map MVP Flow',
-        auxiliaryData: { group: 'Architecture Walkthroughs', hint: 'React + Maps' },
-      },
-      {
-        id: 'act:terminal',
-        label: 'Open Interactive Developer Terminal',
-        auxiliaryData: { group: 'Quick Actions', shortcut: '`' },
-      },
-      {
-        id: 'act:theme-studio',
-        label: 'Open Astryx Theme Studio (7 Themes)',
-        auxiliaryData: { group: 'Quick Actions', shortcut: 'T' },
+        label: 'Play GMDE Maritime Alert Map MVP Flow',
+        auxiliaryData: { group: 'Architecture Walkthroughs', hint: 'React · Maps' },
       },
       {
         id: 'act:download-pdf',
@@ -108,7 +96,7 @@ export function QuickJumpPalette({
       },
       {
         id: 'act:copy-summary',
-        label: 'Copy Quick Summary (5-Line Snapshot)',
+        label: 'Copy Recruiter Snapshot',
         auxiliaryData: { group: 'Quick Actions', hint: 'Clipboard' },
       },
       {
@@ -118,13 +106,23 @@ export function QuickJumpPalette({
       },
       {
         id: 'act:print',
-        label: 'Print Resume Page',
+        label: 'Print Complete Resume',
         auxiliaryData: { group: 'Quick Actions', hint: 'Print' },
+      },
+      {
+        id: 'act:theme-studio',
+        label: 'Open Appearance Settings (Neutral & Stone)',
+        auxiliaryData: { group: 'Quick Actions', hint: 'Theme' },
+      },
+      {
+        id: 'act:terminal',
+        label: 'Open Interactive Developer Terminal',
+        auxiliaryData: { group: 'Quick Actions', hint: 'CLI' },
       },
       ...ASTRYX_THEME_CATALOG.map((t) => ({
         id: `theme:${t.slug}`,
-        label: `Switch Theme: ${t.name}`,
-        auxiliaryData: { group: 'Astryx Themes', hint: t.typography },
+        label: `Switch Surface Theme: ${t.name}`,
+        auxiliaryData: { group: 'Themes', hint: t.typography },
       })),
     ],
     [],
@@ -162,9 +160,7 @@ export function QuickJumpPalette({
           <Text type="body" color="primary">
             {item.label}
           </Text>
-          {item.auxiliaryData.shortcut ? (
-            <Kbd keys={item.auxiliaryData.shortcut} />
-          ) : item.auxiliaryData.hint ? (
+          {item.auxiliaryData.hint ? (
             <Text type="supporting" color="secondary">
               {item.auxiliaryData.hint}
             </Text>

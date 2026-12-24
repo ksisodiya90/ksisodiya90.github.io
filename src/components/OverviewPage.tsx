@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Badge } from '@astryxdesign/core/Badge';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
@@ -11,18 +10,19 @@ import { Icon } from '@astryxdesign/core/Icon';
 import { Link } from '@astryxdesign/core/Link';
 import { List, ListItem } from '@astryxdesign/core/List';
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
-import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Text } from '@astryxdesign/core/Text';
 import { Token } from '@astryxdesign/core/Token';
 import { VStack } from '@astryxdesign/core/VStack';
-import { ArrowRight, Download, Play } from 'lucide-react';
+import { ArrowRight, Check, Download, Filter, Play } from 'lucide-react';
 import {
   CASE_STUDY,
   PROFILE,
+  ROLES,
   SKILL_CATEGORIES,
   SKILL_GROUPS,
   SYSTEMS,
+  getExperienceYearsLabel,
   type PageRoute,
   type SkillCategory,
   type SystemId,
@@ -34,8 +34,9 @@ interface OverviewPageProps {
   activeSkillKey: string | null;
   onSelectSkill: (key: string, label: string) => void;
   onOpenSystem: (id: SystemId) => void;
-  onNavigate: (route: PageRoute) => void;
+  onNavigate: (route: PageRoute, sectionAnchor?: string) => void;
   onCopyEmail: () => void;
+  onDownloadResume: () => void;
 }
 
 export function OverviewPage({
@@ -45,40 +46,49 @@ export function OverviewPage({
   onOpenSystem,
   onNavigate,
   onCopyEmail,
+  onDownloadResume,
 }: OverviewPageProps) {
   const [skillCategory, setSkillCategory] = useState<SkillCategory>('all');
   const trelleborgTenure = formatTenure('2025-06');
+  const experienceYears = getExperienceYearsLabel();
 
   const visibleSkillGroups =
     skillCategory === 'all'
       ? SKILL_GROUPS
       : SKILL_GROUPS.filter((g) => g.id === skillCategory);
 
+  const visibleSkillCount = visibleSkillGroups.reduce(
+    (sum, g) => sum + g.skills.length,
+    0,
+  );
+
   return (
     <VStack gap={8} width="100%">
       {/* Hero Section */}
       <VStack gap={5}>
         <VStack gap={3}>
-          <HStack gap={2} vAlign="center">
-            <StatusDot variant="success" label="Open to new roles" isPulsing />
-            <Text type="supporting" color="secondary" weight="medium">
-              {PROFILE.location} · {PROFILE.experienceYears} · {PROFILE.specialty}
-            </Text>
-          </HStack>
+          <Text type="supporting" color="secondary" weight="semibold">
+            {PROFILE.location} · {experienceYears} · {PROFILE.specialty}
+          </Text>
 
-          <Heading level={1} type="display-1" id="hero-heading">
+          <Heading level={1} type="display-1" id="hero-heading" tabIndex={-1}>
             {PROFILE.name}
           </Heading>
 
-          <Text type="large" color="secondary" weight="medium" as="p">
-            {PROFILE.role}
-          </Text>
+          <VStack gap={1}>
+            <Text type="large" color="primary" weight="semibold" as="p">
+              {PROFILE.role}
+            </Text>
+            <Text type="supporting" color="secondary" weight="medium" as="p">
+              {PROFILE.targetLine}
+            </Text>
+          </VStack>
 
           <Text
             type="body"
             color="secondary"
             as="p"
-            style={{ maxWidth: '68ch', lineHeight: 1.6 }}
+            data-summary-measure=""
           >
             {PROFILE.summary}
           </Text>
@@ -86,18 +96,24 @@ export function OverviewPage({
 
         <HStack gap={2} wrap="wrap" vAlign="center">
           <Button
-            label="Contact & Summary"
-            variant="primary"
-            size="lg"
-            endContent={<Icon icon={ArrowRight} size="sm" />}
-            onClick={() => onNavigate('contact')}
-          />
-          <Button
             label="Download Resume"
-            variant="secondary"
+            variant="primary"
             size="lg"
             icon={<Icon icon={Download} size="sm" />}
             href={PROFILE.resumePdfPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              e.preventDefault();
+              onDownloadResume();
+            }}
+          />
+          <Button
+            label="Contact & Summary"
+            variant="secondary"
+            size="lg"
+            endContent={<Icon icon={ArrowRight} size="sm" />}
+            onClick={() => onNavigate('contact')}
           />
           <Button
             label="LinkedIn"
@@ -137,21 +153,21 @@ export function OverviewPage({
               <MetadataListItem label="Core Stack">
                 <VStack gap={0.5}>
                   <Text type="label" weight="semibold">
-                    Go · AWS Serverless · GraphQL
+                    Go · AWS Serverless · CDK (Go)
                   </Text>
                   <Text type="supporting" color="secondary">
-                    AppSync, Lambda, DynamoDB, Cognito, MQTT, React/TS, GitLab CI/CD; previously Java on AWS EKS
+                    AppSync GraphQL, Lambda, DynamoDB, Cognito, CloudFormation, MQTT, React/TS; previously Java on AWS EKS
                   </Text>
                 </VStack>
               </MetadataListItem>
 
-              <MetadataListItem label="Collaboration">
+              <MetadataListItem label="Work & Timezone">
                 <VStack gap={0.5}>
                   <Text type="label" weight="semibold">
-                    Global Product Engineering
+                    Remote / Hybrid · India ↔ EU
                   </Text>
                   <Text type="supporting" color="secondary">
-                    India ↔ Denmark cross-timezone delivery across dev, test, and production
+                    Daily cross-timezone delivery with Denmark product team · 60 days notice
                   </Text>
                 </VStack>
               </MetadataListItem>
@@ -160,15 +176,22 @@ export function OverviewPage({
             <Divider />
 
             <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
-              <HStack gap={2} vAlign="center" wrap="wrap">
-                <StatusDot variant="success" label="Available for opportunities" />
-                <Text type="label" weight="medium">
-                  {PROFILE.availability}
-                </Text>
-                <Badge label={istTime} variant="neutral" icon={<Icon icon="clock" size="xsm" />} />
+              <HStack gap={3} vAlign="center" wrap="wrap">
+                <HStack gap={2} vAlign="center" wrap="nowrap">
+                  <StatusDot variant="success" label="Open to new roles" />
+                  <Text type="label" weight="medium">
+                    {PROFILE.availability}
+                  </Text>
+                </HStack>
+                <HStack gap={1} vAlign="center" wrap="nowrap">
+                  <Icon icon="clock" size="xsm" color="secondary" />
+                  <Text type="supporting" color="secondary" hasTabularNumbers>
+                    {istTime}
+                  </Text>
+                </HStack>
               </HStack>
 
-              <HStack gap={2} vAlign="center">
+              <HStack gap={2} vAlign="center" wrap="wrap">
                 <Link href={`mailto:${PROFILE.email}`} weight="medium">
                   {PROFILE.email}
                 </Link>
@@ -181,6 +204,51 @@ export function OverviewPage({
                 />
               </HStack>
             </HStack>
+          </VStack>
+        </Card>
+
+        {/* Compact Career Snapshot */}
+        <Card padding={4}>
+          <VStack gap={3}>
+            <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
+              <Text type="supporting" color="secondary" weight="semibold">
+                CAREER SNAPSHOT · {experienceYears.toUpperCase()}
+              </Text>
+              <Button
+                label="Full timeline"
+                variant="ghost"
+                size="sm"
+                endContent={<Icon icon={ArrowRight} size="sm" />}
+                onClick={() => onNavigate('experience')}
+              />
+            </HStack>
+
+            <Divider />
+
+            <List hasDividers density="compact" edge="flush">
+              {ROLES.map((role) => {
+                const duration = role.tenureStart
+                  ? formatTenure(role.tenureStart)
+                  : role.durationLabel;
+                return (
+                  <ListItem
+                    key={role.id}
+                    align="start"
+                    label={
+                      <Text type="label" weight="semibold">
+                        {role.title} · {role.company}
+                      </Text>
+                    }
+                    description={
+                      <Text type="supporting" color="secondary" hasTabularNumbers>
+                        {role.period}
+                        {duration ? ` (${duration})` : ''} · {role.location}
+                      </Text>
+                    }
+                  />
+                );
+              })}
+            </List>
           </VStack>
         </Card>
       </VStack>
@@ -197,22 +265,32 @@ export function OverviewPage({
             <Heading level={2}>Technical Stack</Heading>
           </VStack>
           <Text type="supporting" color="secondary">
-            Filter by category, or select any interactive skill token to trace matching highlights in Experience.
+            Select any skill chip to trace matching highlights in Experience.
           </Text>
         </HStack>
 
-        <HStack isScrollable width="100%">
-          <SegmentedControl
-            label="Filter skills by category"
-            value={skillCategory}
-            onChange={(val) => setSkillCategory(val as SkillCategory)}
-            size="sm"
-          >
-            {SKILL_CATEGORIES.map((cat) => (
-              <SegmentedControlItem key={cat.id} value={cat.id} label={cat.label} />
-            ))}
-          </SegmentedControl>
+        <HStack
+          role="group"
+          aria-label="Filter skills by category"
+          gap={1.5}
+          wrap="wrap"
+        >
+          {SKILL_CATEGORIES.map((cat) => (
+            <Button
+              key={cat.id}
+              label={cat.label}
+              variant={skillCategory === cat.id ? 'primary' : 'secondary'}
+              size="md"
+              aria-pressed={skillCategory === cat.id}
+              onClick={() => setSkillCategory(cat.id)}
+            />
+          ))}
         </HStack>
+
+        <Text as="p" role="status" aria-live="polite" data-sr-only="">
+          Showing {visibleSkillCount} filterable skills across {visibleSkillGroups.length}{' '}
+          {visibleSkillGroups.length === 1 ? 'category' : 'categories'}.
+        </Text>
 
         <Card padding={0}>
           <List hasDividers density="spacious">
@@ -226,35 +304,38 @@ export function OverviewPage({
                       {group.title}
                     </Text>
                     <HStack gap={1.5} wrap="wrap">
-                      {group.skills.map((skill) =>
-                        skill.key ? (
-                          <Token
+                      {group.skills.map((skill) => {
+                        const isSelected = activeSkillKey === skill.key;
+                        return (
+                          <Button
                             key={skill.label}
                             label={skill.label}
                             size="sm"
-                            color={activeSkillKey === skill.key ? 'blue' : 'default'}
-                            onClick={() => onSelectSkill(skill.key!, skill.label)}
+                            variant={isSelected ? 'primary' : 'secondary'}
+                            icon={
+                              <Icon
+                                icon={isSelected ? Check : Filter}
+                                size="xsm"
+                              />
+                            }
+                            aria-pressed={isSelected}
+                            tooltip={`Filter Experience highlights by ${skill.label}`}
+                            onClick={() => onSelectSkill(skill.key, skill.label)}
                           />
-                        ) : (
-                          <Token
-                            key={skill.label}
-                            label={skill.label}
-                            size="sm"
-                            color="gray"
-                          />
-                        ),
-                      )}
+                        );
+                      })}
                     </HStack>
+                    {group.supporting && group.supporting.length > 0 && (
+                      <Text type="supporting" color="secondary">
+                        Also used: {group.supporting.join(' · ')}
+                      </Text>
+                    )}
                   </VStack>
                 }
               />
             ))}
           </List>
         </Card>
-
-        <Text type="supporting" color="secondary">
-          Interactive tokens cross-filter matching Experience bullets; neutral gray tokens list supporting tools used across these roles.
-        </Text>
       </VStack>
 
       <Divider />
@@ -265,19 +346,16 @@ export function OverviewPage({
           <VStack gap={4}>
             <HStack hAlign="between" vAlign="start" wrap="wrap" gap={3}>
               <VStack gap={1.5}>
-                <HStack gap={2} vAlign="center">
-                  <Badge label="Featured Decision" variant="info" />
-                  <Text type="supporting" color="secondary" weight="semibold">
-                    02 / ARCHITECTURE CASE STUDY
-                  </Text>
-                </HStack>
+                <Text type="supporting" color="secondary" weight="semibold">
+                  {CASE_STUDY.kicker}
+                </Text>
                 <Heading level={2}>{CASE_STUDY.title}</Heading>
               </VStack>
 
               <Button
                 label="Play animated flow"
                 variant="secondary"
-                size="sm"
+                size="md"
                 icon={<Icon icon={Play} size="sm" />}
                 onClick={() => onOpenSystem(CASE_STUDY.systemId)}
               />
@@ -321,7 +399,7 @@ export function OverviewPage({
             <Heading level={2}>Selected Systems</Heading>
           </VStack>
           <Text type="supporting" color="secondary">
-            4 production systems — open any card for an interactive step-by-step architecture walkthrough.
+            4 selected systems — open any card for an interactive step-by-step architecture walkthrough.
           </Text>
         </HStack>
 
@@ -339,7 +417,9 @@ export function OverviewPage({
                     <Text type="supporting" color="secondary" weight="semibold">
                       {sys.indexLabel}
                     </Text>
-                    <Badge label={sys.badge} variant={sys.badgeVariant} />
+                    <Text type="supporting" color="secondary" weight="medium">
+                      {sys.stackLabel}
+                    </Text>
                   </HStack>
 
                   <Heading level={3}>{sys.title}</Heading>
@@ -357,7 +437,7 @@ export function OverviewPage({
                         <Token key={tag} label={tag} size="sm" />
                       ))}
                     </HStack>
-                    <HStack gap={1} vAlign="center">
+                    <HStack gap={1} vAlign="center" wrap="nowrap">
                       <Icon icon={Play} size="xsm" color="accent" />
                       <Text type="supporting" color="accent" weight="semibold">
                         Play flow

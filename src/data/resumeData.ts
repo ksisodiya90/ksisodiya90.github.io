@@ -1,4 +1,5 @@
 import type { ThemeSlug } from '../astryx-themes';
+import { formatCareerYears } from '../utils/helpers';
 
 export type PageRoute = 'overview' | 'experience' | 'contact';
 
@@ -21,13 +22,14 @@ export type SystemId =
 
 export interface SkillItem {
   label: string;
-  key?: string;
+  key: string;
 }
 
 export interface SkillGroup {
   id: Exclude<SkillCategory, 'all'>;
   title: string;
   skills: SkillItem[];
+  supporting?: string[];
 }
 
 export interface SystemStep {
@@ -41,8 +43,7 @@ export interface SystemItem {
   id: SystemId;
   indexLabel: string;
   kicker: string;
-  badge: string;
-  badgeVariant: 'info' | 'teal' | 'green' | 'purple';
+  stackLabel: string;
   title: string;
   description: string;
   leftLabel: string;
@@ -55,6 +56,7 @@ export interface SystemItem {
 }
 
 export interface RoleBullet {
+  id: string;
   text: string;
   keywords: string[];
   systemId?: SystemId;
@@ -63,6 +65,7 @@ export interface RoleBullet {
 export interface RoleEntry {
   id: Exclude<RoleFilter, 'all'>;
   company: string;
+  companyContext?: string;
   title: string;
   period: string;
   tenureStart?: string;
@@ -83,33 +86,44 @@ export interface ThemeMeta {
   name: string;
   tagline: string;
   typography: string;
-  darkOnly?: boolean;
+}
+
+export const CAREER_START_YM = '2021-08';
+
+export function getExperienceYearsLabel(): string {
+  const years = formatCareerYears(CAREER_START_YM).replace('years', 'Years');
+  return `${years} Experience`;
 }
 
 export const PROFILE = {
   name: 'Karan Sisodiya',
-  role: 'Software Engineer — Backend & AWS Cloud',
+  role: 'Backend & AWS Cloud Software Engineer',
+  targetLine:
+    'Targeting Senior Backend & Cloud Engineering roles · Remote (India / EU / Global) or Hybrid',
   location: 'Ahmedabad, Gujarat, India',
-  experienceYears: '5 Years Experience',
-  specialty: 'Go & AWS Serverless',
+  specialty: 'Go, AWS Serverless & CDK',
   email: 'ksisodiya90@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/ksisodiya90',
   linkedinHandle: 'linkedin.com/in/ksisodiya90',
   githubUrl: 'https://github.com/ksisodiya90',
   githubHandle: 'github.com/ksisodiya90',
-  sourceUrl: 'https://github.com/ksisodiya90/ksisodiya90.github.io',
-  resumePdfPath: './assets/Resume_Karan_Sisodiya.pdf',
+  sourceUrl: 'https://github.com/ksisodiya90/ksisodiya90.github.io/tree/astryx-redesign',
+  resumePdfPath: '/assets/Resume_Karan_Sisodiya.pdf',
   noticePeriod: '60 days',
-  availability: 'Open to new roles · 60 days notice · Ahmedabad',
+  availability: 'Open to Senior Backend & Cloud roles · Remote / Hybrid · 60 days notice',
+  workModes: 'Remote (India / EU / Global overlap) or Hybrid · Ahmedabad, India',
   summary:
-    'Backend and AWS cloud engineer with 5 years of experience shipping AWS serverless systems in Go and containerized Java microservices. I focus on clean GraphQL APIs, pragmatic DynamoDB design, and automated API testing with teams across time zones.',
+    'Backend and AWS cloud engineer shipping multi-region Go serverless APIs, AWS CDK (Go) infrastructure, and containerized Java microservices. Focused on clean GraphQL architecture, pragmatic DynamoDB modeling, and automated CI quality gates with distributed India–EU product teams.',
 } as const;
 
-export const QUICK_SUMMARY = `Karan Sisodiya — Software Engineer (Backend & AWS Cloud)
-Experience: 5 years (Cloud Developer at Trelleborg Marine Systems · previously Software Engineer at TCS; MCA, MSU Baroda)
-Core Stack: Go, AWS Lambda, AppSync GraphQL, DynamoDB, Cognito, MQTT, Java/Spring Boot, AWS EKS, React/TS
-Availability: Open to new roles · 60 days notice · Ahmedabad, India
+export function buildQuickSummary(): string {
+  const years = formatCareerYears(CAREER_START_YM);
+  return `Karan Sisodiya — Backend & AWS Cloud Software Engineer (${years})
+Target Roles: Senior Backend & Cloud Engineering · Remote (India/EU/Global) or Hybrid · 60 days notice
+Experience: Cloud Developer at Trelleborg Marine Systems (Jun 2025–Present) · Software Engineer at TCS (Aug 2021–May 2025) · MCA, MSU Baroda
+Core Stack: Go, AWS Lambda, AppSync GraphQL, DynamoDB, Cognito, AWS CDK (Go), CloudFormation, MQTT, Java/Spring Boot, AWS EKS, React/TS
 Links: https://ksisodiya90.github.io/ | https://www.linkedin.com/in/ksisodiya90 | https://github.com/ksisodiya90 | ksisodiya90@gmail.com`;
+}
 
 export const SKILL_CATEGORIES: { id: SkillCategory; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -129,26 +143,24 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { label: 'Go', key: 'go' },
       { label: 'GraphQL', key: 'graphql' },
       { label: 'AWS AppSync', key: 'aws-appsync' },
-      { label: 'AWS SDK for Go v2' },
       { label: 'Java', key: 'java' },
       { label: 'Spring Boot', key: 'spring-boot' },
       { label: 'Apache Camel', key: 'apache-camel' },
     ],
+    supporting: ['AWS SDK for Go v2', 'RESTful & SOAP APIs'],
   },
   {
     id: 'aws',
-    title: 'AWS Cloud',
+    title: 'AWS Cloud & IaC',
     skills: [
-      { label: 'Lambda', key: 'lambda' },
-      { label: 'Cognito', key: 'cognito' },
-      { label: 'S3' },
-      { label: 'CloudFront' },
-      { label: 'Route 53' },
-      { label: 'ACM' },
-      { label: 'Secrets Manager' },
-      { label: 'IAM' },
-      { label: 'EKS', key: 'eks' },
+      { label: 'AWS Lambda', key: 'lambda' },
+      { label: 'AWS CDK (Go)', key: 'aws-cdk' },
+      { label: 'CloudFormation', key: 'cloudformation' },
+      { label: 'Amazon Cognito', key: 'cognito' },
+      { label: 'CloudFront / Route 53 / ACM', key: 'dns-cdn' },
+      { label: 'Amazon EKS', key: 'eks' },
     ],
+    supporting: ['S3', 'Secrets Manager', 'IAM'],
   },
   {
     id: 'frontend',
@@ -156,43 +168,36 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       { label: 'React', key: 'react' },
       { label: 'TypeScript', key: 'typescript' },
-      { label: 'Vite' },
       { label: 'Material UI', key: 'material-ui' },
-      { label: 'Apollo Client' },
-      { label: 'GraphQL Code Generator' },
-      { label: 'React Hook Form' },
-      { label: 'Zod' },
     ],
+    supporting: ['Vite', 'Apollo Client', 'GraphQL Code Generator', 'React Hook Form', 'Zod'],
   },
   {
     id: 'testing',
-    title: 'Testing, DevOps & CI/CD',
+    title: 'Testing, Containers & CI/CD',
     skills: [
-      { label: 'Go Testing' },
-      { label: 'Testify' },
+      { label: 'Go Testing & Testify', key: 'go-testing' },
       { label: 'GitLab CI/CD', key: 'gitlab-ci' },
       { label: 'Azure DevOps', key: 'azure-devops' },
-      { label: 'SonarQube', key: 'sonarqube' },
-      { label: 'Postman / Bruno' },
-      { label: 'Docker' },
-      { label: 'Kubernetes' },
-      { label: 'Git & Make' },
+      { label: 'Docker & Kubernetes', key: 'containers' },
+      { label: 'SonarQube / DevSecOps', key: 'sonarqube' },
     ],
+    supporting: ['Checkmarx', 'AquaScan', 'Postman / Bruno', 'Git & Make'],
   },
   {
     id: 'data',
     title: 'Databases & Integration',
     skills: [
       { label: 'DynamoDB (NoSQL)', key: 'dynamodb' },
-      { label: 'MySQL' },
-      { label: 'MS SQL Server', key: 'ms-sql-server' },
       { label: 'MQTT (Mosquitto)', key: 'mqtt' },
-      { label: 'External RESTful APIs', key: 'external-rest-apis' },
+      { label: 'External REST APIs', key: 'external-rest-apis' },
+      { label: 'MS SQL Server', key: 'ms-sql-server' },
     ],
+    supporting: ['MySQL'],
   },
   {
     id: 'ai',
-    title: 'AI-Assisted Development',
+    title: 'AI-Assisted Delivery',
     skills: [
       { label: 'Claude Code', key: 'claude-code' },
       { label: 'ChatGPT / Codex', key: 'chatgpt-codex' },
@@ -201,23 +206,23 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export const CASE_STUDY = {
-  kicker: '02 / Featured Engineering Decision',
-  title: 'Username search without a new DynamoDB index or migration',
+  kicker: '02 / ARCHITECTURE CASE STUDY',
+  title: 'Username lookup without adding a DynamoDB GSI or data migration',
   systemId: 'graphql-platform' as SystemId,
   steps: [
     {
       label: '01 · The Problem',
-      text: 'The new license admin service needed fast account search by both email and username across a global user table.',
+      text: 'The license admin service required exact account lookup by both email and username across a multi-region global user table—without complicating write paths or blocking releases.',
       isOutcome: false,
     },
     {
-      label: '02 · The Obvious Fix',
-      text: 'Add a new DynamoDB Global Secondary Index on username, backfill existing records, and maintain an extra index going forward.',
+      label: '02 · Trade-off Considered',
+      text: 'Adding a DynamoDB Global Secondary Index on username introduces extra storage cost, write amplification on every user update, an online backfill migration, and dual-source drift risk across dev, test, and prod.',
       isOutcome: false,
     },
     {
-      label: '03 · Simpler Solution',
-      text: 'Reused Amazon Cognito’s existing username lookup directly—shipping username search with zero new index and zero migration.',
+      label: '03 · Decision & Scope Boundary',
+      text: 'Reused Amazon Cognito’s existing username lookup directly—shipping exact-match admin search with zero new GSI and zero migration, appropriate for low-QPS internal admin traffic within Cognito rate limits.',
       isOutcome: true,
     },
   ],
@@ -226,151 +231,147 @@ export const CASE_STUDY = {
 export const SYSTEMS: SystemItem[] = [
   {
     id: 'graphql-platform',
-    indexLabel: '01 · BACKEND & AUTH',
-    kicker: 'PROJECT 1 OF 4 · GO + AWS APPSYNC',
-    badge: 'Go + AppSync',
-    badgeVariant: 'info',
-    title: 'Serverless Go GraphQL Services',
+    indexLabel: '01 · BACKEND & IAC',
+    kicker: 'SYSTEM 1 OF 4 · GO + APPSYNC + AWS CDK',
+    stackLabel: 'Go · AppSync · CDK',
+    title: 'Multi-Region Serverless Go GraphQL Platform',
     description:
-      'Spatial geometry workflows (point, line, polygon, circle), versioned CRUD & SPX/XML export, subscription lifecycle, licensing feature config, and license admin account services.',
-    leftLabel: 'Services Built',
+      'Go Lambda resolvers behind AWS AppSync for maritime Routes (versioning, pagination, SPX/XML export), Berths, Ports, Tugs, Flowlists, subscriptions, and licensing—provisioned with AWS CDK (Go).',
+    leftLabel: 'Services & Domain Modules',
     leftText:
-      'Go resolvers on AWS Lambda behind AppSync for spatial geometry shapes (point, line, polygon, circle), versioned CRUD & SPX/XML export, subscription lifecycle (subscribe, unsubscribe, status, subscriber lists), external water-level data, optional feature config in licensing, and license admin accounts (creation, email/username search, invitation emails).',
-    rightLabel: 'DynamoDB & Cognito Design',
+      'Built Go resolvers on AWS Lambda behind AppSync covering spatial geometry workflows (point, line, polygon, circle), maritime Routes (CRUD, versioning, pagination, SPX/XML export), Annotations, Newsletter, Berths, Ports, Tugs, Pilot Boarding Places, Flowlists, subscriptions, and license admin accounts.',
+    rightLabel: 'DynamoDB, Cognito & CDK Architecture',
     rightText:
-      'Runs on a multi-region AWS platform (5 data regions with a global user table) across dev, test, and production. For username search, reused Cognito’s existing username lookup instead of adding a new DynamoDB GSI—avoiding both an extra index and a migration. Proposed a key account manager index modeled on the existing email index.',
-    cardTags: ['Go', 'AppSync', 'DynamoDB', 'Cognito'],
-    tags: ['Go', 'AWS AppSync', 'AWS Lambda', 'DynamoDB', 'Amazon Cognito'],
+      'Defined global (shared auth, frontend) and regional (APIs, data) stacks in AWS CDK (Go) across 5 data regions (dev, test, prod), diagnosing CloudFormation, Route 53/ACM, and CloudFront deployments. Modeled DynamoDB keys, GSIs, and conditional writes; reused Cognito username lookup to avoid a redundant GSI and migration.',
+    cardTags: ['Go', 'AppSync', 'DynamoDB', 'AWS CDK'],
+    tags: ['Go', 'AWS AppSync', 'AWS Lambda', 'DynamoDB', 'Amazon Cognito', 'AWS CDK (Go)'],
     steps: [
       {
         label: '1. Auth & Lookup',
         nodes: ['n1'],
         edges: ['e1'],
-        text: 'Amazon Cognito handles OTP login, token refresh, and direct username lookup—eliminating a redundant DynamoDB GSI and migration.',
+        text: 'Amazon Cognito handles OTP login, token refresh, and exact username lookup—avoiding a redundant DynamoDB GSI and backfill migration.',
       },
       {
         label: '2. GraphQL API',
         nodes: ['n1', 'n2', 'n3'],
         edges: ['e1', 'e2'],
-        text: 'AWS AppSync dispatches authorized GraphQL queries and mutations, resolving account context against the global user table.',
+        text: 'AWS AppSync enforces authorization rules and dispatches queries and mutations against the global user table and regional resolvers.',
       },
       {
         label: '3. Go Resolvers',
         nodes: ['n3', 'n4'],
         edges: ['e3'],
-        text: 'Go services on AWS Lambda execute business rules using clean repository and dependency-injection patterns.',
+        text: 'Go services on AWS Lambda execute marine domain logic with clean repository, dependency-injection, and unit-test patterns.',
       },
       {
-        label: '4. DynamoDB Store',
+        label: '4. DynamoDB & CDK',
         nodes: ['n4', 'n5'],
         edges: ['e4'],
-        text: 'Regional DynamoDB tables and the global user table persist domain records with targeted indexes (email GSI and proposed manager index).',
+        text: 'AWS CDK (Go) provisions global and regional stacks; DynamoDB persists records with partition/sort keys, GSIs, and conditional writes.',
       },
     ],
   },
   {
     id: 'telemetry-pipeline',
     indexLabel: '02 · TELEMETRY',
-    kicker: 'PROJECT 2 OF 4 · TELEMETRY',
-    badge: 'MQTT Stream',
-    badgeVariant: 'teal',
-    title: 'Water-Level Telemetry Pipeline',
+    kicker: 'SYSTEM 2 OF 4 · HYDRO-METEO STREAM',
+    stackLabel: 'Go · Lambda · MQTT',
+    title: 'Port of Rotterdam Telemetry Pipeline',
     description:
-      'Go AWS Lambda fetching external maritime water-level observations, normalizing values from centimeters to meters, and publishing live data over MQTT.',
-    leftLabel: 'External Data Ingestion',
+      'Go AWS Lambda ingesting external Port of Rotterdam hydro-meteo observations (wind, tide, current, water level), validating and standardizing payloads, and publishing live updates over Mosquitto MQTT.',
+    leftLabel: 'External REST Ingestion',
     leftText:
-      'Integrated external maritime observation and water-level REST APIs (wind, tide, current, and water-level readings) into the marine cloud platform.',
-    rightLabel: 'Normalization & Delivery',
+      'Integrated the external Port of Rotterdam hydro-meteo REST APIs (wind, tide, current, and water-level observations) into the marine cloud platform.',
+    rightLabel: 'Validation & MQTT Delivery',
     rightText:
-      'Built a Go AWS Lambda that fetches incoming observations, converts water-level values from centimeters to meters, and publishes live updates downstream over MQTT (Mosquitto).',
+      'Built a Go AWS Lambda that fetches observations, validates and standardizes metric units (e.g., cm to m for water-level readings), and publishes real-time updates downstream over Mosquitto MQTT.',
     cardTags: ['Go', 'AWS Lambda', 'MQTT', 'REST APIs'],
-    tags: ['Go', 'AWS Lambda', 'MQTT (Mosquitto)', 'External RESTful APIs'],
+    tags: ['Go', 'AWS Lambda', 'MQTT (Mosquitto)', 'External REST APIs'],
     steps: [
       {
         label: '1. Ingest API',
         nodes: ['n1', 'n2'],
         edges: ['e1'],
-        text: 'Go AWS Lambda polls external maritime observation REST endpoints for wind, tide, current, and water-level readings.',
+        text: 'Go AWS Lambda polls Port of Rotterdam hydro-meteo REST endpoints for wind, tide, current, and water-level observations.',
       },
       {
-        label: '2. Convert cm → m',
+        label: '2. Validate & Normalize',
         nodes: ['n2'],
         edges: [],
-        text: 'Incoming payloads are validated and normalized, converting raw water-level readings from centimeters to meters.',
+        text: 'Incoming payloads are validated, mapped to the internal schema, and standardized into consistent metric units.',
       },
       {
         label: '3. Publish MQTT',
         nodes: ['n2', 'n3'],
         edges: ['e2'],
-        text: 'Normalized telemetry messages are published to the Mosquitto MQTT broker.',
+        text: 'Standardized telemetry payloads are published to the Mosquitto MQTT broker for real-time fan-out.',
       },
       {
         label: '4. Live Product',
         nodes: ['n3', 'n4'],
         edges: ['e3'],
-        text: 'Downstream cloud services consume live standardized telemetry for maritime operations.',
+        text: 'Downstream marine cloud services consume live standardized telemetry for operational workflows.',
       },
     ],
   },
   {
     id: 'test-harness',
     indexLabel: '03 · QUALITY & CI',
-    kicker: 'PROJECT 3 OF 4 · QUALITY & CI',
-    badge: '~2 min Parallel CI',
-    badgeVariant: 'green',
+    kicker: 'SYSTEM 3 OF 4 · API INTEGRATION CI',
+    stackLabel: '~2 min Parallel CI',
     title: 'GraphQL API Integration Test Harness',
     description:
-      'Automated service and cross-user flow suite checking 13 deployed GraphQL schemas and permissions across 3 roles on every merge request.',
+      'Reusable automated service and cross-user flow framework exercising 13 deployed GraphQL schemas and 3 roles on every GitLab MR—running in parallel (~2 min) with an HTML report.',
     leftLabel: 'Schema & Access Verification',
     leftText:
-      'Automated service tests and cross-user flow tests checking 13 GraphQL schemas directly against the deployed API. Verifies Cognito authentication, role permissions across 3 roles, tenant isolation, and resource sharing.',
-    rightLabel: 'CI Automation',
+      'Co-developed a reusable integration test framework (started with Newsletter as proof of concept and expanded across 13 GraphQL schemas) verifying Cognito auth, role-based access across 3 roles, tenant isolation, and resource sharing against the deployed API.',
+    rightLabel: 'OIDC CI Gate',
     rightText:
-      'Runs automatically on every GitLab merge request using OIDC authentication to AWS and outputs an HTML report. Parallel execution runs the suite in about 2 minutes.',
+      'Wired into GitLab CI on every merge request using passwordless AWS OIDC authentication. Parallel execution completes in about 2 minutes and attaches a structured HTML report directly to the MR.',
     cardTags: ['GraphQL', '13 Schemas', '3 Roles', 'GitLab CI'],
-    tags: ['GraphQL', '13 Schemas', '3 Roles', 'GitLab CI', 'HTML Report'],
+    tags: ['GraphQL', '13 Schemas', '3 Roles', 'GitLab CI', 'AWS OIDC', 'HTML Report'],
     steps: [
       {
         label: '1. MR Trigger',
         nodes: ['n1', 'n2'],
         edges: ['e1'],
-        text: 'Every GitLab merge request authenticates to AWS via OIDC and triggers the automated test harness.',
+        text: 'Every GitLab merge request authenticates to AWS via OIDC and triggers the reusable integration test harness.',
       },
       {
         label: '2. Parallel Run',
         nodes: ['n2', 'n3'],
         edges: ['e2'],
-        text: 'Service tests and cross-user flow tests execute in parallel—completing the full run in about 2 minutes.',
+        text: 'Service tests and cross-user authorization flows run in parallel, completing in about 2 minutes.',
       },
       {
         label: '3. Verify 13 Schemas',
         nodes: ['n3'],
         edges: [],
-        text: 'Checks 13 GraphQL schemas against the deployed AppSync API, verifying 3 roles, tenant isolation, and resource sharing.',
+        text: 'Exercises 13 deployed AppSync GraphQL schemas across 3 roles, validating tenant isolation and resource sharing.',
       },
       {
         label: '4. HTML Report',
         nodes: ['n3', 'n4'],
         edges: ['e3'],
-        text: 'Generates a structured HTML test report attached directly to the merge request for fast review.',
+        text: 'Publishes a structured HTML test report attached to the merge request as a pre-merge quality gate.',
       },
     ],
   },
   {
     id: 'maritime-alert-map',
     indexLabel: '04 · FRONTEND MVP',
-    kicker: 'PROJECT 4 OF 4 · FRONTEND MVP',
-    badge: 'React + Maps',
-    badgeVariant: 'purple',
-    title: 'Maritime Alert Map MVP',
+    kicker: 'SYSTEM 4 OF 4 · GMDE ALERT MAP',
+    stackLabel: 'React · TS · Maps',
+    title: 'GMDE Maritime Alert Map MVP',
     description:
-      'Interactive React, TypeScript, and Material UI web app plotting maritime alerts on Google Maps with geographic filtering and alert creation.',
+      'Interactive React, TypeScript, and Material UI web app for Global Maritime Data Exchange (GMDE), plotting maritime alerts on Google Maps with geographic boundary filtering and alert creation.',
     leftLabel: 'Interactive Map Workflows',
     leftText:
-      'Built an MVP web app displaying maritime alerts on Google Maps with geographic boundary filtering and structured alert creation.',
+      'Built an MVP web application for Global Maritime Data Exchange (GMDE) rendering maritime alerts on Google Maps with geographic boundary filtering and structured alert creation.',
     rightLabel: 'Frontend Stack & Delivery',
     rightText:
-      'Developed with React, TypeScript, and Material UI and shipped continuously via automated GitLab Pages deployments.',
+      'Engineered in React, TypeScript, and Material UI with automated static builds published via GitLab Pages.',
     cardTags: ['React', 'TypeScript', 'MUI', 'Google Maps'],
     tags: ['React', 'TypeScript', 'Material UI', 'Google Maps', 'GitLab Pages'],
     steps: [
@@ -378,19 +379,19 @@ export const SYSTEMS: SystemItem[] = [
         label: '1. CI Deploy',
         nodes: ['n1', 'n2'],
         edges: ['e1'],
-        text: 'GitLab CI builds and publishes the static React/TypeScript bundle directly to GitLab Pages.',
+        text: 'GitLab CI builds and publishes the typed React/TypeScript bundle directly to GitLab Pages.',
       },
       {
         label: '2. Typed UI',
         nodes: ['n2'],
         edges: [],
-        text: 'React, TypeScript, and Material UI drive structured alert creation forms and map controls.',
+        text: 'React, TypeScript, and Material UI power structured alert creation forms and map controls.',
       },
       {
         label: '3. Geo Filtering',
         nodes: ['n2', 'n3'],
         edges: ['e2'],
-        text: 'Google Maps renders live maritime alerts with interactive geographic boundary filtering.',
+        text: 'Google Maps renders maritime alerts with interactive geographic boundary filtering.',
       },
     ],
   },
@@ -400,50 +401,60 @@ export const ROLES: RoleEntry[] = [
   {
     id: 'trelleborg',
     company: 'Trelleborg Marine Systems India',
+    companyContext: 'Marine cloud software for port & vessel operations · India ↔ Denmark product team',
     title: 'Cloud Developer',
     period: 'Jun 2025 — Present',
     tenureStart: '2025-06',
-    location: 'India · Denmark Product Team',
+    location: 'Ahmedabad · Denmark Product Team',
     bullets: [
       {
-        text: 'Built Go GraphQL services on AWS Lambda and AppSync for spatial geometry, subscriptions, licensing config, and admin account workflows.',
-        keywords: ['go', 'lambda', 'aws-appsync', 'graphql'],
+        id: 'tbg-graphql',
+        text: 'Build Go services on AWS Lambda behind AppSync GraphQL APIs covering maritime Routes (CRUD, versioning, pagination, SPX/XML export), Annotations, Newsletter, Berths, Ports, Tugs, Pilot Boarding Places, Flowlists, subscriptions, and licensing.',
+        keywords: ['go', 'lambda', 'aws-appsync', 'graphql', 'go-testing'],
         systemId: 'graphql-platform',
       },
       {
-        text: 'Implemented Cognito OTP login and token refresh; avoided a new DynamoDB GSI for username search by reusing Cognito lookup (no migration).',
-        keywords: ['cognito', 'dynamodb'],
+        id: 'tbg-auth-ddb',
+        text: 'Implement Cognito OTP login, token refresh, and authorization rules; model DynamoDB tables (partition/sort keys, GSIs, conditional writes) with repository and DI patterns, reusing Cognito username lookup to avoid a new GSI and migration.',
+        keywords: ['cognito', 'dynamodb', 'go', 'go-testing'],
       },
       {
-        text: 'Proposed a dedicated DynamoDB GSI for key account manager lookups, modeled on the existing email index pattern.',
-        keywords: ['dynamodb'],
+        id: 'tbg-cdk',
+        text: 'Define infrastructure as code with AWS CDK (Go) across global (shared auth, frontend) and regional (APIs, data) stacks; diagnose and resolve CloudFormation, AWS Certificate Manager (ACM), Route 53 DNS, and CloudFront deployment issues.',
+        keywords: ['aws-cdk', 'cloudformation', 'dns-cdn', 'go'],
       },
       {
-        text: 'Built a Go Lambda ingesting external water-level data, converting centimeters to meters, and publishing live updates over MQTT.',
+        id: 'tbg-mqtt',
+        text: 'Integrate the Port of Rotterdam hydro-meteo observations API (wind, tide, current, water level) via a Go AWS Lambda that validates, standardizes units, and publishes live updates over Mosquitto MQTT.',
         keywords: ['go', 'lambda', 'mqtt', 'external-rest-apis'],
         systemId: 'telemetry-pipeline',
       },
       {
-        text: 'Co-built a parallel GitLab CI test harness checking 13 deployed GraphQL schemas and 3 roles; runs in about 2 minutes with an HTML report.',
-        keywords: ['graphql', 'gitlab-ci'],
+        id: 'tbg-harness',
+        text: 'Co-build a reusable parallel GitLab CI integration test harness (started with Newsletter as proof of concept, now covering 13 deployed GraphQL schemas and 3 roles) running via AWS OIDC in ~2 minutes with an HTML report.',
+        keywords: ['graphql', 'gitlab-ci', 'go-testing', 'cognito'],
         systemId: 'test-harness',
       },
       {
-        text: 'Built an MVP maritime alert map in React, TypeScript, Material UI, and Google Maps, deployed via GitLab Pages.',
-        keywords: ['react', 'typescript', 'material-ui'],
+        id: 'tbg-gmde',
+        text: 'Build the GMDE (Global Maritime Data Exchange) MVP web app in React, TypeScript, and Material UI plotting maritime alerts on Google Maps with geographic filtering and alert creation, deployed via GitLab Pages.',
+        keywords: ['react', 'typescript', 'material-ui', 'gitlab-ci'],
         systemId: 'maritime-alert-map',
       },
       {
-        text: 'Deliver with the Denmark product team across dev, test, and production; run OIDC GitLab pipelines, resolve SonarQube code-quality findings, and use Claude Code / Codex in daily delivery.',
+        id: 'tbg-collab',
+        text: 'Collaborate daily with the Denmark-based product team across dev, test, and prod; resolve SonarQube findings, maintain OIDC GitLab pipelines, and accelerate delivery with Claude Code and Codex.',
         keywords: ['sonarqube', 'gitlab-ci', 'claude-code', 'chatgpt-codex'],
       },
     ],
     tags: [
       'Go',
+      'AWS CDK (Go)',
       'AWS Lambda',
       'AWS AppSync',
       'DynamoDB',
       'Cognito',
+      'CloudFormation',
       'MQTT',
       'React / TS',
       'GitLab CI/CD',
@@ -452,18 +463,31 @@ export const ROLES: RoleEntry[] = [
   {
     id: 'tcs',
     company: 'Tata Consultancy Services',
+    companyContext: 'Enterprise backend microservices & cloud delivery',
     title: 'Software Engineer',
     period: 'Aug 2021 — May 2025',
     durationLabel: '3 yr 9 mo',
     location: 'Gandhinagar, India',
     bullets: [
       {
-        text: 'Developed Java microservices with Spring Boot and Apache Camel (REST and SOAP APIs), deployed on AWS EKS and AWS Lambda.',
-        keywords: ['java', 'spring-boot', 'apache-camel', 'eks', 'lambda'],
+        id: 'tcs-java-camel',
+        text: 'Developed and maintained enterprise Java microservices with Spring Boot and Apache Camel, integrating RESTful and SOAP APIs across internal and partner services.',
+        keywords: ['java', 'spring-boot', 'apache-camel', 'external-rest-apis'],
       },
       {
-        text: 'Built and maintained Azure DevOps CI/CD pipelines; enforced security compliance with SonarQube, Checkmarx, and AquaScan in Agile/Scrum teams.',
-        keywords: ['azure-devops', 'sonarqube'],
+        id: 'tcs-eks-lambda',
+        text: 'Packaged and deployed containerized Java workloads on Amazon EKS (Docker and Kubernetes) alongside event-driven processing on AWS Lambda.',
+        keywords: ['eks', 'lambda', 'containers', 'java'],
+      },
+      {
+        id: 'tcs-devops',
+        text: 'Built and maintained Azure DevOps CI/CD build and release pipelines, automating multi-environment deployments across Agile/Scrum delivery cycles.',
+        keywords: ['azure-devops', 'containers'],
+      },
+      {
+        id: 'tcs-devsecops',
+        text: 'Enforced continuous static analysis and security compliance gates using SonarQube, Checkmarx, and AquaScan prior to production releases.',
+        keywords: ['sonarqube', 'azure-devops'],
       },
     ],
     tags: [
@@ -472,7 +496,9 @@ export const ROLES: RoleEntry[] = [
       'Apache Camel',
       'AWS EKS',
       'AWS Lambda',
+      'Docker & K8s',
       'Azure DevOps',
+      'SonarQube',
     ],
   },
   {
@@ -484,7 +510,8 @@ export const ROLES: RoleEntry[] = [
     location: 'Vadodara, India',
     bullets: [
       {
-        text: 'Built a web app for PhD students to manage academic records using ASP.NET/C#, MS SQL Server, and HTML5/CSS3/Bootstrap.',
+        id: 'msu-portal',
+        text: 'Built a web application for PhD students to manage academic records with an ASP.NET/C# backend on MS SQL Server and an HTML5/CSS3/Bootstrap UI.',
         keywords: ['ms-sql-server'],
       },
     ],
@@ -494,12 +521,12 @@ export const ROLES: RoleEntry[] = [
 
 export const EDUCATION: CredentialItem[] = [
   {
-    title: 'Master of Computer Applications',
+    title: 'Master of Computer Applications (MCA)',
     org: 'The Maharaja Sayajirao University of Baroda',
     meta: '2018 — 2021',
   },
   {
-    title: 'Bachelor of Computer Applications',
+    title: 'Bachelor of Computer Applications (BCA)',
     org: 'The Maharaja Sayajirao University of Baroda',
     meta: '2015 — 2018',
   },
@@ -527,44 +554,13 @@ export const ASTRYX_THEME_CATALOG: ThemeMeta[] = [
   {
     slug: 'neutral',
     name: 'Neutral',
-    tagline: 'Restrained, true-neutral grays so content stays the focus.',
+    tagline: 'Restrained, true-neutral grays so engineering content stays the focus.',
     typography: 'Figtree',
   },
   {
     slug: 'stone',
     name: 'Stone',
-    tagline: 'Warm stone and slate tones with handcrafted restraint.',
+    tagline: 'Warm stone and slate tones with handcrafted editorial restraint.',
     typography: 'Montserrat · Figtree',
-  },
-  {
-    slug: 'butter',
-    name: 'Butter',
-    tagline: 'Warm golden surfaces paired with crisp blue accents.',
-    typography: 'Sarina · Outfit',
-  },
-  {
-    slug: 'matcha',
-    name: 'Matcha',
-    tagline: 'Earthy greens with a calm, organic editorial feel.',
-    typography: 'Playwrite · DM Sans',
-  },
-  {
-    slug: 'chocolate',
-    name: 'Chocolate',
-    tagline: 'Rich warm browns and cozy beige with Lucide icons.',
-    typography: 'Fraunces · Albert Sans',
-  },
-  {
-    slug: 'gothic',
-    name: 'Gothic',
-    tagline: 'Dark-only deep blue-gray editorial atmosphere.',
-    typography: 'Display · Sans',
-    darkOnly: true,
-  },
-  {
-    slug: 'y2k',
-    name: 'Y2K',
-    tagline: 'Playful early-2000s pop palette with crisp zero-radius edges.',
-    typography: 'Crimson Text · Poppins',
   },
 ];

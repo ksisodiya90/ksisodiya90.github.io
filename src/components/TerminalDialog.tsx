@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Code } from '@astryxdesign/core/Code';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
@@ -6,11 +7,14 @@ import { HStack } from '@astryxdesign/core/HStack';
 import { Icon } from '@astryxdesign/core/Icon';
 import { Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
-import { Token } from '@astryxdesign/core/Token';
 import { VStack } from '@astryxdesign/core/VStack';
 import { Terminal } from 'lucide-react';
 import { themes, type ThemeSlug } from '../astryx-themes';
-import type { PageRoute } from '../data/resumeData';
+import {
+  PROFILE,
+  getExperienceYearsLabel,
+  type PageRoute,
+} from '../data/resumeData';
 
 interface TermLine {
   id: number;
@@ -47,11 +51,6 @@ const AUTOCOMPLETE_CMDS = [
   'curl contact',
   'theme neutral',
   'theme stone',
-  'theme butter',
-  'theme matcha',
-  'theme chocolate',
-  'theme gothic',
-  'theme y2k',
   'open overview',
   'open experience',
   'open contact',
@@ -76,12 +75,12 @@ export function TerminalDialog({
   const [lines, setLines] = useState<TermLine[]>([
     {
       id: 1,
-      text: 'Karan Sisodiya CLI v2.0 · React 19 + Astryx Design System',
+      text: 'Karan Sisodiya CLI · Interactive Resume Terminal',
       tone: 'accent',
     },
     {
       id: 2,
-      text: "Type 'help' or tap any quick command token above.",
+      text: "Type 'help' or tap any quick command above.",
       tone: 'secondary',
     },
   ]);
@@ -103,6 +102,7 @@ export function TerminalDialog({
     if (!isOpen) {
       clearTimers();
     }
+    return () => clearTimers();
   }, [isOpen]);
 
   useEffect(() => {
@@ -137,37 +137,32 @@ export function TerminalDialog({
     if (low === 'help' || low === '?') {
       appendLine('Available commands:', 'accent');
       appendLine('  whoami            Profile summary & availability');
-      appendLine('  stack             Core backend, cloud, messaging, and frontend tools');
-      appendLine('  go test ./...     Run live portfolio check suite');
+      appendLine('  stack             Core backend, cloud, IaC, messaging, and frontend tools');
+      appendLine('  go test ./...     Run simulated architecture highlights suite');
       appendLine('  curl contact      JSON contact payload');
-      appendLine(
-        '  theme <name>      Switch Astryx theme (neutral|stone|butter|matcha|chocolate|gothic|y2k)',
-      );
+      appendLine('  theme <name>      Switch theme (neutral | stone)');
       appendLine('  open <tab>        Jump to overview | experience | contact');
       appendLine('  coffee            Brew a quick developer cup');
-      appendLine('  sudo hire karan   Grant interview permissions');
+      appendLine('  sudo hire karan   Jump directly to Contact & Summary');
       appendLine('  clear             Clear terminal output');
       return;
     }
 
     if (low === 'whoami') {
-      appendLine('Karan Sisodiya — Software Engineer (Backend & AWS Cloud)', 'accent');
+      appendLine(`${PROFILE.name} — ${PROFILE.role}`, 'accent');
       appendLine(
-        '5 years experience · Cloud Developer at Trelleborg Marine Systems · previously TCS; MCA, MSU Baroda',
+        `${getExperienceYearsLabel()} · Cloud Developer at Trelleborg Marine Systems · previously TCS; MCA, MSU Baroda`,
       );
-      appendLine(
-        'Open to new roles · 60 days notice · Ahmedabad, Gujarat, India (IST)',
-        'secondary',
-      );
+      appendLine(`${PROFILE.availability} · ${PROFILE.location} (IST)`, 'secondary');
       return;
     }
 
     if (low === 'stack') {
       appendLine('Backend:   Go, Java, Spring Boot, Apache Camel, GraphQL', 'accent');
-      appendLine('AWS Cloud: Lambda, AppSync, DynamoDB, Cognito, EKS, Secrets Manager');
-      appendLine('Messaging: MQTT (Mosquitto), External RESTful APIs');
-      appendLine('Frontend:  React 19, TypeScript, Astryx Design System, Material UI, Zod');
-      appendLine('Delivery:  GitLab CI/CD, Azure DevOps, SonarQube, Claude Code / Codex');
+      appendLine('AWS Cloud: Lambda, AppSync, DynamoDB, Cognito, AWS CDK (Go), CloudFormation, EKS');
+      appendLine('Messaging: MQTT (Mosquitto), External REST APIs');
+      appendLine('Frontend:  React, TypeScript, Material UI, Zod');
+      appendLine('Delivery:  GitLab CI/CD, Azure DevOps, Docker/K8s, SonarQube, Claude Code / Codex');
       return;
     }
 
@@ -176,16 +171,16 @@ export function TerminalDialog({
       const steps: Array<[string, TermLine['tone']]> = [
         ['=== RUN   TestCognitoUsernameLookup', 'secondary'],
         [
-          '    cognito_test.go:18: reused existing lookup — 0 new DynamoDB GSIs, 0 migrations',
+          '    cognito_test.go:18: exact admin lookup via Cognito — 0 new DynamoDB GSIs, 0 migrations',
           'secondary',
         ],
         ['--- PASS: TestCognitoUsernameLookup (0.00s)', 'accent'],
-        ['=== RUN   TestWaterLevelUnitConversion', 'secondary'],
+        ['=== RUN   TestPortOfRotterdamTelemetry', 'secondary'],
         [
-          '    telemetry_test.go:24: cm -> m conversion verified before MQTT publish',
+          '    telemetry_test.go:24: hydro-meteo payload validated, normalized, and published to MQTT',
           'secondary',
         ],
-        ['--- PASS: TestWaterLevelUnitConversion (0.00s)', 'accent'],
+        ['--- PASS: TestPortOfRotterdamTelemetry (0.00s)', 'accent'],
         ['=== RUN   TestGraphQLSchemaGate', 'secondary'],
         [
           '    harness_test.go:41: 13 deployed schemas · 3 roles · parallel GitLab CI (~2 min)',
@@ -204,14 +199,15 @@ export function TerminalDialog({
 
     if (low === 'curl contact' || low === 'contact') {
       appendLine('{', 'accent');
-      appendLine('  "name": "Karan Sisodiya",');
-      appendLine('  "status": "Open to new roles",');
-      appendLine('  "email": "ksisodiya90@gmail.com",');
+      appendLine(`  "name": "${PROFILE.name}",`);
+      appendLine(`  "role": "${PROFILE.role}",`);
+      appendLine(`  "availability": "${PROFILE.availability}",`);
+      appendLine(`  "email": "${PROFILE.email}",`);
       appendLine('  "portfolio": "https://ksisodiya90.github.io/",');
-      appendLine('  "linkedin": "https://www.linkedin.com/in/ksisodiya90",');
-      appendLine('  "github": "https://github.com/ksisodiya90",');
-      appendLine('  "location": "Ahmedabad, India (IST)",');
-      appendLine('  "notice_period": "60 days"');
+      appendLine(`  "linkedin": "${PROFILE.linkedinUrl}",`);
+      appendLine(`  "github": "${PROFILE.githubUrl}",`);
+      appendLine(`  "location": "${PROFILE.location} (IST)",`);
+      appendLine(`  "notice_period": "${PROFILE.noticePeriod}"`);
       appendLine('}', 'accent');
       return;
     }
@@ -230,7 +226,7 @@ export function TerminalDialog({
       const slug = low.slice(6).trim() as ThemeSlug;
       if (slug in themes) {
         onSwitchTheme(slug);
-        appendLine(`Switched Astryx theme to ${slug}.`, 'accent');
+        appendLine(`Switched theme to ${slug}.`, 'accent');
       } else {
         appendLine(
           `Unknown theme "${slug}". Try: ${Object.keys(themes).join(', ')}`,
@@ -284,16 +280,17 @@ export function TerminalDialog({
       <VStack gap={4}>
         <DialogHeader
           title="karan@ahmedabad:~"
-          subtitle="Interactive CLI · Press ` anytime"
+          subtitle="Interactive CLI · Open via ⌘K or Footer"
           onOpenChange={onOpenChange}
           hasDivider
         />
 
         <HStack gap={1.5} wrap="wrap">
           {QUICK_COMMANDS.map((cmd) => (
-            <Token
+            <Button
               key={cmd}
               label={cmd}
+              variant="secondary"
               size="sm"
               onClick={() => runCommand(cmd)}
             />
@@ -303,10 +300,13 @@ export function TerminalDialog({
         <Card variant="muted" padding={4}>
           <VStack
             ref={outputRef}
+            role="log"
+            aria-live="polite"
+            aria-label="Terminal output"
             gap={1}
             height={260}
             isScrollable
-            style={{ fontFamily: 'var(--font-family-code)' }}
+            data-terminal-log=""
           >
             {lines.map((line) => (
               <Text
@@ -321,7 +321,7 @@ export function TerminalDialog({
                       : 'primary'
                 }
                 weight={line.tone === 'prompt' ? 'semibold' : 'normal'}
-                style={{ whiteSpace: 'pre-wrap' }}
+                data-terminal-line=""
               >
                 {line.text}
               </Text>
@@ -367,7 +367,7 @@ export function TerminalDialog({
 
         <HStack gap={2} vAlign="center">
           <Text type="supporting" color="secondary">
-            Tip: try <Code>go test ./...</Code>, <Code>theme matcha</Code>, or{' '}
+            Tip: try <Code>go test ./...</Code>, <Code>theme stone</Code>, or{' '}
             <Code>curl contact</Code>.
           </Text>
         </HStack>

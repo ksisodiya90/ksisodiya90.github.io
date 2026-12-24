@@ -1,0 +1,1 @@
+import{d as s}from"./springs-22oFgykQ.js";import{bN as u,cF as e,cG as r}from"./index-CfvC5jax.js";function t(o,n={}){if(!u(o))return null;o!=null&&e();const i=o!=null?s(o,r.curve):r.curve;return{duration:r.durationMs,easing:`cubic-bezier(${i.join(", ")})`}}export{t as r};

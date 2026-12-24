@@ -42,6 +42,7 @@
       (function () {
         try {
           var mode = localStorage.getItem('ks-astryx-mode') || 'system';
+          var theme = localStorage.getItem('ks-astryx-theme') || 'neutral';
           var prefersDark =
             window.matchMedia &&
             window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -56,7 +57,15 @@
           }
           var meta = document.getElementById('meta-theme-color');
           if (meta) {
-            meta.setAttribute('content', resolvedDark ? '#141414' : '#f5f5f5');
+            var hex =
+              theme === 'stone'
+                ? resolvedDark
+                  ? '#1c1917'
+                  : '#fafaf9'
+                : resolvedDark
+                  ? '#141414'
+                  : '#f5f5f5';
+            meta.setAttribute('content', hex);
           }
         } catch (e) {
           // Ignore storage access errors in restricted browsers
@@ -128,8 +137,12 @@
         border: 0;
       }
 
-      h1[tabindex="-1"]:focus:not(:focus-visible) {
+      h1[tabindex="-1"]:focus {
         outline: none;
+      }
+
+      section[id] {
+        scroll-margin-top: 72px;
       }
 
       [data-footer-surface] {
@@ -269,6 +282,8 @@
         }
 
         [data-print-hide],
+        [data-toast-id],
+        [role="region"][aria-label*="notification" i],
         [role="status"],
         [role="alert"],
         dialog {
@@ -286,10 +301,13 @@
         }
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-CfvC5jax.js"></script>
+    <script type="module" crossorigin src="/assets/index-DMCSUIAB.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-vendor-BgWCUZd2.js">
+    <link rel="modulepreload" crossorigin href="/assets/astryx-core-Ce__zLMZ.js">
     <link rel="modulepreload" crossorigin href="/assets/icons-Dd9WaeZP.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DbHwz-CJ.css">
+    <link rel="modulepreload" crossorigin href="/assets/astryx-themes-Cmvd9PgV.js">
+    <link rel="stylesheet" crossorigin href="/assets/astryx-core-D3yuqs2N.css">
+    <link rel="stylesheet" crossorigin href="/assets/astryx-themes-BCE13bBv.css">
   </head>
   <body>
     <div id="root"></div>
